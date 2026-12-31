@@ -2100,16 +2100,15 @@ fieldset.field legend,
 .care-illustration {
   display: flex; position: relative; flex-direction: column; justify-content: center;
   align-items: center; padding: clamp(.65rem, 1.3vw, 1rem);
-  background: #fff; gap: .3rem; min-height: 0;
+  background: #fff; min-height: 0;
 }
 .care-illustration img[width][height] {
   display: block; width: min(100%, 520px); max-width: 520px; height: auto;
-  max-height: calc(100% - 1rem); object-fit: contain; margin: 0 auto; transform: none;
+  max-height: 100%; object-fit: contain; margin: 0 auto; transform: none;
 }
 .route-card:hover .care-illustration img,
 .service-choice--media:hover .care-illustration img,
 .media.care-illustration:hover img { transform: none; }
-.care-art-note { font-size: .7rem; line-height: 1.1; color: var(--muted); }
 .media.care-illustration { min-height: 230px; }
 .card-media.care-illustration img, .route-card-media.care-illustration img { max-width: 400px; }
 .spr-visual-grid .care-illustration { background: #fff; }
@@ -2121,3 +2120,41 @@ fieldset.field legend,
 html:not(.site-ready) .hero-dots,
 html:not(.site-ready) [data-rail-prev],
 html:not(.site-ready) [data-rail-next] { display: none; }
+
+/* Refined care-art layout and accessible direct contact options. */
+@media (max-width: 1000px) {
+  .nav-links a.btn--primary, .nav-links a.btn--primary[aria-current="page"] {
+    background: var(--ink); color: #fff; font-weight: 600;
+  }
+  .nav-links a.btn--primary:hover, .nav-links a.btn--primary:focus-visible {
+    background: var(--azure); color: #fff;
+  }
+}
+@media (max-width: 600px) {
+  .route-card-copy { display: block; overflow: visible; -webkit-line-clamp: unset; font-size: .82rem; }
+  .route-action { min-height: 44px; }
+  .route-icon .icon { width: 1.15rem; height: 1.15rem; }
+  .route-card-media.care-illustration { padding: .45rem; }
+}
+.form-gate-action-heading {
+  margin: .75rem 0 .5rem; font-size: .82rem; font-weight: 600; color: var(--ink);
+}
+.form-gate-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem; }
+.note .form-gate-action {
+  display: inline-flex; align-items: center; gap: .45rem; padding: .6rem .8rem;
+  min-height: 44px; border: 1px solid var(--line-2); border-radius: 9px;
+  background: #fff; color: var(--ink); text-decoration: none; font-weight: 600;
+  font-size: .83rem; line-height: 1.35;
+}
+.note .form-gate-action .icon { display: block; flex: none; width: 19px; height: 19px; color: var(--azure); }
+.note .form-gate-action:hover { background: var(--ground-2); color: var(--ink); }
+.note .form-gate-action:focus-visible { outline: 3px solid var(--azure); outline-offset: 3px; }
+.note .form-gate-action span { overflow-wrap: normal; }
+@media (max-width: 520px) {
+  .form-gate-action { flex: 1 1 100%; }
+}
+.card:has(> #book-form > fieldset[data-form-gate][disabled]) > .booking-progress {
+  display: none;
+}
+.booking-dialog-bar button { width: 44px; height: 44px; }
+.booking-dialog-bar button .icon { width: 22px; height: 22px; }

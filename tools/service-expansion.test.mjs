@@ -100,3 +100,67 @@ for (const file of ['workforce.html', 'manage-booking.html']) {
 }
 
 console.log(`Service expansion contract passed for ${newServices.length} new Johannesburg routes.`);
+
+// Editorial image and icon consistency contract. No visible per-image illustration label.
+const editorialAssets = [
+  "care-chest-review.webp",
+  "care-workplace-check.webp",
+  "care-bone-consult.webp",
+  "care-athlete-dxa.webp",
+  "care-arm-position.webp",
+  "care-reception.webp",
+  "care-walking.webp",
+  "care-team-planning.webp"
+];
+const editorialPages = [
+  "index.html",
+  "spr.html",
+  "about.html",
+  "xray.html",
+  "primary-healthcare-x-ray.html",
+  "musculoskeletal-x-ray.html",
+  "chest-x-ray.html",
+  "orthopaedic-follow-up-x-ray.html",
+  "visa-chest-x-ray.html",
+  "workforce.html",
+  "workplace-medicals.html",
+  "workplace-chest-x-ray.html",
+  "scanning.html",
+  "dxa-bone-density.html",
+  "dxa-body-composition.html",
+  "osteoporosis-care.html",
+  "runner-athlete-bone-health.html",
+  "menopause-bone-health.html",
+  "treatment-related-bone-health.html",
+  "post-fracture-bone-health.html",
+  "body-composition-progress.html",
+  "long-term-condition-bone-health.html",
+  "book.html",
+  "contact.html",
+  "privacy.html",
+  "manage-booking.html",
+  "404.html"
+];
+const canonicalIcons = new Map([...text('tools/icons.svg').matchAll(/<symbol id="([^"]+)"[\s\S]*?<\/symbol>/g)].map(match => [match[1], match[0]]));
+for (const file of editorialPages) {
+  const html = text(file);
+  assert.doesNotMatch(html, /class="care-art-note"/, `${file} must not repeat decorative illustration labels`);
+  const icons = new Map([...html.matchAll(/<symbol id="([^"]+)"[\s\S]*?<\/symbol>/g)].map(match => [match[1], match[0]]));
+  for (const [name, icon] of icons) {
+    if (canonicalIcons.has(name)) assert.equal(icon, canonicalIcons.get(name), `${file}: ${name} must match the canonical icon`);
+  }
+  for (const [, name] of html.matchAll(/<use href="#([^"]+)"/g)) assert.ok(icons.has(name), `${file}: ${name} must resolve`);
+  for (const [, src, alt] of html.matchAll(/<img src="assets\/(care-[^"]+)" alt="([^"]+)"/g)) {
+    assert.ok(existsSync(join(ROOT, 'assets', src)), `${file}: image ${src} missing`);
+    assert.match(alt, /illustrat/i, `${file}: keep a meaningful illustration description in alt text`);
+  }
+}
+for (const asset of editorialAssets) {
+  assert.ok(existsSync(join(ROOT, 'assets', asset)), `${asset} must exist`);
+  assert.ok(editorialPages.some(file => text(file).includes(`src="assets/${asset}"`)), `${asset} must appear in the publication`);
+}
+for (const file of ['book.html','contact.html','workforce.html']) {
+  const html = text(file);
+  assert.match(html, /class="form-gate-actions"/, `${file}: direct help links must remain visible when secure intake is unavailable`);
+  assert.match(html, /<fieldset class="js-form-gate" data-form-gate disabled inert>/, `${file}: secure intake must still start fail-closed`);
+}

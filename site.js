@@ -82,7 +82,7 @@
       bookingDialog = document.createElement('dialog');
       bookingDialog.className = 'booking-dialog';
       bookingDialog.setAttribute('aria-label', 'Request an appointment');
-      bookingDialog.innerHTML = '<div class="booking-dialog-bar"><strong>Request an appointment</strong><button type="button" aria-label="Close booking">×</button></div><iframe title="InsureSPR booking steps" loading="eager"></iframe><span class="booking-dialog-focus-guard" tabindex="0"></span>';
+      bookingDialog.innerHTML = '<div class="booking-dialog-bar"><strong>Request an appointment</strong><button type="button" aria-label="Close booking"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></div><iframe title="InsureSPR booking steps" loading="eager"></iframe><span class="booking-dialog-focus-guard" tabindex="0"></span>';
       document.body.appendChild(bookingDialog);
       bookingDialog.querySelector('button').addEventListener('click', function () { bookingDialog.close(); });
       bookingDialog.querySelector('.booking-dialog-focus-guard').addEventListener('focus', function () {
