@@ -397,7 +397,36 @@ async function assertDirectContactMode(browser, base) {
       const panel = page.locator('[data-direct-contact-panel]');
       assert.equal(await panel.count(),1);
       assert.equal(await panel.isVisible(), true);
-      assert.equal(await page.locator('form, input, textarea, select').count(),0, route+' must render no intake controls');
+      assert.equal(await page.locator('form, input[name], textarea[name], select[name]').count(),0, route+' must render no intake forms or named data inputs');
+      if (route === 'book.html') {
+        const prefs = page.locator('[data-callback-preferences]');
+        assert.equal(await prefs.isVisible(), javaScriptEnabled);
+        if (javaScriptEnabled) {
+          const date = page.locator('#callback-date');
+          const min = await date.getAttribute('min');
+          assert.match(min, /^\d{4}-\d{2}-\d{2}$/);
+          const future = new Date(Date.parse(min+'T12:00:00Z')+3*86400000).toISOString().slice(0,10);
+          const past = new Date(Date.parse(min+'T12:00:00Z')-86400000).toISOString().slice(0,10);
+          await date.fill(future);
+          await page.locator('#callback-time').selectOption('afternoon');
+          const callbackHref = await panel.locator('[data-callback-whatsapp]').getAttribute('href');
+          const draftURL = new URL(callbackHref);
+          assert.equal(draftURL.origin+draftURL.pathname,'https://wa.me/27834507861');
+          assert.deepEqual([...draftURL.searchParams.keys()],['text']);
+          assert.equal(draftURL.searchParams.get('text'),'Hello InsureSPR, please call me back to discuss an appointment. Preferred date: '+future+'. Preferred time: Afternoon (12:00–17:00). I understand this is a request, not a confirmed appointment.');
+          assert.equal(await page.locator('.mobile-quick-actions [data-callback-whatsapp]').getAttribute('href'),callbackHref);
+          assert.match(await page.locator('[data-callback-message]').textContent(), new RegExp(future));
+          await date.fill(past);
+          assert.equal(await panel.locator('[data-callback-whatsapp]').getAttribute('href'),null);
+          assert.equal(await date.getAttribute('aria-invalid'),'true');
+          await page.locator('[data-callback-clear]').click();
+          assert.equal(await date.inputValue(),'');
+          assert.match(await panel.locator('[data-callback-whatsapp]').getAttribute('href'),/Flexible%20%2F%20please%20call/);
+          assert.equal(await page.evaluate(()=>location.search),'');
+        }
+      } else {
+        assert.equal(await page.locator('input,textarea,select').count(),0);
+      }
       assert.match(await panel.locator('a[href^="mailto:"]').first().getAttribute('href'), /^mailto:motselisi@bonevc\.co\.za\?subject=/);
       assert.match(await panel.locator('a[href^="https://wa.me/"]').getAttribute('href'), /^https:\/\/wa\.me\/27834507861\?text=/);
       assert.equal(await panel.locator('a[href^="tel:"]').getAttribute('href'),'tel:+27834507861');
@@ -417,6 +446,9 @@ async function assertDirectContactMode(browser, base) {
       const frame = page.frameLocator('dialog.booking-dialog iframe');
       await frame.locator('[data-direct-contact-panel]').waitFor();
       assert.equal(await frame.locator('form').count(), 0);
+      await frame.locator('[data-callback-preferences]').waitFor();
+      await frame.locator('#callback-time').selectOption('morning');
+      assert.match(await frame.locator('[data-callback-whatsapp]').first().getAttribute('href'), /Morning/);
       await page.locator('dialog.booking-dialog button[aria-label="Close booking"]').click();
       assert.equal(await page.locator('dialog.booking-dialog').isVisible(),false);
       await page.close();

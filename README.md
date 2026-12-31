@@ -35,6 +35,10 @@ The owner has requested direct contact while the original database is paused.
 All website appointment, enquiry, employer-quote and booking-change routes open
 ordinary links to the approved public clinic email, WhatsApp or telephone. No
 form is mounted and no intake, analytics or anti-spam API is called in this mode.
+The appointment route adds an optional local date and preferred time range only.
+A generic editable WhatsApp callback draft includes those preferences; there are
+no names, clinical selections, actual availability checks, medical information,
+personal information capture, automatic sending or booking confirmations.
 The existing gated implementation remains in inert HTML templates; the legacy
 browser regression suite unwraps them only in its isolated loopback fixture.
 The direct-mode browser test checks unmodified source with and without JavaScript.

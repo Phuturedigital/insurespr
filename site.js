@@ -44,6 +44,56 @@
     wide.addEventListener ? wide.addEventListener('change', sync) : wide.addListener(sync);
   }
 
+  /* Direct callback preferences: all computation stays on this page.
+     No form, storage, analytics, booking API, service name or personal details. */
+  var callback = document.querySelector('[data-callback-preferences]');
+  if (callback) {
+    var dateField = callback.querySelector('#callback-date');
+    var timeField = callback.querySelector('#callback-time');
+    var message = callback.querySelector('[data-callback-message]');
+    var dateError = callback.querySelector('#callback-date-error');
+    var linksForCallback = Array.prototype.slice.call(document.querySelectorAll('[data-callback-whatsapp]'));
+    var times = {flexible:'Flexible / please call', morning:'Morning (08:00–12:00)', afternoon:'Afternoon (12:00–17:00)'};
+    function clinicToday() {
+      var parts = new Intl.DateTimeFormat('en-GB', { timeZone:'Africa/Johannesburg', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
+      function pick(type) { return parts.find(function (part) { return part.type === type; }).value; }
+      return pick('year') + '-' + pick('month') + '-' + pick('day');
+    }
+    function validPreference() {
+      dateField.min = clinicToday();
+      var day = dateField.value;
+      var valid = dateField.validity.valid && (!day || /^\d{4}-\d{2}-\d{2}$/.test(day) && day >= dateField.min);
+      dateField.setAttribute('aria-invalid', valid ? 'false' : 'true');
+      dateError.textContent = valid ? '' : 'Choose today or a later date, or clear the date to stay flexible.';
+      var time = Object.prototype.hasOwnProperty.call(times,timeField.value) ? times[timeField.value] : times.flexible;
+      var draft = 'Hello InsureSPR, please call me back to discuss an appointment. Preferred date: ' + (day || 'Flexible / please call') + '. Preferred time: ' + time + '. I understand this is a request, not a confirmed appointment.';
+      message.textContent = valid ? draft : 'Correct the preferred date to prepare your WhatsApp draft.';
+      linksForCallback.forEach(function (link) {
+        if (valid) {
+          link.href = 'https://wa.me/27834507861?text=' + encodeURIComponent(draft);
+          link.removeAttribute('aria-disabled');
+        } else {
+          link.removeAttribute('href');
+          link.setAttribute('aria-disabled','true');
+        }
+      });
+      return valid;
+    }
+    dateField.addEventListener('input', validPreference);
+    dateField.addEventListener('change', validPreference);
+    timeField.addEventListener('change', validPreference);
+    callback.querySelector('[data-callback-clear]').addEventListener('click', function () {
+      dateField.value = ''; timeField.value = 'flexible'; validPreference(); dateField.focus();
+    });
+    linksForCallback.forEach(function (link) {
+      link.addEventListener('click', function(event) {
+        if (!validPreference()) { event.preventDefault(); dateField.focus(); dateField.reportValidity(); }
+      });
+    });
+    callback.hidden = false;
+    validPreference();
+  }
+
   /* --------------------------------------------------------- hero images -- */
   var heroCarousel = document.querySelector('[data-hero-carousel]');
   if (heroCarousel) {
