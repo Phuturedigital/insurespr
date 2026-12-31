@@ -2158,3 +2158,10 @@ html:not(.site-ready) [data-rail-next] { display: none; }
 }
 .booking-dialog-bar button { width: 44px; height: 44px; }
 .booking-dialog-bar button .icon { width: 22px; height: 22px; }
+
+/* Direct contact while online intake is paused: immediate, no form. */
+.direct-contact-panel { padding-block: .5rem 1.25rem; }
+.direct-contact-actions { display:grid; grid-template-columns:1fr; gap:.75rem; margin:1.4rem 0 1rem; }
+.direct-contact-actions .btn { min-height:48px; width:100%; justify-content:flex-start; text-align:left; }
+.direct-contact-details { font-size:.85rem; overflow-wrap:anywhere; }
+@media (min-width: 680px) { .direct-contact-actions { grid-template-columns: repeat(2,minmax(0,1fr)); } .direct-contact-actions .btn:first-child { grid-column:1/-1; } }

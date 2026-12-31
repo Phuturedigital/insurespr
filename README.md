@@ -29,6 +29,18 @@ approved `27834507861` chat. Names, services, contact details, notes and booking
 references are never placed in the WhatsApp URL; the draft is removed from
 session storage as soon as it is rendered.
 
+## Current public contact mode
+
+The owner has requested direct contact while the original database is paused.
+All website appointment, enquiry, employer-quote and booking-change routes open
+ordinary links to the approved public clinic email, WhatsApp or telephone. No
+form is mounted and no intake, analytics or anti-spam API is called in this mode.
+The existing gated implementation remains in inert HTML templates; the legacy
+browser regression suite unwraps them only in its isolated loopback fixture.
+The direct-mode browser test checks unmodified source with and without JavaScript.
+Do not re-enable intake without the existing clinical, security, operational and
+privacy approval process.
+
 ## Current state
 
 - Supabase project: `ffdmmxffzewqiacsuvhr`
