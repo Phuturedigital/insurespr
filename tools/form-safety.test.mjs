@@ -402,6 +402,10 @@ async function assertDirectContactMode(browser, base) {
       assert.match(await panel.locator('a[href^="https://wa.me/"]').getAttribute('href'), /^https:\/\/wa\.me\/27834507861\?text=/);
       assert.equal(await panel.locator('a[href^="tel:"]').getAttribute('href'),'tel:+27834507861');
       assert.match(await panel.innerText(), /do not send clinical records/i);
+      if (['book.html','contact.html','workforce.html'].includes(route)) {
+        assert.equal(await page.locator('.mobile-quick-actions a[href^="mailto:"]').isVisible(), true);
+        assert.equal(await page.locator('.mobile-quick-actions a[href^="https://wa.me/"]').isVisible(), true);
+      }
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= document.documentElement.clientWidth),true,route+' fits mobile');
       await page.close();
     }
