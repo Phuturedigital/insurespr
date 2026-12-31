@@ -2,7 +2,7 @@
  *
  * Deliberately small. Every page is fully usable with this file blocked: the
  * nav stays expanded, reveal targets are visible (they are only hidden under
- * `.js`), the programme disclosures are native <details>, and the step rail is
+ * `.site-ready`), the programme disclosures are native <details>, and the step rail is
  * a plain overflow-scroll list. Nothing here is load-bearing.
  */
 (function () {
@@ -50,10 +50,9 @@
     var heroSlides = Array.prototype.slice.call(heroCarousel.querySelectorAll('.hero-slide'));
     var heroDots = Array.prototype.slice.call(heroCarousel.querySelectorAll('.hero-dots button'));
     var heroIndex = 0;
-    var heroTimer = null;
-    var heroCalm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     var showHero = function (nextIndex) {
+      if (!heroSlides.length) return;
       heroIndex = (nextIndex + heroSlides.length) % heroSlides.length;
       heroSlides.forEach(function (slide, index) {
         var active = index === heroIndex;
@@ -66,23 +65,11 @@
         dot.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
     };
-    var stopHero = function () { if (heroTimer) window.clearInterval(heroTimer); heroTimer = null; };
-    var startHero = function () {
-      stopHero();
-      if (!heroCalm.matches && heroSlides.length > 1) {
-        heroTimer = window.setInterval(function () { showHero(heroIndex + 1); }, 5500);
-      }
-    };
-
+    /* Manual controls avoid unsolicited motion and let users read at their own pace. */
     heroDots.forEach(function (dot, index) {
-      dot.addEventListener('click', function () { showHero(index); startHero(); });
+      dot.addEventListener('click', function () { showHero(index); });
     });
-    heroCarousel.addEventListener('pointerenter', stopHero);
-    heroCarousel.addEventListener('pointerleave', startHero);
-    heroCarousel.addEventListener('focusin', stopHero);
-    heroCarousel.addEventListener('focusout', startHero);
-    if (heroCalm.addEventListener) heroCalm.addEventListener('change', startHero);
-    startHero();
+
   }
 
   /* ---------------------------------------------------- booking bottom sheet -- */
@@ -127,16 +114,21 @@
 
     bookingTriggers.forEach(function (trigger) {
       trigger.addEventListener('click', function (event) {
-        event.preventDefault();
-        var dialog = ensureBookingDialog();
-        bookingDialogTrigger = trigger;
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+            event.shiftKey || event.altKey || (trigger.target && trigger.target !== '_self') ||
+            trigger.hasAttribute('download')) return;
         var source = new URL(trigger.href, window.location.href);
+        if (source.origin !== window.location.origin) return;
+        var dialog = ensureBookingDialog();
+        if (typeof dialog.showModal !== 'function') return;
         source.searchParams.set('embed', '1');
         source.searchParams.set('frame', '2');
         var frame = dialog.querySelector('iframe');
+        try { dialog.showModal(); } catch (error) { return; }
+        event.preventDefault();
+        bookingDialogTrigger = trigger;
         if (frame.src !== source.href) frame.src = source.href;
         document.documentElement.classList.add('booking-open');
-        dialog.showModal();
       });
     });
   }
@@ -157,9 +149,11 @@
       next.disabled = rail.scrollLeft > max - 8;
     };
     var step = function (dir) {
-      var card = rail.querySelector('.step');
-      var by = card ? card.getBoundingClientRect().width + 18 : rail.clientWidth * 0.8;
-      rail.scrollBy({ left: dir * by, behavior: 'smooth' });
+      var cards = rail.querySelectorAll('.step');
+      var by = cards.length > 1 ? Math.abs(cards[1].getBoundingClientRect().left -
+        cards[0].getBoundingClientRect().left) : rail.clientWidth * 0.8;
+      rail.scrollBy({ left: dir * (by || rail.clientWidth * 0.8),
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
 
     prev.addEventListener('click', function () { step(-1); });
@@ -240,6 +234,7 @@
 
   if (!('IntersectionObserver' in window)) {
     for (var i = 0; i < targets.length; i++) targets[i].classList.add('in');
+    document.documentElement.classList.add('site-ready');
     return;
   }
 
@@ -257,4 +252,5 @@
   }, { rootMargin: '0px 0px -60px 0px', threshold: 0 });
 
   targets.forEach(function (el) { io.observe(el); });
+  document.documentElement.classList.add('site-ready');
 })();
