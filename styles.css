@@ -2096,14 +2096,14 @@ fieldset.field legend,
   text-decoration: line-through;
 }
 
-/* Approved editorial care illustrations: never enlarge the proof art beyond native size. */
+/* Approved editorial care illustrations: high-resolution source crops, with natural proportions. */
 .care-illustration {
   display: flex; position: relative; flex-direction: column; justify-content: center;
   align-items: center; padding: clamp(.65rem, 1.3vw, 1rem);
   background: #fff; gap: .3rem; min-height: 0;
 }
 .care-illustration img[width][height] {
-  display: block; width: min(100%, 296px); max-width: 296px; height: auto;
+  display: block; width: min(100%, 520px); max-width: 520px; height: auto;
   max-height: calc(100% - 1rem); object-fit: contain; margin: 0 auto; transform: none;
 }
 .route-card:hover .care-illustration img,
@@ -2111,6 +2111,7 @@ fieldset.field legend,
 .media.care-illustration:hover img { transform: none; }
 .care-art-note { font-size: .7rem; line-height: 1.1; color: var(--muted); }
 .media.care-illustration { min-height: 230px; }
+.card-media.care-illustration img, .route-card-media.care-illustration img { max-width: 400px; }
 .spr-visual-grid .care-illustration { background: #fff; }
 @media (max-width: 1000px) {
   html:not(.site-ready) .nav-shell { position: static; }
