@@ -377,7 +377,7 @@ main > section + section { padding-top: 0; }
   }
   .nav { position: relative; flex-wrap: wrap; }
   .nav-links a { padding: .7rem .9rem; }
-  .js .nav-links[data-open="false"] { display: none; }
+  .site-ready .nav-links[data-open="false"] { display: none; }
   .nav .btn { display: none; }
   .nav-links .btn { display: inline-flex; justify-content: center; margin-top: .35rem; }
 }
@@ -969,18 +969,16 @@ main > section + section { padding-top: 0; }
 .field-row > * { min-width: 0; }
 
 /* --------------------------------------------------------- scroll reveal -- */
-/* `.js` is stamped on <html> by an inline <head> script, before first paint —
-   a deferred script cannot do it without a flash, because the stylesheet
-   blocks rendering and the script does not. */
-.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
-.js .reveal.in { opacity: 1; transform: none; }
-.js .reveal-d1 { transition-delay: .08s; }
-.js .reveal-d2 { transition-delay: .16s; }
+/* Hide enhancement-only elements after shared behaviour is ready, not on the inline JS probe. */
+.site-ready .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.site-ready .reveal.in { opacity: 1; transform: none; }
+.site-ready .reveal-d1 { transition-delay: .08s; }
+.site-ready .reveal-d2 { transition-delay: .16s; }
 
 /* Reduced motion MUST force full opacity. A reveal that only un-hides via
    script leaves a blank page for anyone who has motion turned down. */
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .site-ready .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
@@ -1050,12 +1048,12 @@ main > section + section { padding-top: 0; }
 /* -------------------------------------------------------- hero entrance -- */
 /* Staggered rather than simultaneous: the eye is led down the block in the
    order the content should be read. */
-.js .hero-copy > * { animation: rise .7s cubic-bezier(.22, 1, .36, 1) both; }
-.js .hero-copy > :nth-child(1) { animation-delay: .10s; }
-.js .hero-copy > :nth-child(2) { animation-delay: .18s; }
-.js .hero-copy > :nth-child(3) { animation-delay: .28s; }
-.js .hero-copy > :nth-child(4) { animation-delay: .38s; }
-.js .hero-copy > :nth-child(5) { animation-delay: .48s; }
+.site-ready .hero-copy > * { animation: rise .7s cubic-bezier(.22, 1, .36, 1) both; }
+.site-ready .hero-copy > :nth-child(1) { animation-delay: .10s; }
+.site-ready .hero-copy > :nth-child(2) { animation-delay: .18s; }
+.site-ready .hero-copy > :nth-child(3) { animation-delay: .28s; }
+.site-ready .hero-copy > :nth-child(4) { animation-delay: .38s; }
+.site-ready .hero-copy > :nth-child(5) { animation-delay: .48s; }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
 /* ------------------------------------------------------------- surfaces -- */
@@ -1083,17 +1081,17 @@ main > section + section { padding-top: 0; }
 /* --------------------------------------------------- density tile reveal -- */
 /* The dots arrive left to right, which is the direction the density gradient
    itself runs — so the animation says the same thing the graphic does. */
-.ptile img { opacity: 0; transition: opacity .9s ease; }
-.ptile.in img, .reveal.in .ptile img, .ptile img.in { opacity: 1; }
+.site-ready .ptile img { opacity: 0; transition: opacity .9s ease; }
+.site-ready .ptile.in img, .site-ready .reveal.in .ptile img, .site-ready .ptile img.in { opacity: 1; }
 
 /* --------------------------------------------------------- reduced motion -- */
 @media (prefers-reduced-motion: reduce) {
   .hero-visual::after { animation: none; display: none; }
-  .js .hero-copy > * { animation: none; opacity: 1; transform: none; }
+  .site-ready .hero-copy > * { animation: none; opacity: 1; transform: none; }
   .pcard, .card, .step, .media, .step > img, .media img, .nav, .statstrip > div { transition: none; }
   .pcard:hover, .card:hover, .step:hover { transform: none; }
   .step:hover > img, .media:hover img { transform: none; }
-  .ptile img { opacity: 1; transition: none; }
+  .site-ready .ptile img { opacity: 1; transition: none; }
 }
 
 /* pd-network:start */
@@ -1489,8 +1487,8 @@ main > section + section { padding-top: 0; }
   background: linear-gradient(90deg, var(--cyan), var(--cyan-lift), var(--cyan));
   transform-origin: left center; transition: transform .9s cubic-bezier(.22, 1, .36, 1) .15s;
 }
-.js .journey-flow::before { transform: scaleX(0); }
-.js .journey-flow.in::before { transform: scaleX(1); }
+.site-ready .journey-flow::before { transform: scaleX(0); }
+.site-ready .journey-flow.in::before { transform: scaleX(1); }
 .journey-step { position: relative; z-index: 2; min-width: 0; padding: clamp(1.25rem, 3vw, 2rem); background: var(--ink); }
 .journey-step-top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1.1rem; }
 .journey-number { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .12em; color: var(--cyan-lift); }
@@ -2097,3 +2095,29 @@ fieldset.field legend,
   opacity: .62;
   text-decoration: line-through;
 }
+
+/* Approved editorial care illustrations: high-resolution source crops, with natural proportions. */
+.care-illustration {
+  display: flex; position: relative; flex-direction: column; justify-content: center;
+  align-items: center; padding: clamp(.65rem, 1.3vw, 1rem);
+  background: #fff; gap: .3rem; min-height: 0;
+}
+.care-illustration img[width][height] {
+  display: block; width: min(100%, 520px); max-width: 520px; height: auto;
+  max-height: calc(100% - 1rem); object-fit: contain; margin: 0 auto; transform: none;
+}
+.route-card:hover .care-illustration img,
+.service-choice--media:hover .care-illustration img,
+.media.care-illustration:hover img { transform: none; }
+.care-art-note { font-size: .7rem; line-height: 1.1; color: var(--muted); }
+.media.care-illustration { min-height: 230px; }
+.card-media.care-illustration img, .route-card-media.care-illustration img { max-width: 400px; }
+.spr-visual-grid .care-illustration { background: #fff; }
+@media (max-width: 1000px) {
+  html:not(.site-ready) .nav-shell { position: static; }
+  html:not(.site-ready) .nav-toggle { display: none; }
+  html:not(.site-ready) .nav-links { position: static; flex: 1 1 100%; box-shadow: none; }
+}
+html:not(.site-ready) .hero-dots,
+html:not(.site-ready) [data-rail-prev],
+html:not(.site-ready) [data-rail-next] { display: none; }
