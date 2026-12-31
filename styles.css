@@ -2158,3 +2158,40 @@ html:not(.site-ready) [data-rail-next] { display: none; }
 }
 .booking-dialog-bar button { width: 44px; height: 44px; }
 .booking-dialog-bar button .icon { width: 22px; height: 22px; }
+
+/* Direct contact while online intake is paused: immediate, no form. */
+.direct-contact-panel { padding-block: .5rem 1.25rem; }
+.direct-contact-actions { display:grid; grid-template-columns:1fr; gap:.75rem; margin:1.4rem 0 1rem; }
+.direct-contact-actions .btn { min-height:48px; width:100%; justify-content:flex-start; text-align:left; }
+.direct-contact-details { font-size:.85rem; overflow-wrap:anywhere; }
+@media (min-width: 680px) { .direct-contact-actions { grid-template-columns: repeat(2,minmax(0,1fr)); } .direct-contact-actions .btn:first-child { grid-column:1/-1; } }
+
+/* New editorial art is fully framed, preserving complete illustrated scenes. */
+.spr-feature-photo img[src*="care-spr-"] { object-fit:contain; object-position:center; background:#f5efe4; }
+.spr-deep-pillar--media .card-media:has(img[src*="care-spr-"]) { aspect-ratio: 3 / 2; background:#f5efe4; }
+.spr-deep-pillar--media .card-media img[src*="care-spr-"], .card-media img[src*="care-occupational-"], .card-media img[src*="care-osteoporosis-"], .media img[src*="care-employer-"] { object-fit:contain; object-position:center; background:#f5efe4; }
+.callback-preferences { min-width:0; margin: 1.3rem 0 1rem; padding: 1.15rem; border:1px solid var(--line-2); border-radius:14px; background:var(--ground-2); }
+.callback-preferences[hidden] { display:none; }
+.callback-preferences legend { font-weight:700; font-size:.95rem; color:var(--ink); padding:0 .3rem; }
+.callback-fields { display:grid; grid-template-columns:1fr; gap:.75rem; margin-top:1rem; }
+.callback-fields .field { min-width:0; }
+.callback-fields input,.callback-fields select { width:100%; min-width:0; min-height:48px; }
+.callback-clear { margin-top:.65rem; }
+.callback-message { margin-top:1rem; padding:.85rem; background:#fff; border-radius:8px; overflow-wrap:anywhere; }
+.callback-message p { margin: .35rem 0 0; font-size:.84rem; line-height:1.5; }
+.callback-date-error { display:block; color:#9b1c1c; font-size:.8rem; }
+[data-callback-whatsapp][aria-disabled="true"] { cursor:not-allowed; opacity:.55; pointer-events:none; }
+@media (min-width:680px) { .callback-fields { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+/* Compact callback sheet: keep the calendar, action and draft review close. */
+.callback-preferences { padding:.8rem; margin:.9rem 0 .7rem; }
+.callback-preferences .form-help { margin:.25rem 0 .35rem; }
+.callback-fields { margin-top:.5rem; gap:.5rem; }
+.callback-clear { margin-top:.35rem; }
+.callback-message { margin-top:.7rem; padding:.7rem; }
+.callback-message summary { cursor:pointer; color:var(--ink); font-size:.87rem; font-weight:700; }
+.direct-contact-panel[data-direct-contact-panel="booking"] .direct-contact-actions { margin:.7rem 0; }
+html.booking-embed .booking-privacy-note { padding:.45rem .6rem; margin-bottom:.45rem !important; font-size:.83rem; line-height:1.4; }
+html.booking-embed .direct-contact-panel { padding-block:.2rem .5rem; }
+html.booking-embed .direct-contact-panel .eyebrow { margin-bottom:.3rem; }
+html.booking-embed .direct-contact-panel .card-title { margin:.25rem 0 .35rem; }

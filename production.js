@@ -61,6 +61,12 @@
   // form activation, or booking-management logic on the proof-only hostname.
   if (activateConceptPreview()) return;
 
+  // Owner-requested direct contact mode while the original database is paused.
+  // No public request forms are mounted, no intake API or analytics runs.
+  // A future controlled restoration must explicitly review and remove this mode.
+  var DIRECT_CONTACT_ONLY = true;
+  if (DIRECT_CONTACT_ONLY) { bindSkipLinks(); return; }
+
   var DIRECT_API = 'https://ffdmmxffzewqiacsuvhr.supabase.co/functions/v1/insurespr-api';
   var OFFICIAL_HOSTS = ['insuresprhealth.co.za', 'www.insuresprhealth.co.za'];
   var USE_SAME_ORIGIN_BRIDGE = OFFICIAL_HOSTS.indexOf(window.location.hostname.toLowerCase()) !== -1;

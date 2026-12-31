@@ -36,7 +36,7 @@ for (const [slug, hub] of newServices) {
   assert.ok(html.includes('name="twitter:card"'), `${file} must have Twitter metadata`);
   const primaryRoute = slug === 'workplace-chest-x-ray'
     ? 'workforce.html#request-quote'
-    : `book.html?service=${slug}`;
+    : 'book.html';
   assert.ok(html.includes(primaryRoute), `${file} must route its primary request to the matching journey`);
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${file} must contain one H1`);
   assert.equal((html.match(/<dl class="service-answers">/g) || []).length, 1, `${file} must contain one practical-answer list`);
@@ -163,4 +163,21 @@ for (const file of ['book.html','contact.html','workforce.html']) {
   const html = text(file);
   assert.match(html, /class="form-gate-actions"/, `${file}: direct help links must remain visible when secure intake is unavailable`);
   assert.match(html, /<fieldset class="js-form-gate" data-form-gate disabled inert>/, `${file}: secure intake must still start fail-closed`);
+}
+
+// Public callback routing is generic; images below the hero are all illustrative.
+const photographicAssets = new Set(['performance-dxa.webp','strong.webp','prevent.webp','reclaim.webp','workforce-team.webp','workforce-med.webp','nurse.webp']);
+for (const file of editorialPages) {
+ const html=text(file);
+ assert.doesNotMatch(html,/href="book\.html\?service=/,file+' must not pass a health route in the booking URL');
+ const main=html.match(/<main\b[\s\S]*?<\/main>/)?.[0]||'';
+ for (const section of main.split(/(?=<section\b)/).slice(2)) {
+   for (const [,src] of section.matchAll(/<img\b[^>]*src="assets\/([^"]+)"/g)) {
+     assert.ok(!photographicAssets.has(src),file+' contains a photo below its hero: '+src);
+   }
+ }
+}
+for (const asset of ["care-spr-performance.webp","care-spr-strength.webp","care-spr-prevention.webp","care-spr-recovery.webp","care-employer-xray.webp","care-occupational-check.webp","care-osteoporosis-support.webp","care-contact-coordinator.webp"]) {
+ assert.ok(existsSync(join(ROOT,'assets',asset)),asset+' must exist');
+ assert.ok(editorialPages.some(file=>text(file).includes('src="assets/'+asset+'"')),asset+' must be rendered');
 }

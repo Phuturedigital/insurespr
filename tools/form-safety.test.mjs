@@ -58,7 +58,17 @@ const server = createServer(async (request, response) => {
     return;
   }
   try {
-    const body = await readFile(target);
+    let body = await readFile(target);
+    // Loopback-only fixture restores the previously gated intake for retained regression tests.
+    // The separate direct-mode test serves the unmodified deployed source.
+    if (request.headers['x-insurespr-direct-mode-test'] !== '1') {
+      if (target.endsWith('.html')) body = body.toString('utf8')
+        .replace(/<!-- direct-contact:start -->[\s\S]*?<!-- direct-contact:end -->/g, '')
+        .replace(/<template data-paused-intake>([\s\S]*?)<\/template>/g, '$1')
+        .replace(/ data-direct-contact-page/g, '');
+      if (target.endsWith('production.js')) body = body.toString('utf8')
+        .replace('var DIRECT_CONTACT_ONLY = true;', 'var DIRECT_CONTACT_ONLY = false;');
+    }
     response.writeHead(200, { 'Content-Type': contentType(target) });
     response.end(body);
   } catch (_) {
@@ -374,6 +384,79 @@ async function assertMarketingSanitization(browser, base) {
   await context.close();
 }
 
+async function assertDirectContactMode(browser, base) {
+  for (const javaScriptEnabled of [true, false]) {
+    const context = await browser.newContext({javaScriptEnabled, viewport:{width:390,height:844}, extraHTTPHeaders:{'x-insurespr-direct-mode-test':'1'}});
+    let apiCalls = 0;
+    await context.route(apiPattern, route => { apiCalls++; return route.abort(); });
+    await context.route('**/api/insurespr**', route => { apiCalls++; return route.abort(); });
+    await context.route('https://challenges.cloudflare.com/**', route => { apiCalls++; return route.abort(); });
+    for (const route of ['book.html','contact.html','workforce.html','manage-booking.html','booking-confirmation.html']) {
+      const page = await context.newPage();
+      await page.goto(base+'/'+route, {waitUntil:'load'});
+      const panel = page.locator('[data-direct-contact-panel]');
+      assert.equal(await panel.count(),1);
+      assert.equal(await panel.isVisible(), true);
+      assert.equal(await page.locator('form, input[name], textarea[name], select[name]').count(),0, route+' must render no intake forms or named data inputs');
+      if (route === 'book.html') {
+        const prefs = page.locator('[data-callback-preferences]');
+        assert.equal(await prefs.isVisible(), javaScriptEnabled);
+        if (javaScriptEnabled) {
+          const date = page.locator('#callback-date');
+          const min = await date.getAttribute('min');
+          assert.match(min, /^\d{4}-\d{2}-\d{2}$/);
+          const future = new Date(Date.parse(min+'T12:00:00Z')+3*86400000).toISOString().slice(0,10);
+          const past = new Date(Date.parse(min+'T12:00:00Z')-86400000).toISOString().slice(0,10);
+          await date.fill(future);
+          await page.locator('#callback-time').selectOption('afternoon');
+          const callbackHref = await panel.locator('[data-callback-whatsapp]').getAttribute('href');
+          const draftURL = new URL(callbackHref);
+          assert.equal(draftURL.origin+draftURL.pathname,'https://wa.me/27834507861');
+          assert.deepEqual([...draftURL.searchParams.keys()],['text']);
+          assert.equal(draftURL.searchParams.get('text'),'Hello InsureSPR, please call me back to discuss an appointment. Preferred date: '+future+'. Preferred time: Afternoon (12:00–17:00). I understand this is a request, not a confirmed appointment.');
+          assert.equal(await page.locator('.mobile-quick-actions [data-callback-whatsapp]').getAttribute('href'),callbackHref);
+          assert.match(await page.locator('[data-callback-message]').textContent(), new RegExp(future));
+          await date.fill(past);
+          assert.equal(await panel.locator('[data-callback-whatsapp]').getAttribute('href'),null);
+          assert.equal(await date.getAttribute('aria-invalid'),'true');
+          await page.locator('[data-callback-clear]').click();
+          assert.equal(await date.inputValue(),'');
+          assert.match(await panel.locator('[data-callback-whatsapp]').getAttribute('href'),/Flexible%20%2F%20please%20call/);
+          assert.equal(await page.evaluate(()=>location.search),'');
+        }
+      } else {
+        assert.equal(await page.locator('input,textarea,select').count(),0);
+      }
+      assert.match(await panel.locator('a[href^="mailto:"]').first().getAttribute('href'), /^mailto:motselisi@bonevc\.co\.za\?subject=/);
+      assert.match(await panel.locator('a[href^="https://wa.me/"]').getAttribute('href'), /^https:\/\/wa\.me\/27834507861\?text=/);
+      assert.equal(await panel.locator('a[href^="tel:"]').getAttribute('href'),'tel:+27834507861');
+      assert.match(await panel.innerText(), /do not send clinical records/i);
+      if (['book.html','contact.html','workforce.html'].includes(route)) {
+        assert.equal(await page.locator('.mobile-quick-actions a[href^="mailto:"]').isVisible(), true);
+        assert.equal(await page.locator('.mobile-quick-actions a[href^="https://wa.me/"]').isVisible(), true);
+      }
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= document.documentElement.clientWidth),true,route+' fits mobile');
+      await page.close();
+    }
+    if (javaScriptEnabled) {
+      const page = await context.newPage();
+      await page.goto(base+'/index.html',{waitUntil:'load'});
+      await page.locator('.nav-toggle').click();
+      await page.locator('#nav-links a[href="book.html"]').click();
+      const frame = page.frameLocator('dialog.booking-dialog iframe');
+      await frame.locator('[data-direct-contact-panel]').waitFor();
+      assert.equal(await frame.locator('form').count(), 0);
+      await frame.locator('[data-callback-preferences]').waitFor();
+      await frame.locator('#callback-time').selectOption('morning');
+      assert.match(await frame.locator('[data-callback-whatsapp]').first().getAttribute('href'), /Morning/);
+      await page.locator('dialog.booking-dialog button[aria-label="Close booking"]').click();
+      assert.equal(await page.locator('dialog.booking-dialog').isVisible(),false);
+      await page.close();
+    }
+    assert.equal(apiCalls,0,'direct mode must not contact intake or analytics services');
+    await context.close();
+  }
+}
 const source = await readFile(path.join(root, 'production.js'), 'utf8');
 assert.match(source, /booking_request_submitted/);
 assert.doesNotMatch(source, /booking_completed/);
@@ -382,6 +465,7 @@ const port = await listen();
 const base = `http://127.0.0.1:${port}`;
 const browser = await chromium.launch({ headless: true });
 try {
+  await assertDirectContactMode(browser, base);
   await assertClosedNativeForm(browser, base, false, false);
   await assertClosedNativeForm(browser, base, true, true);
   await assertApprovedForms(browser, base);

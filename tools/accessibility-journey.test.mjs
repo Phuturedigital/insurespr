@@ -91,7 +91,17 @@ const server = createServer(async (request, response) => {
   }
 
   try {
-    const body = await readFile(target);
+    let body = await readFile(target);
+    // Loopback-only fixture restores the previously gated intake for retained regression tests.
+    // The separate direct-mode test serves the unmodified deployed source.
+    if (request.headers['x-insurespr-direct-mode-test'] !== '1') {
+      if (target.endsWith('.html')) body = body.toString('utf8')
+        .replace(/<!-- direct-contact:start -->[\s\S]*?<!-- direct-contact:end -->/g, '')
+        .replace(/<template data-paused-intake>([\s\S]*?)<\/template>/g, '$1')
+        .replace(/ data-direct-contact-page/g, '');
+      if (target.endsWith('production.js')) body = body.toString('utf8')
+        .replace('var DIRECT_CONTACT_ONLY = true;', 'var DIRECT_CONTACT_ONLY = false;');
+    }
     response.writeHead(200, { 'Content-Type': contentType(target), 'Cache-Control': 'no-store' });
     response.end(body);
   } catch (_) {
