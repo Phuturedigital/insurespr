@@ -181,3 +181,31 @@ for (const asset of ["care-spr-performance.webp","care-spr-strength.webp","care-
  assert.ok(existsSync(join(ROOT,'assets',asset)),asset+' must exist');
  assert.ok(editorialPages.some(file=>text(file).includes('src="assets/'+asset+'"')),asset+' must be rendered');
 }
+
+// The owner selected the Body & Bone Scan illustrated hero as the visual reference.
+// Every service and key information page now opens with a spot illustration;
+// the landing page alone retains the photographic carousel.
+const illustratedHeroPages = [
+  'about.html','book.html','contact.html','spr.html','xray.html','scanning.html','workforce.html',
+  'dxa-bone-density.html','dxa-body-composition.html','osteoporosis-care.html',
+  'runner-athlete-bone-health.html','menopause-bone-health.html','treatment-related-bone-health.html',
+  'post-fracture-bone-health.html','body-composition-progress.html','long-term-condition-bone-health.html',
+  'primary-healthcare-x-ray.html','musculoskeletal-x-ray.html','chest-x-ray.html',
+  'orthopaedic-follow-up-x-ray.html','visa-chest-x-ray.html','workplace-chest-x-ray.html','workplace-medicals.html'
+];
+for(const file of illustratedHeroPages) {
+  const html = text(file);
+  const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] || '';
+  const first = main.match(/<section\b[\s\S]*?<\/section>/)?.[0] || '';
+  assert.match(first, /service-hero/, file+' opens with an illustrated service hero');
+  assert.match(first, /class="[^"]*care-illustration[^"]*"[^>]*><img src="assets\/care-/,file+' hero art must not crop or use a photo');
+  for(const [,src] of main.matchAll(/<img\b[^>]*src="assets\/([^"]+)"/g)) {
+    assert.match(src,/^care-/ ,file+' contains a non-illustration: '+src);
+    assert.ok(existsSync(join(ROOT,'assets',src)),file+' missing '+src);
+  }
+}
+assert.match(home, /class="hero-slide is-active" src="assets\/hero-practice.webp"/, 'Homepage photographic hero retained');
+for(const name of ['care-general-request.webp','care-runner-dxa.webp','care-treatment-consult.webp','care-post-fracture.webp']) {
+  assert.ok(illustratedHeroPages.some(file=>text(file).includes('src="assets/'+name+'"')),name+' rendered in relevant context');
+}
+console.log('Illustrated hero and homepage-only photography contract passed');

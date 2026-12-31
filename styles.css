@@ -2167,9 +2167,9 @@ html:not(.site-ready) [data-rail-next] { display: none; }
 @media (min-width: 680px) { .direct-contact-actions { grid-template-columns: repeat(2,minmax(0,1fr)); } .direct-contact-actions .btn:first-child { grid-column:1/-1; } }
 
 /* New editorial art is fully framed, preserving complete illustrated scenes. */
-.spr-feature-photo img[src*="care-spr-"] { object-fit:contain; object-position:center; background:#f5efe4; }
-.spr-deep-pillar--media .card-media:has(img[src*="care-spr-"]) { aspect-ratio: 3 / 2; background:#f5efe4; }
-.spr-deep-pillar--media .card-media img[src*="care-spr-"], .card-media img[src*="care-occupational-"], .card-media img[src*="care-osteoporosis-"], .media img[src*="care-employer-"] { object-fit:contain; object-position:center; background:#f5efe4; }
+.spr-feature-photo img[src*="care-spr-"] { object-fit:contain; object-position:center; background:#fff; }
+.spr-deep-pillar--media .card-media:has(img[src*="care-spr-"]) { aspect-ratio: 3 / 2; background:#fff; }
+.spr-deep-pillar--media .card-media img[src*="care-spr-"], .card-media img[src*="care-occupational-"], .card-media img[src*="care-osteoporosis-"], .media img[src*="care-employer-"] { object-fit:contain; object-position:center; background:#fff; }
 .callback-preferences { min-width:0; margin: 1.3rem 0 1rem; padding: 1.15rem; border:1px solid var(--line-2); border-radius:14px; background:var(--ground-2); }
 .callback-preferences[hidden] { display:none; }
 .callback-preferences legend { font-weight:700; font-size:.95rem; color:var(--ink); padding:0 .3rem; }
@@ -2195,3 +2195,11 @@ html.booking-embed .booking-privacy-note { padding:.45rem .6rem; margin-bottom:.
 html.booking-embed .direct-contact-panel { padding-block:.2rem .5rem; }
 html.booking-embed .direct-contact-panel .eyebrow { margin-bottom:.3rem; }
 html.booking-embed .direct-contact-panel .card-title { margin:.25rem 0 .35rem; }
+
+/* One spot illustration language: the artwork and its white field are visible in full. */
+.service-hero .media.care-illustration { background:#fff; padding:clamp(.5rem,2vw,1.25rem); }
+.service-hero .media.care-illustration img[width][height] { width:100%; max-width:100%; height:auto; max-height:100%; object-fit:contain; object-position:center; }
+.spr-feature-photo.care-illustration, .card-media.care-illustration { background:#fff; }
+.spr-feature-photo.care-illustration img[width][height] { max-width:100%; max-height:100%; width:100%; height:auto; object-fit:contain; }
+#appointment-preferences { scroll-margin-top: 92px; }
+@media (max-width: 1000px) { .service-hero .media.care-illustration { min-height: 0; aspect-ratio: 16 / 10; padding:.7rem; } .service-hero .media.care-illustration img[width][height] { width:auto; max-width:100%; height:auto; max-height:100%; } }
