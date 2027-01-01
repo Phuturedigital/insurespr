@@ -38,26 +38,37 @@ try {
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,file+' no horizontal page overflow '+width);
       const order=await page.locator('main > section[data-patient-mobile-order]').evaluateAll(nodes=>nodes.map(n=>Number(n.dataset.patientMobileOrder)));
       if(mobile) assert.deepEqual(order,order.slice().sort((a,b)=>a-b),file+' mobile DOM order');
-      if(!mobile && file==='index.html') assert.deepEqual(order,[0,4,1,5,2,3,6],file+' original desktop order');
+      if(!mobile && file==='index.html') assert.deepEqual(order,[0,1,2],file+' patient guide desktop order');
       const image=page.locator('main > section').first().locator('img').first();
       await image.scrollIntoViewIfNeeded();
       assert.ok(await image.evaluate(img=>img.complete && img.naturalWidth>0),file+' hero artwork loads');
       if(file==='index.html'&&mobile) {
-        const shortcuts=await page.locator('.hero-route-pills a').evaluateAll(as=>as.map(a=>({rect:a.getBoundingClientRect().toJSON(),visible:getComputedStyle(a).display!=='none'})));
-        const visible=shortcuts.filter(a=>a.visible&&a.rect.width>0);
-        assert.equal(visible.length,4);
-        assert.ok(visible.every(a=>a.rect.height>=44&&a.rect.left>=0&&a.rect.right<=width), 'four usable mobile shortcuts');
+        const shortcuts=await page.locator('#choose-your-route .route-card').evaluateAll(as=>as.map(a=>({rect:a.getBoundingClientRect().toJSON()})));
+        assert.equal(shortcuts.length,3);
+        assert.ok(shortcuts.every(a=>a.rect.height>=44&&a.rect.left>=0&&a.rect.right<=width), 'three usable illustrated mobile service routes');
       }
       if(file==='scanning.html') {
-        assert.equal(await page.locator('.patient-mobile-links').isVisible(),mobile);
+        assert.equal(await page.locator('.guide-service-guide .guide-topic').count(),3);
       }
     }
     if(mobile) {
+      await page.goto(base+'/xray.html');
+      const xrayTopics=page.locator('.guide-service-guide .guide-topic');
+      assert.equal(await xrayTopics.count(),5);
+      assert.equal(await page.locator('.guide-service-guide .guide-topic[open]').count(),0);
+      await xrayTopics.filter({hasText:'broken a bone'}).locator('summary').click();
+      assert.ok(await xrayTopics.filter({hasText:'broken a bone'}).locator('figure img').isVisible());
+      await xrayTopics.filter({hasText:'Travelling'}).locator('summary').click();
+      assert.equal(await page.locator('.guide-service-guide .guide-topic[open]').count(),1);
+      assert.ok(await xrayTopics.filter({hasText:'Travelling'}).locator('a[href="visa-chest-x-ray.html"]').isVisible());
       await page.goto(base+'/index.html');
-      await page.locator('.hero-route-pills a[href="dxa-body-composition.html"]').click();
+      await page.locator('#choose-your-route a[href="scanning.html"]').click();
+      await page.locator('.guide-service-guide .guide-topic').filter({hasText:'Getting stronger'}).locator('summary').click();
+      await page.locator('.guide-service-guide a[href="dxa-body-composition.html"]').click();
       assert.ok(page.url().endsWith('/dxa-body-composition.html'));
       await page.goto(base+'/scanning.html');
-      await page.locator('.patient-mobile-links a[href="dxa-bone-density.html"]').click();
+      await page.locator('.guide-service-guide .guide-topic').filter({hasText:'Concerned about weaker bones'}).locator('summary').click();
+      await page.locator('.guide-service-guide a[href="dxa-bone-density.html"]').click();
       assert.ok(page.url().endsWith('/dxa-bone-density.html'));
       await page.goto(base+'/book.html',{waitUntil:'domcontentloaded'});
       await page.locator('#callback-date').waitFor({state:'visible'});
@@ -85,7 +96,7 @@ try {
   await c.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
   const page=await c.newPage(); await page.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
   await page.setViewportSize({width:1440,height:900});
-  await page.waitForFunction(()=>document.querySelectorAll('main > section[data-patient-mobile-order]')[1].dataset.patientMobileOrder==='4');
+  await page.waitForFunction(()=>document.querySelectorAll('main > section[data-patient-mobile-order]')[1].dataset.patientMobileOrder==='1');
   assert.equal(await page.locator('main h1').innerText(),titles['index.html'][0]);
   await c.close();
   console.log('✓ Desktop message and source order restored on resize');

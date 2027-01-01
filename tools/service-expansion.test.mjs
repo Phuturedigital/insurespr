@@ -59,7 +59,7 @@ for (const [slug, hub] of newServices) {
 }
 
 for (const slug of newServices.filter(([, hub]) => hub === 'scanning.html').map(([slug]) => slug)) {
-  assert.ok(home.includes(`href="${slug}.html"`), `homepage pathway rail must expose ${slug}`);
+  assert.ok(home.includes(`href="scanning.html"`) && text("scanning.html").includes(`href="${slug}.html"`), `homepage guide must link to the scan hub containing ${slug}`);
 }
 
 const visa = text('visa-chest-x-ray.html');
@@ -73,7 +73,7 @@ assert.ok(visa.includes('2024 Immigration Regulations amendment'), 'administrati
 assert.ok(visa.includes('DHA Directive 10 of 2026'), 'administrative page must cite the 2026 waiver');
 
 for (const [label, html] of [['visa page', visa], ['X-Ray hub', xray], ['general X-Ray page', primary]]) {
-  assert.doesNotMatch(html, /walk-ins are welcome/i, `${label} must not preserve the legacy walk-in claim`);
+  assert.doesNotMatch(html, /guaranteed walk-in examination/i, `${label} must not guarantee walk-in examinations`);
   assert.doesNotMatch(html, /no referral required/i, `${label} must not advertise referral-free exposure`);
   assert.doesNotMatch(html, /TB-free|guaranteed TB|diagnoses TB by X-ray/i, `${label} must not overclaim chest X-ray capability`);
 }
@@ -103,14 +103,14 @@ console.log(`Service expansion contract passed for ${newServices.length} new Joh
 
 // Editorial image and icon consistency contract. No visible per-image illustration label.
 const editorialAssets = [
-  "care-chest-review.webp",
-  "care-workplace-check.webp",
-  "care-bone-consult.webp",
-  "care-athlete-dxa.webp",
-  "care-arm-position.webp",
+  "care-guide-chest.webp",
+  "care-guide-workplace.webp",
+  "care-guide-older-bone.webp",
+  "care-guide-body-composition.webp",
+  "care-guide-foot.webp",
   "care-reception.webp",
-  "care-walking.webp",
-  "care-team-planning.webp"
+  "care-guide-midlife.webp",
+  "care-inclusive-employer.webp"
 ];
 const editorialPages = [
   "index.html",
@@ -177,14 +177,14 @@ for (const file of editorialPages) {
    }
  }
 }
-for (const asset of ["care-spr-performance.webp","care-spr-strength.webp","care-spr-prevention.webp","care-spr-recovery.webp","care-employer-xray.webp","care-occupational-check.webp","care-osteoporosis-support.webp","care-contact-coordinator.webp"]) {
+for (const asset of ["care-spr-performance.webp","care-spr-strength.webp","care-spr-prevention.webp","care-spr-recovery.webp","care-employer-xray.webp","care-occupational-check.webp","care-guide-osteoporosis.webp","care-contact-coordinator.webp"]) {
  assert.ok(existsSync(join(ROOT,'assets',asset)),asset+' must exist');
  assert.ok(editorialPages.some(file=>text(file).includes('src="assets/'+asset+'"')),asset+' must be rendered');
 }
 
 // The owner selected the Body & Bone Scan illustrated hero as the visual reference.
 // Every service and key information page now opens with a spot illustration;
-// the landing page alone retains the photographic carousel.
+// the landing page also uses an illustrated hero.
 const illustratedHeroPages = [
   'about.html','book.html','contact.html','spr.html','xray.html','scanning.html','workforce.html',
   'dxa-bone-density.html','dxa-body-composition.html','osteoporosis-care.html',
@@ -204,8 +204,9 @@ for(const file of illustratedHeroPages) {
     assert.ok(existsSync(join(ROOT,'assets',src)),file+' missing '+src);
   }
 }
-assert.match(home, /class="hero-slide is-active" src="assets\/hero-practice.webp"/, 'Homepage photographic hero retained');
-for(const name of ['care-general-request.webp','care-runner-dxa.webp','care-treatment-consult.webp','care-post-fracture.webp']) {
+assert.match(home, /class="guide-home-art"><img src="assets\/care-guide-welcome.webp"/, 'Homepage has illustrated patient guide hero');
+assert.doesNotMatch(home, /class="hero-slide/, 'No photographic slides retained');
+for(const name of ['care-general-request.webp','care-guide-runner.webp','care-treatment-consult.webp','care-guide-fracture.webp']) {
   assert.ok(illustratedHeroPages.some(file=>text(file).includes('src="assets/'+name+'"')),name+' rendered in relevant context');
 }
-console.log('Illustrated hero and homepage-only photography contract passed');
+console.log('Illustrated hero and all-illustration contract passed');
