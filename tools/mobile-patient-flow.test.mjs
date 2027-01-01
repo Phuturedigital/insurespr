@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { dirname, resolve, extname, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadPlaywright } from './load-playwright.mjs';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'application/javascript','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml'};
+const server=createServer(async(req,res)=>{
+  const url=new URL(req.url,'http://127.0.0.1');
+  const path=resolve(root,'.'+url.pathname);
+  if(!path.startsWith(root+sep)) {res.writeHead(403).end();return;}
+  try {const bytes=await readFile(path);res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream'}).end(bytes);}
+  catch {res.writeHead(404).end();}
+});
+await new Promise((resolve)=>server.listen(0,'127.0.0.1',resolve));
+const base='http://127.0.0.1:'+server.address().port;
+const { chromium }=loadPlaywright();
+const browser=await chromium.launch({headless:true});
+const titles={
+ 'index.html':['Precision health. Clear next steps.','X-rays, scans and medicals in Randburg'],
+ 'scanning.html':['See progress that weight alone cannot show','Body and bone scans'],
+ 'xray.html':['X-Ray services on Malibongwe Drive, Randburg','X-rays in Randburg'],
+ 'workforce.html':['Medical services for employers, with a dedicated quote journey','Workplace medicals for employers'],
+ 'book.html':['Request an appointment','Request an appointment']
+};
+try {
+  for(const [width,height] of [[1440,900],[390,844],[320,740],[768,1024]]) {
+    const mobile=width<=860;
+    const ctx=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'});
+    await ctx.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
+    const page=await ctx.newPage();
+    for(const [file,headings] of Object.entries(titles)) {
+      await page.goto(base+'/'+file,{waitUntil:'domcontentloaded'});
+      const heading=await page.locator('main h1').innerText();
+      assert.equal(heading,headings[mobile?1:0],file+' correct heading '+width);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,file+' no horizontal page overflow '+width);
+      const order=await page.locator('main > section[data-patient-mobile-order]').evaluateAll(nodes=>nodes.map(n=>Number(n.dataset.patientMobileOrder)));
+      if(mobile) assert.deepEqual(order,order.slice().sort((a,b)=>a-b),file+' mobile DOM order');
+      if(!mobile && file==='index.html') assert.deepEqual(order,[0,4,1,5,2,3,6],file+' original desktop order');
+      const image=page.locator('main > section').first().locator('img').first();
+      await image.scrollIntoViewIfNeeded();
+      assert.ok(await image.evaluate(img=>img.complete && img.naturalWidth>0),file+' hero artwork loads');
+      if(file==='index.html'&&mobile) {
+        const shortcuts=await page.locator('.hero-route-pills a').evaluateAll(as=>as.map(a=>({rect:a.getBoundingClientRect().toJSON(),visible:getComputedStyle(a).display!=='none'})));
+        const visible=shortcuts.filter(a=>a.visible&&a.rect.width>0);
+        assert.equal(visible.length,4);
+        assert.ok(visible.every(a=>a.rect.height>=44&&a.rect.left>=0&&a.rect.right<=width), 'four usable mobile shortcuts');
+      }
+      if(file==='scanning.html') {
+        assert.equal(await page.locator('.patient-mobile-links').isVisible(),mobile);
+      }
+    }
+    if(mobile) {
+      await page.goto(base+'/index.html');
+      await page.locator('.hero-route-pills a[href="dxa-body-composition.html"]').click();
+      assert.ok(page.url().endsWith('/dxa-body-composition.html'));
+      await page.goto(base+'/scanning.html');
+      await page.locator('.patient-mobile-links a[href="dxa-bone-density.html"]').click();
+      assert.ok(page.url().endsWith('/dxa-bone-density.html'));
+      await page.goto(base+'/book.html',{waitUntil:'domcontentloaded'});
+      await page.locator('#callback-date').waitFor({state:'visible'});
+      const today=await page.locator('#callback-date').getAttribute('min');
+      assert.ok(today);
+      await page.locator('#callback-date').fill(today);
+      await page.locator('#callback-time').selectOption('morning');
+      const link=new URL(await page.locator('[data-callback-whatsapp]').getAttribute('href'));
+      assert.equal(link.hostname,'wa.me');
+      assert.equal(link.pathname,'/27834507861');
+      assert.match(link.searchParams.get('text'),/Preferred time: Morning/);
+      assert.match(link.searchParams.get('text'),/not a confirmed appointment/);
+      assert.match(link.searchParams.get('text'),new RegExp(today));
+      assert.doesNotMatch(link.searchParams.get('text'),/DXA|bone|diagnosis|medical aid/i);
+      // Never open WhatsApp, never submit a booking or invoke any provider.
+    }
+    console.log('✓ Patient flow, headings, illustrations, no horizontal overflow at '+width+'px');
+    await ctx.close();
+  }
+  // Confirm the mobile reordering also reverses when an existing browser widens.
+  const c=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  await c.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+  const page=await c.newPage(); await page.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
+  await page.setViewportSize({width:1440,height:900});
+  await page.waitForFunction(()=>document.querySelectorAll('main > section[data-patient-mobile-order]')[1].dataset.patientMobileOrder==='4');
+  assert.equal(await page.locator('main h1').innerText(),titles['index.html'][0]);
+  await c.close();
+  console.log('✓ Desktop message and source order restored on resize');
+} finally {
+  await browser.close();
+  await new Promise(resolve=>server.close(resolve));
+}

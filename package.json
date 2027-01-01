@@ -37,7 +37,7 @@
     "test:deno:check": "deno check --config supabase/functions/insurespr-api/deno.json supabase/functions/insurespr-api/index.ts supabase/functions/insurespr-api/turnstile.ts supabase/functions/insurespr-api/proxy-attestation.ts supabase/functions/insurespr-api/index.test.ts supabase/functions/insurespr-api/turnstile.test.ts supabase/functions/insurespr-api/proxy-attestation.test.ts && deno check --config supabase/functions/insurespr-notifications/deno.json supabase/functions/insurespr-notifications/index.ts supabase/functions/insurespr-notifications/index.test.ts",
     "test:deno:api": "deno test --allow-env --config supabase/functions/insurespr-api/deno.json supabase/functions/insurespr-api/index.test.ts supabase/functions/insurespr-api/turnstile.test.ts supabase/functions/insurespr-api/proxy-attestation.test.ts",
     "test:deno:notifications": "deno test --allow-env --config supabase/functions/insurespr-notifications/deno.json supabase/functions/insurespr-notifications/index.test.ts",
-    "test:browser": "npm run test:form-safety && npm run test:booking-journey && npm run test:accessibility",
+    "test:browser": "npm run test:form-safety && npm run test:booking-journey && npm run test:accessibility && node tools/mobile-patient-flow.test.mjs",
     "test:form-safety": "node tools/form-safety.test.mjs",
     "test:booking-journey": "node tools/booking-journey.test.mjs",
     "test:accessibility": "node tools/accessibility-journey.test.mjs",

@@ -2203,3 +2203,168 @@ html.booking-embed .direct-contact-panel .card-title { margin:.25rem 0 .35rem; }
 .spr-feature-photo.care-illustration img[width][height] { max-width:100%; max-height:100%; width:100%; height:auto; object-fit:contain; }
 #appointment-preferences { scroll-margin-top: 92px; }
 @media (max-width: 1000px) { .service-hero .media.care-illustration { min-height: 0; aspect-ratio: 16 / 10; padding:.7rem; } .service-hero .media.care-illustration img[width][height] { width:auto; max-width:100%; height:auto; max-height:100%; } }
+
+/* Patient-first mobile reading flow; desktop editorial treatment is unchanged. */
+.patient-mobile-copy, .patient-mobile-links { display: none; }
+@media (max-width: 860px) {
+  .patient-mobile-copy { display: inline; }
+  .patient-desktop-copy { display: none; }
+  .home-page .hero-copy h1 { max-width: 20ch; font-size: clamp(1.95rem, 7vw, 3.5rem); line-height: 1.08; letter-spacing: -.035em; text-transform: none; }
+  .home-page .hero-copy .hero-note { margin-top: .7rem; }
+  .home-page .hero-route-pills { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; margin-top: 1rem; }
+  .home-page .hero-route-pills a { justify-content: flex-start; min-height: 46px; border-radius: 8px; padding: .65rem .85rem; line-height: 1.25; }
+  .service-hero .split > :first-child { order: 0; }
+  .service-hero .split > .media { order: 1; }
+  .service-hero .split > :first-child { padding: clamp(1.1rem, 4.5vw, 1.65rem); }
+  .service-hero h1 { font-size: clamp(1.8rem, 7vw, 2.5rem); line-height: 1.12; }
+  .service-hero .lede { font-size: 1rem; line-height: 1.55; }
+  .patient-mobile-links { display: grid; margin: 1rem 0; border-top: 1px solid var(--line); }
+  .patient-mobile-links a { display: flex; justify-content: space-between; align-items: center; min-height: 46px; gap: .75rem; padding: .65rem .2rem; border-bottom: 1px solid var(--line); color: var(--azure); font-size: 1rem; font-weight: 600; text-decoration: underline; text-underline-offset: .15em; }
+  .patient-mobile-links a:focus-visible { outline: 3px solid var(--azure); outline-offset: 3px; }
+  .patient-mobile-links a span { flex-shrink: 0; }
+  #xray-services-title, #request-quote { scroll-margin-top: 90px; }
+}
+@media (max-width: 620px) {
+  .home-page .hero-visual { min-height: 190px; aspect-ratio: 16 / 9; }
+  .home-page .hero-copy { padding-bottom: 1.25rem; }
+  .service-hero .media.care-illustration { aspect-ratio: 16 / 8.5; padding: .45rem; }
+  .pathway-rail, .procedure-strip { grid-template-columns: minmax(0,1fr); grid-auto-flow: row; grid-auto-columns: auto; margin-inline: 0; padding-inline: 0; overflow: visible; gap: 0; scroll-snap-type: none; border: 0; border-radius: 0; background: transparent; }
+  .pathway-link, .pathway-link:nth-child(even), .pathway-link:nth-child(3n) { min-height: 0; padding: .85rem 0; background: transparent; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; color: var(--ink); align-items: center; gap: .75rem; }
+  .pathway-link:nth-child(3n) .pathway-icon { border-color: var(--line-2); color: var(--azure); }
+  .pathway-link:nth-child(3n) .pathway-kicker { color: var(--cyan-ink); }
+  .pathway-link:nth-child(3n) .pathway-copy p { color: var(--muted); }
+  .pathway-link:nth-child(3n) .pathway-arrow { color: var(--azure); }
+  .pathway-copy strong { font-size: 1.08rem; line-height: 1.3; }
+  .pathway-copy p { font-size: .93rem; }
+  .procedure-link { min-height: 64px; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .25rem .65rem; padding: .8rem .1rem; border: 0; border-bottom: 1px solid var(--line-2); background: transparent; border-radius: 0; }
+  .procedure-link span:first-child { grid-column: 1; font-size: .72rem; }
+  .procedure-link strong { grid-column: 1; font-size: 1.05rem; }
+  .procedure-link b { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .service-answers { gap: 0; }
+  .service-answers > div { padding: .95rem 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
+  .service-answers > div::before { display: none; }
+  .service-answers dt { font-size: 1.06rem; }
+  .service-answers dd { font-size: .94rem; line-height: 1.6; }
+  .service-flow p { font-size: .93rem; line-height: 1.5; }
+  .route-card-copy { font-size: .93rem; line-height: 1.5; }
+  .direct-contact-actions .btn { white-space: normal; }
+}
+
+/* Primary mobile actions are concrete services, not category jargon. */
+.home-page .hero-route-pills .patient-mobile-service { display: none; }
+.patient-education .patient-facts { list-style: none; padding: 0; margin: 0 0 1rem; }
+.patient-education .patient-facts li { border-bottom: 1px solid var(--line-2); padding: .7rem 0; line-height: 1.55; }
+.patient-education .patient-facts li:first-child { border-top: 1px solid var(--line-2); }
+.patient-education .patient-facts strong { color: var(--ink); }
+@media (max-width: 860px) {
+ .home-page .hero-route-pills .patient-mobile-service { display: flex; }
+ .home-page .hero-route-pills .patient-desktop-copy { display: none; }
+}
+
+.patient-mobile-help { display: none; }
+@media (max-width: 860px) {
+ .home-page .patient-mobile-help { display: block; font-size: .9rem; line-height: 1.5; margin: .8rem 0 0; color: var(--on-ink); }
+ .home-page .patient-mobile-help a { color: #fff; text-underline-offset: .15em; font-weight: 600; }
+}
+
+/* Shared editorial hierarchy: one section background, clean illustration fields,
+   open information rows. The brand hero, image language and actual controls stay. */
+section.band-ink:has(> .wrap > .route-grid) { background: var(--paper); color: var(--ink); }
+section.band-ink:has(> .wrap > .route-grid) .head-split h2 { color: var(--ink); }
+section.band-ink:has(> .wrap > .route-grid) .head-split .section-intro { color: var(--muted); }
+.route-grid { gap: clamp(1rem, 3.5vw, 2.6rem); }
+.route-grid > .route-card, .route-grid > .service-choice--media {
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+  color: var(--ink); overflow: visible; min-height: 0;
+}
+.route-grid > .route-card .card-title, .route-grid > .service-choice--media .card-title { color: var(--ink); }
+.route-grid > .route-card p, .route-grid > .service-choice--media p { color: var(--muted); }
+.route-grid .route-card-media, .route-grid .card-media {
+  background: #fff; border-radius: 0; box-shadow: none; border: 0;
+}
+.route-grid .route-card-body, .route-grid .service-choice-body { padding: 1rem 0 .75rem; gap: .5rem; }
+.route-grid .route-icon, .route-grid .service-choice-icon {
+  background: transparent; border: 0; width: 1.7rem; height: 1.7rem; border-radius: 0; color: var(--azure); margin: 0;
+}
+.route-grid .route-action {
+  justify-content: flex-start; align-items: center; font-size: .96rem; min-height: 44px; width: auto;
+  padding: .4rem 0; gap: .6rem; color: var(--azure); background: transparent; border-radius: 0;
+  text-align: left; text-decoration: underline; text-underline-offset: .15em;
+}
+.route-grid .route-action > span { position: static; color: var(--azure); }
+.route-grid .service-choice .btn--ghost {
+  justify-content: flex-start; padding-inline: 0; border: 0; background: transparent;
+  color: var(--azure); border-radius: 0; text-decoration: underline; text-underline-offset: .15em;
+}
+.route-grid .service-choice .btn--primary { margin-top: .45rem; }
+.pathway-rail, .procedure-strip {
+  border: 0; border-radius: 0; background: transparent; overflow: visible; gap: 0 clamp(1.2rem, 3vw, 2.5rem);
+}
+.pathway-link, .pathway-link:nth-child(even), .pathway-link:nth-child(3n + 2), .pathway-link:nth-child(3n) {
+  border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background: transparent;
+  color: var(--ink); min-height: 0; padding: 1.1rem 0;
+}
+.pathway-link:nth-child(3n) .pathway-icon { border-color: var(--line-2); color: var(--azure); }
+.pathway-link:nth-child(3n) .pathway-kicker { color: var(--cyan-ink); }
+.pathway-link:nth-child(3n) .pathway-copy p { color: var(--muted); }
+.pathway-link:nth-child(3n) .pathway-arrow { color: var(--azure); }
+.pathway-link:hover, .pathway-link:nth-child(3n):hover { color: var(--azure); }
+.procedure-link { border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background: transparent; padding: .9rem .1rem; min-height: 92px; }
+.service-answers { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 clamp(1.5rem,4vw,3.5rem); }
+.service-answers > div { padding: 1.1rem 0; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background: transparent; box-shadow: none; }
+.service-answers > div::before { display: none; }
+.service-answers dt { font-size: 1.12rem; }
+.service-answers dd { font-size: .98rem; line-height: 1.6; }
+.journey-flow { border: 0; border-radius: 0; background: transparent; overflow: visible; gap: clamp(.9rem,3vw,2.25rem); }
+.journey-flow::before { display: none; }
+.journey-step { background: transparent; border-top: 1px solid var(--line-2); color: var(--ink); padding: 1rem 0; }
+.journey-number { color: var(--cyan-ink); font-size: .85rem; }
+.journey-icon { background: transparent; border-color: var(--line-2); color: var(--azure); }
+.journey-step h3 { color: var(--ink); }
+.journey-step p { color: var(--muted); }
+.spr-flow-step, .spr-flow-step:nth-of-type(2), .spr-flow-step:nth-of-type(3) {
+  background: transparent; border: 0; border-radius: 0; border-top: 1px solid var(--line-2); padding: .8rem .35rem;
+}
+.spr-flow-step:nth-of-type(3) h3 { color: var(--ink); }
+.spr-flow-step:nth-of-type(3) p { color: var(--body); }
+.spr-flow-step:nth-of-type(3) .spr-flow-code { color: var(--cyan-ink); }
+.spr-flow-step:nth-of-type(3) .spr-flow-icon { border-color: var(--line-2); color: var(--azure); }
+.book-split > .card { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding-inline: 0; }
+.callback-preferences { background: transparent; border: 0; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); padding-inline: 0; border-radius: 0; }
+.callback-message { background: transparent; padding-inline: 0; border-radius: 0; }
+@media (max-width: 860px) {
+ .service-hero .split { background: transparent; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+ .service-hero .split > :first-child { padding: .35rem 0 1rem; }
+ .service-hero .media.care-illustration { border-radius: 0; }
+ .route-grid > .route-card { grid-template-columns: minmax(90px,31%) minmax(0,1fr); align-items: center; gap: .8rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line-2); }
+ .route-grid > .route-card .route-card-media { aspect-ratio: 4 / 3; height: auto; }
+ .route-grid .route-card-body { padding: .15rem 0; gap: .35rem; }
+ .route-grid > .route-card .route-icon { display: none; }
+ .route-grid > .route-card .card-title { font-size: 1.1rem; }
+ .route-grid .route-card-copy { font-size: .94rem; }
+ .route-grid .route-action { margin-top: 0; }
+ .route-grid .service-choice--media { border-bottom: 1px solid var(--line-2); padding-bottom: 1.4rem; }
+ .route-grid .service-choice--media .card-media { aspect-ratio: 16 / 8; max-height: 200px; }
+ .route-grid .service-choice--media .service-choice-icon { display: none; }
+ .spr-story .spr-content { order: 0; }
+ .spr-story .spr-visual-grid { order: 1; }
+}
+@media (max-width: 620px) {
+ .service-answers { grid-template-columns: minmax(0,1fr); }
+ .procedure-strip { grid-template-columns: minmax(0,1fr); }
+ .procedure-link { min-height: 64px; }
+ .journey-flow { grid-template-columns: minmax(0,1fr); gap: .1rem; }
+ .journey-step { display: block; padding: .8rem 0 1rem; }
+ .journey-step-top { margin-bottom: .45rem; }
+ .journey-step h3 { margin-bottom: .25rem; }
+ .spr-visual-grid { display: block; min-height: 0; }
+ .spr-visual-grid .spr-metric, .spr-visual-grid .spr-support-photo { display: none; }
+ .spr-visual-grid .spr-feature-photo { width: 100%; aspect-ratio: 3/2; border-radius: 0; }
+ .spr-flow { display: grid; grid-template-columns: 1fr; gap: 0; }
+ .spr-flow-link { display: none; }
+ .spr-flow-step { display: grid; grid-template-columns: auto 1fr; gap: .15rem .65rem; }
+ .spr-flow-step .spr-flow-icon { grid-row: 1 / span 3; }
+ .spr-flow-step .spr-flow-code, .spr-flow-step h3, .spr-flow-step p { grid-column: 2; }
+ .spr-flow-step p { display: block; font-size: .93rem; }
+ .spr-flow-step h3 { font-size: 1.12rem; }
+}
