@@ -190,3 +190,31 @@ Official sources:
 - Guaranteed fat loss, muscle gain, performance or fracture prediction.
 - Mobile/on-site X-Ray, VFA, CT, MRI, ultrasound, mammography or other modalities
   without documentary equipment, licence and practitioner confirmation.
+
+## Patient-first content and mobile journey — 2 January 2027
+
+The owner requested a simpler mobile reading flow while retaining the desktop
+editorial message, patient-facing writing (not internal release disclosures),
+and inclusive illustrations. The homepage leads with distinct X-ray,
+body-composition, bone-density and employer-medicals choices on phones. Core
+service pages move choices ahead of supplementary health topics on mobile.
+Desktop retains the original service message, photographs/illustration style
+and editorial order; factual clarification replaces internal approval wording
+on both views. No appointment capacity, fee, medical-aid arrangement, treatment
+outcome or additional service is asserted.
+
+Public source basis and positioning:
+
+- [E-MedCentre practitioner profile](https://www.emedcentre.com/practitioners/motselisi-mosiana-radiography/) confirms radiography, DXA bone density and body composition at E-MedCentre. It references additional mobility and assessment topics; these are not new bookable services without separate owner confirmation.
+- [InsureSPR's LinkedIn](https://za.linkedin.com/company/insurespr) describes the bone, muscle and functional-movement purpose. The Strong/Prevent/Reclaim framework is retained.
+- [National Osteoporosis Foundation South Africa: DXA and bone density](https://osteoporosis.org.za/understanding-dxa-and-bone-density-results/) supports the educational description of clinical bone-density measurement, not a promise that everyone needs a scan.
+- [ISCD official adult positions](https://iscd.org/official-positions-2023/) supports body-composition terminology and comparable measurement conditions. Installed outputs remain a practice enquiry.
+- [SAHPRA medical X-ray request guidance](https://www.sahpra.org.za/document/guidelines-on-requests-for-medical-x-ray-examinations/) and [South African Occupational Health and Safety Act](https://www.labour.gov.za/DocumentCenter/Acts/Occupational%20Health%20and%20Safety/Occupational%20Health%20and%20Safety%20Act%2C%201993.pdf) inform the referral, risk and privacy boundaries; no employer fitness claim.
+- [NHS open-source frontend](https://github.com/nhsuk/nhsuk-frontend) and [NHS health-content guide](https://service-manual.nhs.uk/content/how-we-write) inform task-first information architecture and direct plain-language headings. The InsureSPR visual identity remains independent.
+- Local positioning research: [Randburg Medicross X-ray](https://www.vrprad.co.za/branches/randburg-medicross/), [Northcliff bone-density centre](https://www.abcofbreast.co.za/bone-density-scans/), [DexaFit Johannesburg](https://www.johannesburg.dexafit.com/) and [MSECH occupational health](https://msechoccupational.co.za/) show distinct local audience needs. The brand focuses on local imaging, bone and muscle health and employer enquiries without superiority or speed claims.
+
+Four additional generated spot illustrations use the existing approved art style,
+with varied age, skin tone, body size and mobility. They depict illustrative
+conversations, not actual patients or an assertion of equipment accessibility.
+No clinical data, credentials, pricing or availability is transmitted, and the
+existing generic WhatsApp callback remains unchanged.

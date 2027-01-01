@@ -28,9 +28,10 @@ test('repository evidence records only the private custody boundary', async () =
 test('public owner story does not publish private registration evidence', async () => {
   const page = await read('about.html');
 
-  assert.match(page, /Verified privately, published carefully/);
-  assert.match(page, /does not publish registration numbers, regulator status or detailed credential records/);
-  assert.match(page, /owns and founded InsureSPR Health/);
+  // Public-facing brand copy is not an internal register-evidence disclosure.
+  assert.match(page, /Strong\. Prevent\. Reclaim\./);
+  assert.match(page, /owner and founder of InsureSPR Health/i);
+  assert.doesNotMatch(page, /Verified privately, published carefully|controlled operational records|detailed credential records/i);
   assert.doesNotMatch(page, /DR\s*0*66079/i);
   assert.doesNotMatch(page, /HPCSA/i);
   assert.doesNotMatch(page, /i_reg_form/i);

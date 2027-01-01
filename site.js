@@ -44,6 +44,31 @@
     wide.addEventListener ? wide.addEventListener('change', sync) : wide.addListener(sync);
   }
 
+
+  /* Prioritize service choices on phones without changing desktop message or
+     order. Real DOM order follows the view; preserve the original for resizing.
+     With JS off, the original comprehensive pages still work and direct mobile
+     service links remain available. */
+  var mobileSections = Array.prototype.slice.call(document.querySelectorAll('main > section[data-patient-mobile-order]'));
+  if (mobileSections.length) {
+    var patientMain = mobileSections[0].parentNode;
+    var patientNarrow = window.matchMedia('(max-width: 860px)');
+    function syncPatientOrder() {
+      var focused = document.activeElement;
+      var list = patientNarrow.matches ? mobileSections.slice().sort(function (a, b) {
+        return Number(a.dataset.patientMobileOrder) - Number(b.dataset.patientMobileOrder);
+      }) : mobileSections;
+      var current = Array.prototype.slice.call(patientMain.querySelectorAll(':scope > section[data-patient-mobile-order]'));
+      if (list.every(function(section, index) { return current[index] === section; })) return;
+      list.forEach(function(section) { patientMain.appendChild(section); });
+      if (focused && focused !== document.body && focused.isConnected && document.activeElement !== focused) {
+        focused.focus({preventScroll:true});
+      }
+    }
+    syncPatientOrder();
+    patientNarrow.addEventListener ? patientNarrow.addEventListener('change', syncPatientOrder) : patientNarrow.addListener(syncPatientOrder);
+  }
+
   /* Direct callback preferences: all computation stays on this page.
      No form, storage, analytics, booking API, service name or personal details. */
   var callback = document.querySelector('[data-callback-preferences]');
