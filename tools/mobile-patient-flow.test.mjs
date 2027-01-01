@@ -65,7 +65,10 @@ try {
       assert.ok(today);
       await page.locator('#callback-date').fill(today);
       await page.locator('#callback-time').selectOption('morning');
-      const link=new URL(await page.locator('[data-callback-whatsapp]').getAttribute('href'));
+      const callbackLinks=await page.locator('[data-callback-whatsapp]').evaluateAll(links=>links.map(link=>link.href));
+      assert.ok(callbackLinks.length>=1);
+      assert.ok(callbackLinks.every(href=>href===callbackLinks[0]),'all WhatsApp actions use the same generic draft');
+      const link=new URL(callbackLinks[0]);
       assert.equal(link.hostname,'wa.me');
       assert.equal(link.pathname,'/27834507861');
       assert.match(link.searchParams.get('text'),/Preferred time: Morning/);

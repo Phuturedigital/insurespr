@@ -2368,3 +2368,30 @@ section.band-ink:has(> .wrap > .route-grid) .head-split .section-intro { color: 
  .spr-flow-step p { display: block; font-size: .93rem; }
  .spr-flow-step h3 { font-size: 1.12rem; }
 }
+
+/* Narrow phones: a single service list and an uninterrupted landing photo. */
+@media (max-width: 860px) {
+ .home-page .hero-route-pills { gap: 0; border-top: 1px solid rgb(255 255 255 / .25); }
+ .home-page .hero-route-pills a {
+   background: transparent; backdrop-filter: none; border: 0;
+   border-bottom: 1px solid rgb(255 255 255 / .25); border-radius: 0;
+   padding: .65rem .15rem; gap: .65rem; min-height: 46px;
+ }
+ .home-page .hero-route-pills a::after { content: "→"; margin-left: auto; color: var(--cyan-lift); }
+ .home-page .hero-route-pills a:hover, .home-page .hero-route-pills a:focus-visible { background: rgb(255 255 255 / .08); color: #fff; }
+ .home-page .hero-booking-panel { display: none; }
+ .home-page .hero-dots { backdrop-filter: none; background: rgb(6 18 40 / .6); }
+ .book-split .direct-contact-panel[data-direct-contact-panel="booking"] > .eyebrow { display: none; }
+ .book-split .booking-privacy-note { margin-bottom: .45rem !important; padding: .65rem 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+ .book-split .direct-contact-panel { padding-top: .25rem; }
+ .callback-fields .field { margin: 0; }
+ .callback-preferences .form-help { margin-block: .4rem; }
+ .callback-preferences .callback-clear { margin: .45rem 0 0; }
+ .callback-message { margin-top: .45rem; }
+}
+@media (max-width: 620px) {
+ .spr-story { grid-template-columns: minmax(0, 1fr); }
+ .spr-story .spr-content, .spr-story .spr-visual-grid { min-width: 0; width: 100%; }
+ .spr-flow { grid-template-columns: minmax(0, 1fr); }
+ .spr-flow-step { grid-template-columns: auto minmax(0, 1fr); }
+}
