@@ -87,35 +87,31 @@ try {
         if(!mobile){await page.locator('[data-art-index="2"]').click(); await page.waitForFunction(()=>document.querySelector('.guide-home-art img').src.includes('care-guide-older-bone.webp'));}
       }
       if(['xray.html','scanning.html','workforce.html'].includes(file)){
-        assert.equal(await page.locator('.desktop-guide-list').isVisible(),!mobile,'desktop explanations visible');
-        assert.equal(await page.locator('.guide-service-guide .guide-topic').first().isVisible(),mobile,'mobile native disclosures');
+        assert.ok(await page.locator('.desktop-guide-list').isVisible(),'illustrated service explanations visible at every screen size');
+        assert.equal(await page.locator('.guide-service-guide details').count(),0,'service information is visible without disclosures'); assert.ok(await page.locator('.desktop-guide-topic figure img').first().isVisible()); if(mobile){const positions=await page.locator('.desktop-guide-topic').first().evaluate(el=>({art:el.querySelector('figure').getBoundingClientRect().toJSON(),copy:el.querySelector('.desktop-topic-copy').getBoundingClientRect().toJSON()}));assert.ok(positions.art.right<=positions.copy.left+1,'compact side by side mobile service illustration');}
         assert.equal(await page.locator('.editorial-faq-list details').count(),5); assert.equal(await page.locator('.editorial-faq-list .faq-chevron').count(),5); if(mobile) assert.equal(await page.locator('.editorial-faq-list .guide-topic-toggle').count(),0,'FAQ chevrons differ from service disclosures');
       }
       if(file==='scanning.html') {
-        assert.equal(await page.locator('.guide-service-guide .guide-topic').count(),3);
+        assert.equal(await page.locator('.guide-service-guide .desktop-guide-topic').count(),3);
       }
     }
     if(mobile) {
       await page.goto(base+'/xray.html');
-      const xrayTopics=page.locator('.guide-service-guide .guide-topic');
+      const xrayTopics=page.locator('.guide-service-guide .desktop-guide-topic');
       assert.equal(await xrayTopics.count(),6);
-      assert.equal(await page.locator('.guide-service-guide .guide-topic[open]').count(),0);
-      await xrayTopics.filter({hasText:'broken a bone'}).locator('summary').click();
-      assert.ok(await xrayTopics.filter({hasText:'broken a bone'}).locator('figure img').isVisible());
-      await xrayTopics.filter({hasText:'Travelling'}).locator('summary').click();
-      assert.equal(await page.locator('.guide-service-guide .guide-topic[open]').count(),1);
-      assert.match(await xrayTopics.filter({hasText:'Travelling'}).locator('.guide-topic-body p').innerText(),/destinations or institutions/);
-      assert.equal(await xrayTopics.filter({hasText:'Travelling'}).locator('.guide-topic-body a').count(),0);
+      assert.equal(await page.locator('.guide-service-guide details').count(),0);
+      assert.ok(await xrayTopics.filter({hasText:'Injury or pain'}).locator('figure img').isVisible());
+      const travel=xrayTopics.filter({hasText:'Travel or study overseas'});
+      assert.match(await travel.locator('.service-detail .patient-mobile-copy').innerText(),/destinations or institutions/);
+      assert.ok(await travel.locator('figure img').isVisible());
       assert.ok(page.url().endsWith('/xray.html'));
       await page.goto(base+'/index.html');
       await page.locator('#choose-your-route a[href="scanning.html"]').click();
-      await page.locator('.guide-service-guide .guide-topic').filter({hasText:'Getting stronger'}).locator('summary').click();
-      assert.match(await page.locator('.guide-service-guide .guide-topic[open] .guide-topic-body p').innerText(),/body-composition scan estimates fat/);
-      assert.ok(page.url().endsWith('/scanning.html'));
-      await page.locator('.guide-service-guide .guide-topic').filter({hasText:'Concerned about weaker bones'}).locator('summary').click();
-      assert.match(await page.locator('.guide-service-guide .guide-topic[open] .guide-topic-body p').innerText(),/fracture risk/);
-      assert.equal(await page.locator('.guide-service-guide .guide-topic[open]').count(),1);
-      assert.equal(await page.locator('.guide-service-guide .guide-topic[open] .guide-topic-body a').count(),0);
+      const scanTopics=page.locator('.guide-service-guide .desktop-guide-topic');
+      assert.equal(await scanTopics.count(),3);
+      assert.match(await scanTopics.nth(0).locator('.service-detail .patient-mobile-copy').innerText(),/fat, lean tissue/);
+      assert.match(await scanTopics.nth(1).locator('.service-detail .patient-mobile-copy').innerText(),/fracture risk/);
+      assert.equal(await page.locator('.guide-service-guide details').count(),0);
       assert.ok(page.url().endsWith('/scanning.html'));
       await page.goto(base+'/dxa-bone-density.html');
       assert.equal(await page.locator('.service-hero .btn-row').isVisible(),false,'mobile service intro avoids repeated booking buttons');
@@ -123,9 +119,9 @@ try {
       await page.goto(base+'/spr.html');
       assert.equal(await page.locator('.guide-process-illustrated img').count(),4);
       assert.equal(await page.locator('.spr-page-hero .btn-row').count(),0);
-      await page.locator('.spr-pillar-topic summary').nth(2).click();
-      assert.ok(await page.locator('.spr-pillar-topic[open] .guide-topic-body').isVisible());
-      assert.equal(await page.locator('.spr-pillar-topic[open] .guide-topic-body a').count(),0);
+      assert.equal(await page.locator('.guide-spr-pillars .desktop-guide-topic').count(),3);
+      assert.ok(await page.locator('.guide-spr-pillars .desktop-guide-topic').nth(2).locator('figure img').isVisible());
+      assert.equal(await page.locator('.guide-spr-pillars details').count(),0);
       await page.goto(base+'/book.html',{waitUntil:'domcontentloaded'});
       await page.locator('[data-request-calendar]').waitFor({state:'visible'});
       const day=page.locator('[data-calendar-grid] button:not([disabled])').first();
