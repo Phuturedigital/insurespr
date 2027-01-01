@@ -66,7 +66,22 @@ try {
       if(file==='index.html') {
         assert.equal(await page.locator('.desktop-quick-actions').isVisible(),!mobile,'desktop quick actions only on desktop');
         assert.equal(new URL(await page.locator('.desktop-quick-chat').getAttribute('href')).hostname,'wa.me');
-        if(!mobile){await page.locator('.desktop-quick-book').click();await page.locator('dialog[open]').waitFor({state:'visible'});await page.keyboard.press('Escape');}
+        {
+          const trigger = mobile ? page.locator('.guide-hero-action-row .btn--primary') : page.locator('.desktop-quick-book');
+          await trigger.click();
+          await page.locator('dialog[open]').waitFor({state:'visible'});
+          const frame=page.frameLocator('dialog iframe');
+          await frame.locator('[data-calendar-grid] button').first().waitFor({state:'visible'});
+          const metrics=await frame.locator('.booking-request-panel').evaluate(el=>({padding:parseFloat(getComputedStyle(el).paddingLeft),width:innerWidth,scroll:document.documentElement.scrollWidth}));
+          assert.ok(metrics.padding>=12,'appointment sheet has inset content at '+width);
+          assert.ok(metrics.width>=metrics.scroll,'appointment sheet has no horizontal overflow '+width);
+          const calendar=await frame.locator('.request-schedule-column').boundingBox();
+          const contact=await frame.locator('.request-details-column').boundingBox();
+          if(mobile) assert.ok(contact.y>calendar.y,'mobile date and details stack');
+          else assert.ok(Math.abs(contact.y-calendar.y)<6 && contact.x>calendar.x,'desktop date and details sit side by side');
+          assert.equal(await frame.locator('.service-faq-section').isVisible(),false,'appointment popup excludes FAQ');
+          await page.locator('dialog .booking-dialog-bar button').click();
+        }
         assert.equal(await page.locator('.hero-art-controls').isVisible(),!mobile,'hero switching desktop only');
         assert.equal(await page.locator('.editorial-faq-list details').count(),5);
         if(!mobile){await page.locator('[data-art-index="2"]').click(); await page.waitForFunction(()=>document.querySelector('.guide-home-art img').src.includes('care-guide-older-bone.webp'));}
