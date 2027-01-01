@@ -43,6 +43,18 @@ try {
       await image.scrollIntoViewIfNeeded();
       assert.ok(await image.evaluate(img=>img.complete && img.naturalWidth>0),file+' hero artwork loads');
       if(file==='index.html'&&mobile) {
+        const rows=await page.locator('#choose-your-route .route-title').evaluateAll(nodes=>nodes.map(node=>{const i=node.querySelector('.route-icon').getBoundingClientRect(),h=node.querySelector('.card-title').getBoundingClientRect();return i.right<=h.left+1&&Math.abs((i.top+i.height/2)-(h.top+h.height/2))<2;}));
+        assert.equal(rows.length,3);assert.ok(rows.every(Boolean),'icons aligned beside headings');
+        const heroActions=await page.locator('.guide-hero-action-row .btn').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().toJSON()));
+        const heroArt=await page.locator('.guide-home-art').boundingBox();
+        assert.equal(heroActions.length,2);
+        assert.ok(heroActions[0].top>=heroArt.y+heroArt.height-1&&Math.abs(heroActions[0].top-heroActions[1].top)<2&&heroActions[0].right<=heroActions[1].left,'homepage visit actions aligned below the illustration');
+        const availability=new URL(await page.locator('.guide-hero-action-row .btn--ghost').getAttribute('href'));
+        assert.equal(availability.hostname,'wa.me');
+        assert.match(availability.searchParams.get('text'),/appointment times are available/i);
+
+      }
+      if(file==='index.html'&&mobile) {
         const shortcuts=await page.locator('#choose-your-route .route-card').evaluateAll(as=>as.map(a=>({rect:a.getBoundingClientRect().toJSON()})));
         assert.equal(shortcuts.length,3);
         assert.ok(shortcuts.every(a=>a.rect.height>=44&&a.rect.left>=0&&a.rect.right<=width), 'three usable illustrated mobile service routes');
@@ -69,6 +81,10 @@ try {
       await page.goto(base+'/scanning.html');
       await page.locator('.guide-service-guide .guide-topic').filter({hasText:'Concerned about weaker bones'}).locator('summary').click();
       await page.locator('.guide-service-guide a[href="dxa-bone-density.html"]').click();
+      const actions=await page.locator('.service-hero .btn-row > .btn').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().toJSON()));
+      assert.equal(actions.length,2);
+      assert.ok(Math.abs(actions[0].top-actions[1].top)<2&&actions[0].right<=actions[1].left&&Math.abs(actions[0].height-actions[1].height)<2,'paired mobile service actions align horizontally');
+
       assert.ok(page.url().endsWith('/dxa-bone-density.html'));
       await page.goto(base+'/book.html',{waitUntil:'domcontentloaded'});
       await page.locator('#callback-date').waitFor({state:'visible'});

@@ -2577,3 +2577,64 @@ main > section > .wrap { max-width: 1280px; margin-inline: auto; }
  .foot .foot-top h4 {margin-bottom:.2rem;}
  .guide-contact-split {grid-template-columns:minmax(0,1fr);}
 }
+
+/* Refined service label and action alignment; mobile SPR is a compact editorial feature. */
+.home-page #choose-your-route .route-title {display:flex;align-items:center;gap:.55rem;min-width:0;}
+.home-page #choose-your-route .route-title .route-icon {flex:0 0 34px;margin:0;}
+.home-page #choose-your-route .route-title .card-title {margin:0;line-height:1.24;overflow-wrap:normal;min-width:0;}
+.guide-spr-intro {background:#ccdcfa;}
+.guide-spr-head h2 {color:#163e83;}
+.guide-spr-head h2 span {display:block;}
+.guide-spr-head .eyebrow {color:#163e83;}
+.guide-spr-head p {color:#203650;}
+@media(max-width:860px) {
+ .home-page #choose-your-route .route-title {gap:.42rem;}
+ .home-page #choose-your-route .route-title .route-icon {width:28px;height:28px;flex-basis:28px;}
+ .home-page #choose-your-route .route-title .route-icon .icon {width:16px;height:16px;}
+ .home-page #choose-your-route .route-title .card-title {font-size:1.08rem;}
+ .guide-spr-intro {padding:2rem 0 2.35rem;}
+ .guide-spr-intro .wrap {display:grid;grid-template-columns:minmax(0,1fr);gap:.85rem;align-items:start;}
+ .guide-spr-intro .guide-spr-head {display:contents;}
+ .guide-spr-head > div:first-child {order:0;}
+ .guide-spr-head > div:last-child {order:2;}
+ .guide-spr-head h2 {display:flex;flex-wrap:wrap;gap:.32em;font-size:clamp(1.18rem,6.65vw,2.1rem);line-height:1.15;margin:.5rem 0 0;letter-spacing:-.045em;font-weight:650;}
+ .guide-spr-head h2 span {display:inline-block;white-space:nowrap;}
+ .guide-spr-intro .guide-spr-art {order:1;max-width:340px;margin:-.25rem auto 0;}
+ .guide-spr-head > div:last-child p {margin:.1rem 0 1rem;font-size:1rem;line-height:1.62;}
+ .btn-row:has(> .btn + .btn) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;align-items:stretch;width:100%;}
+ .btn-row:has(> .btn + .btn) > .btn {width:100%;min-width:0;min-height:48px;justify-content:center;align-items:center;margin:0;white-space:normal;text-align:center;line-height:1.25;font-size:.88rem;gap:.38rem;padding:.6rem .66rem;}
+ .btn-row:has(> .btn + .btn) > .btn .icon {flex:0 0 1rem;width:1rem;height:1rem;}
+ .btn-row:has(> .btn + .btn) > .btn span {min-width:0;overflow-wrap:anywhere;}
+}
+@media(max-width:360px){
+ .home-page #choose-your-route .route-title .card-title {font-size:.99rem;}
+ .home-page #choose-your-route .route-title .route-icon {width:24px;height:24px;flex-basis:24px;}
+ .btn-row:has(> .btn + .btn) > .btn {font-size:.82rem;padding:.6rem .45rem;gap:.25rem;}
+}
+
+.action-label-compact {display:none;}
+@media(max-width:860px){
+ .service-hero .btn-row .action-label-wide {display:none;}
+ .service-hero .btn-row .action-label-compact {display:inline;}
+ .service-hero .btn-row:has(> .btn + .btn) > .btn {min-height:48px;font-size:.91rem;}
+}
+@media(max-width:360px){.service-hero .btn-row:has(> .btn + .btn) > .btn {font-size:.82rem;}}
+
+/* Home: introduction, open illustration, two clear visit actions. */
+.home-page .hero-card.guide-home-hero {grid-template-areas:"intro art" "actions art";grid-template-rows:auto auto;column-gap:clamp(1.1rem,3vw,3rem);row-gap:1.2rem;align-content:center;}
+.home-page .guide-home-hero .hero-copy {grid-area:intro;align-self:end;}
+.home-page .guide-home-hero .guide-home-art {grid-area:art;align-self:center;}
+.home-page .guide-home-hero .guide-hero-actions {grid-area:actions;display:block;align-self:start;margin:0;max-width:520px;}
+.guide-hero-action-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;align-items:stretch;}
+.guide-hero-action-row .btn {min-width:0;width:100%;min-height:48px;justify-content:center;gap:.45rem;white-space:normal;text-align:center;font-size:1rem;padding:.65rem .8rem;line-height:1.25;}
+.guide-hero-action-row .btn .icon {flex:0 0 1rem;width:1rem;height:1rem;}
+.guide-hero-confirmation {font-size:.86rem;color:var(--muted);margin:.6rem 0 0;line-height:1.4;}
+@media(max-width:860px){
+ .home-page .hero-card.guide-home-hero {grid-template-areas:"intro" "art" "actions";grid-template-rows:auto auto auto;gap:.8rem;padding-bottom:1.65rem;}
+ .home-page .guide-home-hero .guide-hero-actions {max-width:none;}
+ .home-page .guide-home-hero .hero-note {margin-top:.7rem;font-size:.86rem;}
+ .guide-hero-action-row {gap:.5rem;}
+ .guide-hero-action-row .btn {font-size:.9rem;padding:.6rem .42rem;gap:.3rem;}
+ .guide-hero-confirmation {text-align:center;}
+}
+@media(max-width:360px){.guide-hero-action-row .btn {font-size:.82rem;}}
