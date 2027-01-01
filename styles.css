@@ -2687,3 +2687,73 @@ main > section > .wrap { max-width: 1280px; margin-inline: auto; }
  .guide-spr-head > div:last-child p {max-width:40ch;margin:.1rem auto 1rem;}
  .guide-spr-head > div:last-child .btn {margin-inline:auto;}
 }
+
+/* A calm, local-only appointment request with a real calendar and preferred-time choices. */
+.booking-request-panel {max-width:760px;margin:0 auto;padding:0;border:0;background:transparent;box-shadow:none;}
+.booking-request-fields {border:0!important;padding:0!important;margin:1.4rem 0 0!important;}
+.booking-request-step {padding:1rem 0 1.45rem;border-top:1px solid var(--line-2);margin:0;}
+.booking-request-step-head {display:flex;align-items:center;gap:.65rem;margin-bottom:.5rem;}
+.booking-request-step-head span {color:var(--azure);font-size:.83rem;font-weight:750;}
+.booking-request-step-head h3 {font-size:1.25rem;color:var(--ink);margin:0;font-weight:650;}
+.request-calendar {max-width:530px;margin:.9rem auto .6rem;}
+.request-calendar-head {display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;gap:.6rem;margin-bottom:.65rem;}
+.request-calendar-head button {border:1px solid var(--line-2);background:#fff;color:var(--ink);border-radius:12px;height:44px;font-size:1.6rem;cursor:pointer;}
+.request-calendar-head button:disabled {opacity:.36;cursor:default;}
+.request-calendar-head strong {font-size:1.05rem;color:var(--ink);}
+.request-calendar-days,.request-calendar-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem;}
+.request-calendar-days span {text-align:center;font-size:.75rem;font-weight:650;color:var(--muted);padding:.3rem 0;}
+.request-calendar-grid button {font:inherit;min-height:44px;min-width:0;border:1px solid transparent;background:#fff;color:var(--ink);border-radius:10px;cursor:pointer;}
+.request-calendar-grid button:hover:not(:disabled),.request-time-grid button:hover {border-color:var(--azure);}
+.request-calendar-grid button:disabled {color:#adb6c2;background:transparent;cursor:default;}
+.request-calendar-grid button.is-today {border-color:var(--azure);}
+.request-calendar-grid button[aria-pressed="true"],.request-time-grid button[aria-pressed="true"] {background:var(--ink);color:white;border-color:var(--ink);font-weight:700;}
+.request-calendar-grid button:focus-visible,.request-calendar-head button:focus-visible,.request-time-grid button:focus-visible {outline:3px solid var(--azure);outline-offset:2px;}
+.request-selected-date {font-size:.93rem;font-weight:650;color:var(--ink);margin:.7rem 0 .2rem;text-align:center;}
+.request-native-date {font-size:.88rem;margin:.7rem 0 0;color:var(--azure);}
+.request-native-date summary {cursor:pointer;min-height:38px;}
+.request-clear {border:0;background:transparent;padding:.45rem 0;cursor:pointer;font:inherit;font-size:.86rem;color:var(--azure);text-decoration:underline;text-underline-offset:.15em;}
+.request-time-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem;margin:.75rem 0 0;}
+.request-time-grid button {font:inherit;font-size:.93rem;border:1px solid var(--line-2);background:#fff;color:var(--ink);border-radius:12px;min-height:44px;cursor:pointer;padding:.35rem .2rem;}
+.request-name-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+.booking-request-step .field {margin:.65rem 0;}
+.booking-request-step input,.booking-request-step select {min-height:48px;}
+.request-send {width:100%;min-height:50px;justify-content:center;margin-top:1rem;}
+.request-copy-help {margin:.6rem 0 0;}
+.request-copy-fallback {padding:.8rem 0;}
+.request-copy-fallback textarea {display:block;width:100%;padding:.6rem;border:1px solid var(--line-2);border-radius:8px;margin:.5rem 0;}
+.booking-request-fields .callback-message {margin-top:.6rem;padding:.6rem 0;border-top:1px solid var(--line-2);}
+.booking-request-fields .callback-message pre {white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:.91rem;line-height:1.45;}
+.request-alternative {border-top:1px solid var(--line-2);padding:1rem 0;margin-top:1rem;font-size:.91rem;}
+.booking-request-page .mobile-quick-actions {display:none!important;}
+.booking-request-page main {padding-bottom:0;}
+@media(max-width:860px){
+ .request-calendar-grid button {min-height:42px;}
+ .request-time-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+ .request-name-row {gap:.65rem;}
+ .booking-request-page .service-hero .split > :first-child {padding-bottom:.45rem;}
+ .booking-request-page .guide-visit-note {padding-block:1.2rem;}
+}
+@media(max-width:360px){.request-calendar-grid button{min-height:36px;}.request-calendar-grid,.request-calendar-days{gap:.15rem;}}
+
+/* Compact site-wide footer: contact once, two short navigation groups. */
+.compact-footer .foot-in {padding:clamp(1.7rem,4vw,3.2rem) 0 1.2rem;}
+.compact-footer .compact-foot-main {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start;}
+.compact-footer .compact-foot-brand .foot-blurb {margin:.8rem 0 0;line-height:1.6;}
+.compact-foot-contact {display:flex;flex-wrap:wrap;gap:.35rem 1.15rem;margin-top:.65rem;}
+.compact-foot-contact a {min-height:34px;display:inline-flex;align-items:center;color:#dbeafc;text-decoration:underline;text-underline-offset:.16em;}
+.compact-foot-navigation {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+.compact-foot-navigation ul {list-style:none;padding:0;margin:.45rem 0 0;}
+.compact-foot-navigation li {margin:.25rem 0;}
+.compact-foot-navigation a {display:inline-flex;align-items:center;min-height:32px;}
+.compact-footer .foot-bottom {margin-top:1.2rem;padding-top:.8rem;display:block;}
+.compact-footer .foot-bottom p {margin:0;font-size:.8rem;line-height:1.55;}
+@media(max-width:860px){
+ .compact-footer .foot-in {padding:1.5rem 0 .9rem;}
+ .compact-footer .compact-foot-main {grid-template-columns:minmax(0,1fr);gap:1rem;}
+ .compact-foot-navigation {gap:.5rem 1rem;border-top:1px solid rgba(255,255,255,.17);padding-top:.8rem;}
+ .compact-foot-navigation li {margin:.1rem 0;}
+ .compact-foot-navigation a,.compact-foot-contact a {min-height:29px;}
+ .compact-footer .foot-bottom {margin-top:.75rem;}
+}
+
+.booking-request-fields > .sr-only {position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;}

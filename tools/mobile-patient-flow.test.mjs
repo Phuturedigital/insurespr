@@ -99,21 +99,24 @@ try {
       assert.ok(await page.locator('.spr-pillar-topic[open] .guide-topic-body').isVisible());
       assert.equal(await page.locator('.spr-pillar-topic[open] .guide-topic-body a').count(),0);
       await page.goto(base+'/book.html',{waitUntil:'domcontentloaded'});
-      await page.locator('#callback-date').waitFor({state:'visible'});
-      const today=await page.locator('#callback-date').getAttribute('min');
-      assert.ok(today);
-      await page.locator('#callback-date').fill(today);
-      await page.locator('#callback-time').selectOption('morning');
+      await page.locator('[data-request-calendar]').waitFor({state:'visible'});
+      const day=page.locator('[data-calendar-grid] button:not([disabled])').first();
+      const preferred=await day.getAttribute('data-day');await day.click();
+      await page.locator('[data-time="10:00"]').click();
       const callbackLinks=await page.locator('[data-callback-whatsapp]').evaluateAll(links=>links.map(link=>link.href));
       assert.ok(callbackLinks.length>=1);
-      assert.ok(callbackLinks.every(href=>href===callbackLinks[0]),'all WhatsApp actions use the same generic draft');
+      assert.ok(callbackLinks.every(href=>href===callbackLinks[0]),'all generic WhatsApp actions use the same non-identifying draft');
       const link=new URL(callbackLinks[0]);
       assert.equal(link.hostname,'wa.me');
       assert.equal(link.pathname,'/27834507861');
-      assert.match(link.searchParams.get('text'),/Preferred time: Morning/);
+      assert.match(link.searchParams.get('text'),/Preferred time: 10:00/);
       assert.match(link.searchParams.get('text'),/not a confirmed appointment/);
-      assert.match(link.searchParams.get('text'),new RegExp(today));
+      assert.match(link.searchParams.get('text'),new RegExp(preferred));
       assert.doesNotMatch(link.searchParams.get('text'),/DXA|bone|diagnosis|medical aid/i);
+      assert.ok(await page.locator('#callback-first-name').isVisible());
+      assert.ok(await page.locator('#callback-last-name').isVisible());
+      assert.ok(await page.locator('#callback-phone').isVisible());
+      assert.ok(await page.locator('#callback-payment').isVisible());
       // Never open WhatsApp, never submit a booking or invoke any provider.
     }
     console.log('✓ Patient flow, headings, illustrations, no horizontal overflow at '+width+'px');
