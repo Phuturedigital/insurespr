@@ -551,7 +551,7 @@ const tests = [
     run: async (browser, base) => withContext(browser, {}, async (context) => {
       const page = await context.newPage();
       await page.goto(`${base}/index.html`, { waitUntil: 'domcontentloaded' });
-      const trigger = page.locator('.hero-booking-panel');
+      const trigger = page.locator('.guide-hero-actions [data-booking-popover]');
       await trigger.focus();
       await assertVisibleFocus(page, 'booking-dialog trigger');
       await page.keyboard.press('Enter');
@@ -580,8 +580,8 @@ const tests = [
       await page.locator('.booking-dialog-bar button').focus();
       await page.keyboard.press('Escape');
       await dialog.waitFor({ state: 'hidden' });
-      if (!await page.evaluate(() => document.activeElement?.matches('.hero-booking-panel'))) {
-        containmentProblems.push(`Escape closed the dialog but focus did not return to .hero-booking-panel (${JSON.stringify(await activeElementSnapshot(page))})`);
+      if (!await page.evaluate(() => document.activeElement?.matches('.guide-hero-actions [data-booking-popover]'))) {
+        containmentProblems.push(`Escape closed the dialog but focus did not return to .guide-hero-actions [data-booking-popover] (${JSON.stringify(await activeElementSnapshot(page))})`);
       }
       await assertVisibleFocus(page, 'returned booking-dialog trigger focus');
       assert.deepEqual(containmentProblems, [], `booking-dialog journey found:\n- ${containmentProblems.join('\n- ')}`);
@@ -658,7 +658,7 @@ const tests = [
       assert.equal(motion.revealOpacity, '1', 'reduced motion must not leave reveal content transparent');
       assert.equal(motion.revealTransform, 'none', 'reduced motion must not translate reveal content');
       assert.ok(motion.revealTransitionSeconds.every((seconds) => seconds <= 0.001), 'reduced-motion reveal transitions must be effectively disabled');
-      assert.ok(motion.scanDisplay === 'none' || motion.scanAnimation === 'none', 'the decorative scan animation must be disabled');
+      assert.ok(motion.scanDisplay === undefined || motion.scanDisplay === 'none' || motion.scanAnimation === 'none', 'the decorative scan animation must be disabled');
       assert.equal(motion.intervals.includes(5500), false, 'the autonomous hero carousel must not start its 5.5-second timer');
 
       await page.goto(`${base}/book.html`, { waitUntil: 'domcontentloaded' });

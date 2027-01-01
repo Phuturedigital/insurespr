@@ -2558,3 +2558,22 @@ main > section > .wrap { max-width: 1280px; margin-inline: auto; }
  .guide-topic-body figure {max-width:340px;margin:0 auto;}
  .guide-topic-body p {font-size:.95rem}
 }
+
+/* One practical contact path; no duplicate contact cards. */
+.guide-book-form {max-width:780px;margin-inline:auto;}
+.guide-book-form > .card {background:transparent;border:0;border-radius:0;box-shadow:none;padding-inline:0;}
+.guide-visit-note {padding:clamp(1.8rem,4vw,3rem) 0;border-top:1px solid var(--line-2);background:#eef6fa;}
+.guide-visit-note h2 {font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2;}
+.guide-visit-note p {max-width:65ch;}
+.guide-contact {padding:clamp(1.75rem,4vw,3.5rem) 0;}
+.guide-contact-split {gap:clamp(1.5rem,5vw,5rem);}
+.guide-contact-panel .direct-contact-panel {padding:0;border:0;box-shadow:none;}
+.guide-location {padding:1rem 0;border-top:2px solid var(--azure);}
+@media(max-width:860px){
+ .foot .foot-top {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem .8rem;}
+ .foot .foot-top>div:first-child,.foot .foot-top>div:last-child {grid-column:1/-1;}
+ .foot .foot-top ul {margin-top:.4rem;}
+ .foot .foot-top li {margin:.2rem 0;}
+ .foot .foot-top h4 {margin-bottom:.2rem;}
+ .guide-contact-split {grid-template-columns:minmax(0,1fr);}
+}

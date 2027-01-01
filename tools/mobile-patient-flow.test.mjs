@@ -54,7 +54,7 @@ try {
     if(mobile) {
       await page.goto(base+'/xray.html');
       const xrayTopics=page.locator('.guide-service-guide .guide-topic');
-      assert.equal(await xrayTopics.count(),5);
+      assert.equal(await xrayTopics.count(),6);
       assert.equal(await page.locator('.guide-service-guide .guide-topic[open]').count(),0);
       await xrayTopics.filter({hasText:'broken a bone'}).locator('summary').click();
       assert.ok(await xrayTopics.filter({hasText:'broken a bone'}).locator('figure img').isVisible());
