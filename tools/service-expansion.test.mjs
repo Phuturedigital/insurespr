@@ -39,7 +39,7 @@ for (const [slug, hub] of newServices) {
     : 'book.html';
   assert.ok(html.includes(primaryRoute), `${file} must route its primary request to the matching journey`);
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${file} must contain one H1`);
-  assert.equal((html.match(/<dl class="service-answers">/g) || []).length, 1, `${file} must contain one practical-answer list`);
+  assert.equal((html.match(/<dl class="faq-answer-list">/g) || []).length, 5, `${file} must contain five practical-answer groups`);
   assert.ok((html.match(/<dt>/g) || []).length >= 11, `${file} must answer at least 11 practical questions`);
   assert.match(html, /href="tel:\+27834507861"/, `${file} must expose the approved booking phone`);
   assert.match(html, /href="https:\/\/wa\.me\/27834507861\?text=/, `${file} must expose the approved WhatsApp route`);
@@ -210,3 +210,5 @@ for(const name of ['care-step-act.webp','care-guide-runner.webp','care-treatment
   assert.ok(illustratedHeroPages.some(file=>text(file).includes('src="assets/'+name+'"')),name+' rendered in relevant context');
 }
 console.log('Illustrated hero and all-illustration contract passed');
+
+for(const url of [...sitemap.matchAll(/<loc>https:\/\/www\.insuresprhealth\.co\.za\/(.*?)<\/loc>/g)]) {const file=(url[1]||'index')+'.html';const html=text(file);const details=[...html.matchAll(/<div class="editorial-faq-list">([\s\S]*?)<\/div><\/div>/g)];assert.ok(details.length>=1,file+' FAQ section');assert.equal((html.match(/<details name="[^"]+-faq">/g)||[]).length,5,file+' exactly five FAQ disclosures');}

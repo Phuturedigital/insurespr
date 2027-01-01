@@ -2839,3 +2839,65 @@ main > section > .wrap { max-width: 1280px; margin-inline: auto; }
 @media(max-width:860px){
  .home-page{background:linear-gradient(to bottom,#ccdcfa 0%,#ccdcfa calc(100% - 112px),#0b2041 calc(100% - 112px),#0b2041 100%)}
 }
+
+/* A wider reading measure on desktop and a truly inset booking sheet on every screen. */
+.spr-desktop-expansion{display:none}
+.faq-answer-list{margin:0 0 1.1rem;padding:0}
+.faq-answer-list>div{margin:.65rem 0 1rem}
+.faq-answer-list dt{font-size:.92rem;font-weight:650;color:var(--ink);margin:0 0 .3rem}
+.faq-answer-list dd{margin:0;line-height:1.6;color:#243953;font-size:.96rem}
+.editorial-faq-heading h2{text-wrap:balance}
+html.booking-embed .service-faq-section{display:none}
+html.booking-embed .booking-request-panel{width:100%;box-sizing:border-box;max-width:unset;padding:1.05rem clamp(16px,4vw,32px) 1.5rem!important;margin:0!important}
+html.booking-embed .guide-book-form{max-width:none;width:100%;margin:0}
+html.booking-embed .booking-request-fields{min-inline-size:0;margin:0!important}
+html.booking-embed .request-schedule-column,html.booking-embed .request-details-column{min-width:0}
+html.booking-embed .booking-request-step{padding:.8rem 0 .95rem}
+html.booking-embed .request-calendar{max-width:100%;margin:.5rem auto}
+html.booking-embed .request-calendar-head{gap:.35rem}
+html.booking-embed .request-calendar-grid button{min-height:38px}
+html.booking-embed .request-calendar-days,.request-calendar-grid{gap:.22rem}
+html.booking-embed .request-native-date{margin:.4rem 0 0}
+html.booking-embed .request-native-date summary{min-height:30px}
+html.booking-embed .request-clear{padding:.15rem 0 .25rem}
+html.booking-embed .request-selected-date{margin:.3rem 0}
+html.booking-embed .request-time-grid{margin:.45rem 0 0}
+html.booking-embed .request-time-grid button{min-height:38px}
+html.booking-embed .request-alternative{margin:.8rem 0 0;padding:.75rem 0 0}
+html.booking-embed .booking-request-step .field{margin:.4rem 0 .7rem}
+html.booking-embed .request-copy-help{font-size:.83rem;line-height:1.5}
+html.booking-embed .request-send{margin:.6rem 0 0}
+@media(min-width:861px){
+ .home-page .guide-home-hero .hero-copy h1{font-size:clamp(3rem,4.7vw,5.15rem);max-width:100%;text-wrap:balance;font-weight:500}
+ .guide-spr-head h2{display:flex;flex-wrap:wrap;gap:.22em .28em;font-size:clamp(1.85rem,3.05vw,3.25rem);line-height:1.13;letter-spacing:-.045em;max-width:none}
+ .guide-spr-head h2 span{display:inline-block;white-space:nowrap}
+ .guide-spr-intro .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.7rem,4vw,3.5rem)}
+ .spr-desktop-expansion{display:block}
+ span.spr-desktop-expansion{margin-top:.7rem}
+ .spr-desktop-meaning p{max-width:none}
+ .spr-page-hero .spr-philosophy-title{font-size:clamp(2.45rem,4.1vw,4.65rem);line-height:1.12;text-wrap:balance;max-width:none}
+ .desktop-topic-copy h3{max-width:none;text-wrap:pretty;letter-spacing:-.025em;font-size:clamp(1.35rem,1.9vw,1.85rem)}
+ .desktop-topic-copy{max-width:none}
+ .desktop-guide-topic .desktop-topic-copy small{display:block}
+ .service-hero h1{max-width:100%;text-wrap:balance}
+ .guide-process li p{max-width:none}
+ .booking-dialog{width:min(1050px,calc(100vw - 48px));height:min(91dvh,855px);border-radius:22px;margin:auto}
+ html.booking-embed .booking-request-panel{padding:1.35rem 2rem 1.5rem!important}
+ html.booking-embed .booking-request-fields:not([hidden]){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.15rem,2.7vw,2.2rem);align-items:start}
+ html.booking-embed .request-details-column{padding-left:clamp(.75rem,2.25vw,1.6rem);border-left:1px solid var(--line-2)}
+ html.booking-embed .request-calendar-head button{height:40px}
+ html.booking-embed .request-native-date summary{min-height:24px}
+ html.booking-embed .booking-request-panel>.eyebrow{display:none}
+ html.booking-embed .booking-request-panel>.card-title{font-size:1.65rem;margin:0 0 .4rem}
+}
+@media(max-width:860px){
+ .faq-answer-list dd{font-size:.92rem}
+ .booking-dialog{width:calc(100% - 16px);height:min(92dvh,860px);border-radius:22px 22px 0 0}
+ html.booking-embed .booking-request-panel{padding:1.1rem 17px 1.55rem!important}
+ html.booking-embed .request-calendar-days span{font-size:.69rem}
+ html.booking-embed .request-calendar-grid button{min-height:37px;border-radius:8px;font-size:.93rem}
+ html.booking-embed .booking-request-step-head h3{font-size:1.15rem}
+ html.booking-embed .request-time-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html.booking-embed .request-name-row{gap:.55rem}
+}
+@media(max-width:345px){html.booking-embed .booking-request-panel{padding-inline:12px!important}}
