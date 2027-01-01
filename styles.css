@@ -2638,3 +2638,52 @@ main > section > .wrap { max-width: 1280px; margin-inline: auto; }
  .guide-hero-confirmation {text-align:center;}
 }
 @media(max-width:360px){.guide-hero-action-row .btn {font-size:.82rem;}}
+
+/* The illustrated sequence explains SPR; the philosophy opens inline. */
+.nav-links .nav-spr,.nav-links .nav-spr:hover,.nav-links .nav-spr[aria-current="page"] {background:transparent!important;color:#1553a2!important;font-weight:750;box-shadow:none!important;}
+.nav-links .nav-spr[aria-current="page"] {text-decoration:underline;text-underline-offset:.25em;}
+.spr-philosophy-title strong {font-weight:750;color:#164989;}
+.guide-process-illustrated {counter-reset:none;}
+.guide-process-illustrated li {padding:.75rem 0 0;min-width:0;}
+.guide-process-illustrated figure {margin:0 0 .65rem;min-width:0;}
+.guide-process-illustrated img {display:block;width:100%;height:auto;mix-blend-mode:multiply;}
+.guide-process-label {display:flex;align-items:baseline;gap:.55rem;}
+.guide-process-illustrated .guide-process-label span {margin:0;}
+.guide-process-illustrated .guide-process-label strong {font-weight:700;}
+.guide-process-illustrated p {font-size:.94rem;line-height:1.45;}
+.spr-pillar-topic .spr-pillar-word {font-size:clamp(1.5rem,3vw,2.25rem);color:#164989;font-weight:750;}
+.guide-reference {margin-top:1.2rem;font-size:.93rem;color:var(--muted);}
+.guide-reference summary {cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.5rem;font-weight:650;color:var(--azure);}
+.guide-reference summary::before {content:"+";display:inline-block;font-size:1.2rem;}
+.guide-reference[open] summary::before {content:"−";}
+.guide-reference ul {margin:.3rem 0 .8rem;padding-left:1.25rem;}
+.guide-reference a {display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;text-underline-offset:.15em;}
+.guide-spr-pillars .guide-disclaimer {font-size:.91rem;color:var(--muted);margin:1rem 0 0;max-width:65ch;}
+@media(max-width:860px){
+ .guide-process-illustrated {grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem .9rem;}
+ .guide-process-illustrated li {padding:.55rem 0 0;}
+ .guide-process-illustrated figure {margin:0 0 .35rem;}
+ .guide-process-label {gap:.4rem;}
+ .guide-process-illustrated .guide-process-label strong {font-size:1.12rem;}
+ .guide-process-illustrated p {font-size:.88rem;margin:.35rem 0 0;}
+ .has-mobile-actions .service-hero .btn-row:not(:has(a[href*="linkedin.com"])) {display:none;}
+ .has-mobile-actions .service-hero .patient-mobile-links {display:none;}
+ .has-mobile-actions[data-service-slug] main section:not(.service-hero)>.wrap>.btn-row {display:none;}
+ .spr-page .service-hero .spr-philosophy-title {font-size:clamp(1.75rem,7vw,2.65rem);line-height:1.13;}
+ .guide-spr-explain .guide-section-heading {margin-bottom:1rem;}
+ .guide-spr-pillars .guide-section-heading {margin-bottom:1rem;}
+}
+
+/* SPR homepage: artwork leads; the philosophy is the headline, not the eyebrow. */
+.guide-spr-intro .guide-spr-head {order:0;}
+.guide-spr-intro .guide-spr-art {order:1;}
+.guide-spr-head h2 {font-weight:700;}
+.guide-spr-head .eyebrow {margin:.65rem 0 1.1rem;}
+@media(max-width:860px){
+ .guide-spr-intro .guide-spr-art {order:0;max-width:340px;margin:0 auto;}
+ .guide-spr-intro .guide-spr-head {display:block;order:1;text-align:center;}
+ .guide-spr-head h2 {justify-content:center;margin:.1rem 0 .5rem;}
+ .guide-spr-head .eyebrow {margin:.6rem 0 1.1rem;font-size:.73rem;letter-spacing:.13em;}
+ .guide-spr-head > div:last-child p {max-width:40ch;margin:.1rem auto 1rem;}
+ .guide-spr-head > div:last-child .btn {margin-inline:auto;}
+}

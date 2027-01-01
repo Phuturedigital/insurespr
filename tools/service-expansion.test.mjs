@@ -105,7 +105,7 @@ console.log(`Service expansion contract passed for ${newServices.length} new Joh
 const editorialAssets = [
   "care-guide-chest.webp",
   "care-guide-workplace.webp",
-  "care-guide-older-bone.webp",
+  "care-step-measure.webp",
   "care-guide-body-composition.webp",
   "care-guide-foot.webp",
   "care-reception.webp",
@@ -206,7 +206,7 @@ for(const file of illustratedHeroPages) {
 }
 assert.match(home, /class="guide-home-art"><img src="assets\/care-guide-welcome.webp"/, 'Homepage has illustrated patient guide hero');
 assert.doesNotMatch(home, /class="hero-slide/, 'No photographic slides retained');
-for(const name of ['care-general-request.webp','care-guide-runner.webp','care-treatment-consult.webp','care-guide-fracture.webp']) {
+for(const name of ['care-step-act.webp','care-guide-runner.webp','care-treatment-consult.webp','care-guide-fracture.webp']) {
   assert.ok(illustratedHeroPages.some(file=>text(file).includes('src="assets/'+name+'"')),name+' rendered in relevant context');
 }
 console.log('Illustrated hero and all-illustration contract passed');
