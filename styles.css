@@ -2901,3 +2901,12 @@ html.booking-embed .request-send{margin:.6rem 0 0}
  html.booking-embed .request-name-row{gap:.55rem}
 }
 @media(max-width:345px){html.booking-embed .booking-request-panel{padding-inline:12px!important}}
+
+/* FAQs are a separate, quiet informational rhythm rather than a second service selector. */
+.editorial-faq-list summary{padding:.92rem .6rem .92rem 0;gap:1rem;text-align:left;}
+.editorial-faq-list .faq-chevron{display:block;flex:0 0 9px;width:9px;height:9px;border-right:2px solid #215e95;border-bottom:2px solid #215e95;transform:rotate(45deg);margin-right:.4rem;transition:transform .16s ease;align-self:center;}
+.editorial-faq-list details[open] .faq-chevron{transform:rotate(225deg)}
+.editorial-faq-list details[open] summary{color:#215e95}
+.editorial-faq-list details>p,.editorial-faq-list .faq-answer-list{padding-inline:0 1.5rem;}
+@media(max-width:860px){.editorial-faq-list summary{font-size:.96rem;font-weight:550;min-height:52px;padding:.95rem .2rem .95rem 0;gap:.9rem}.editorial-faq-list details>p{font-size:.94rem;margin-right:.35rem}.editorial-faq-heading .eyebrow{letter-spacing:.09em}.editorial-faq-list .faq-chevron{flex-basis:8px;width:8px;height:8px}.spr-page-hero .lede{line-height:1.55}}
+@media(prefers-reduced-motion:reduce){.editorial-faq-list .faq-chevron{transition:none}}

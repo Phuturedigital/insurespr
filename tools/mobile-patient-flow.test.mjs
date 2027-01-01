@@ -20,9 +20,9 @@ const { chromium }=loadPlaywright();
 const browser=await chromium.launch({headless:true});
 const titles={
  'index.html':['See more. Live stronger.','X-rays, scans and medicals in Randburg'],
- 'scanning.html':['See progress that weight alone cannot show','Body and bone scans'],
- 'xray.html':['X-Ray services on Malibongwe Drive, Randburg','X-rays in Randburg'],
- 'workforce.html':['Medical services for employers, with a dedicated quote journey','Workplace medicals for employers'],
+ 'scanning.html':['Understand your body beyond the scale','Body and bone scans'],
+ 'xray.html':['See what is happening inside your body','X-rays in Randburg'],
+ 'workforce.html':['The right health assessment for the work people do','Workplace medicals for employers'],
  'book.html':['Request an appointment','Request an appointment']
 };
 try {
@@ -83,13 +83,13 @@ try {
           await page.locator('dialog .booking-dialog-bar button').click();
         }
         assert.equal(await page.locator('.hero-art-controls').isVisible(),!mobile,'hero switching desktop only');
-        assert.equal(await page.locator('.editorial-faq-list details').count(),5);
+        assert.equal(await page.locator('.editorial-faq-list details').count(),5); assert.equal(await page.locator('.editorial-faq-list .faq-chevron').count(),5); if(mobile) assert.equal(await page.locator('.editorial-faq-list .guide-topic-toggle').count(),0,'FAQ chevrons differ from service disclosures');
         if(!mobile){await page.locator('[data-art-index="2"]').click(); await page.waitForFunction(()=>document.querySelector('.guide-home-art img').src.includes('care-guide-older-bone.webp'));}
       }
       if(['xray.html','scanning.html','workforce.html'].includes(file)){
         assert.equal(await page.locator('.desktop-guide-list').isVisible(),!mobile,'desktop explanations visible');
         assert.equal(await page.locator('.guide-service-guide .guide-topic').first().isVisible(),mobile,'mobile native disclosures');
-        assert.equal(await page.locator('.editorial-faq-list details').count(),5);
+        assert.equal(await page.locator('.editorial-faq-list details').count(),5); assert.equal(await page.locator('.editorial-faq-list .faq-chevron').count(),5); if(mobile) assert.equal(await page.locator('.editorial-faq-list .guide-topic-toggle').count(),0,'FAQ chevrons differ from service disclosures');
       }
       if(file==='scanning.html') {
         assert.equal(await page.locator('.guide-service-guide .guide-topic').count(),3);
