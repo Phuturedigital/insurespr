@@ -70,8 +70,8 @@
   }
 
   /* Appointment preferences are generated on-device. Personal details never enter
-     a URL, local storage, analytics or an API. The patient copies and sends the
-     full request in their own WhatsApp app; generic chat links remain available. */
+     a URL, local storage, analytics or an API. Native sharing hands the draft to
+     the phone; only non-identifying preferences can enter generic chat links. */
   var callback = document.querySelector('[data-callback-preferences]');
   if (callback) {
     var dateField = callback.querySelector('#callback-date');
@@ -173,6 +173,21 @@
       if(!validPreference()){focusDate();return;}
       if(!validateContact())return;
       var draft=personalDraft();
+      if(typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare({text:draft}))) {
+        try {
+          await navigator.share({text:draft});
+          feedback.textContent='Request shared. Choose InsureSPR (083 450 7861) in WhatsApp and send it when ready. Wait for the practice to confirm.';
+          return;
+        } catch(error) {
+          if(error&&error.name==='AbortError'){feedback.textContent='Sharing cancelled. Your request is ready when you are.';return;}
+        }
+      }
+      if(window.matchMedia('(max-width: 860px)').matches){
+        feedback.textContent='This browser cannot share the complete request. WhatsApp will open with your preferred date and time only; the practice can ask for your details there.';
+        var genericLink=linksForCallback.find(function(link){return link.hasAttribute('href');});
+        if(genericLink)window.open(genericLink.href,'_blank','noopener,noreferrer');
+        return;
+      }
       fallbackText.value=draft;
       try {
         if(!navigator.clipboard || !navigator.clipboard.writeText)throw new Error('Clipboard unavailable');
@@ -185,7 +200,14 @@
         fallback.hidden=false;fallbackText.focus();fallbackText.select();
       }
     });
-    callback.hidden=false;validPreference();renderCalendar();
+    function syncShareCopy(){
+      var mobile=window.matchMedia('(max-width: 860px)').matches;
+      if(typeof navigator.share==='function'){copyButton.querySelector('span').textContent='Send via WhatsApp';feedback.textContent='Select WhatsApp, then choose InsureSPR (083 450 7861). The practice will confirm your appointment.';}
+      else if(mobile){copyButton.querySelector('span').textContent='Continue to WhatsApp';feedback.textContent='This browser supports direct chat with your preferred date and time. The practice will ask for your contact details in WhatsApp.';}
+      else {copyButton.querySelector('span').textContent='Copy & open WhatsApp';feedback.textContent='Paste the copied request in WhatsApp and send it when ready. The practice will confirm the appointment.';}
+    }
+    window.matchMedia('(max-width: 860px)').addEventListener('change',syncShareCopy);
+    callback.hidden=false;validPreference();renderCalendar();syncShareCopy();
   }
 
   /* --------------------------------------------------------- hero images -- */
@@ -226,7 +248,7 @@
       bookingDialog = document.createElement('dialog');
       bookingDialog.className = 'booking-dialog';
       bookingDialog.setAttribute('aria-label', 'Request an appointment');
-      bookingDialog.innerHTML = '<div class="booking-dialog-bar"><strong>Request an appointment</strong><button type="button" aria-label="Close booking"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></div><iframe title="InsureSPR appointment contact options" loading="eager"></iframe><span class="booking-dialog-focus-guard" tabindex="0"></span>';
+      bookingDialog.innerHTML = '<div class="booking-dialog-bar"><strong>Request an appointment</strong><button type="button" aria-label="Close booking"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></div><iframe title="InsureSPR appointment contact options" loading="eager" allow="web-share; clipboard-write"></iframe><span class="booking-dialog-focus-guard" tabindex="0"></span>';
       document.body.appendChild(bookingDialog);
       bookingDialog.querySelector('button').addEventListener('click', function () { bookingDialog.close(); });
       bookingDialog.querySelector('.booking-dialog-focus-guard').addEventListener('focus', function () {
@@ -397,4 +419,32 @@
 
   targets.forEach(function (el) { io.observe(el); });
   document.documentElement.classList.add('site-ready');
+})();
+
+/* The desktop hero is illustrative, not essential content. It never animates for
+   reduced-motion users, on small screens, or while the page is out of view. */
+(function(){
+  const art=document.querySelector('.guide-home-art'), controls=art?.querySelector('.hero-art-controls');
+  if(!art||!controls)return;
+  const image=art.querySelector('img'), buttons=[...controls.querySelectorAll('[data-art-index]')], play=controls.querySelector('.hero-art-play');
+  const desktop=matchMedia('(min-width: 861px)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const scenes=[
+    ['care-guide-welcome.webp','Illustration of a wheelchair user speaking with a clinician in an accessible consultation room.'],
+    ['care-guide-foot.webp','Illustration of a patient and clinician discussing an injured foot.'],
+    ['care-guide-older-bone.webp','Illustration of an older patient discussing bone health.'],
+    ['care-guide-workplace.webp','Illustration of workers receiving occupational healthcare guidance.']
+  ];
+  let current=0,paused=false,visible=true,timer=null,serial=0;
+  function update(){play.textContent=paused?'Play':'Pause';play.setAttribute('aria-label',paused?'Play rotating illustrations':'Pause rotating illustrations');}
+  function schedule(){clearInterval(timer);if(desktop.matches&&!reduced.matches&&!paused&&visible&&!document.hidden)timer=setInterval(()=>select((current+1)%scenes.length),6500);}
+  async function select(i){const request=++serial;const loaded=new Image();loaded.src='assets/'+scenes[i][0];try{await loaded.decode();}catch{return;}if(request!==serial||(!desktop.matches&&i!==0))return;
+    if(!reduced.matches&&desktop.matches){image.classList.add('is-changing');await new Promise(r=>setTimeout(r,180));}
+    if(request!==serial){image.classList.remove('is-changing');return;}image.src=loaded.src;image.alt=scenes[i][1];current=i;buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));image.classList.remove('is-changing');
+  }
+  function sync(){controls.hidden=!desktop.matches;play.hidden=reduced.matches;if(!desktop.matches)select(0);schedule();}
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>{paused=true;update();select(i);schedule();}));
+  play.addEventListener('click',()=>{paused=!paused;update();schedule();});
+  desktop.addEventListener('change',sync);reduced.addEventListener('change',sync);document.addEventListener('visibilitychange',schedule);
+  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule();},{threshold:.2}).observe(art);
+  sync();
 })();

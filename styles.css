@@ -2760,3 +2760,82 @@ main > section > .wrap { max-width: 1280px; margin-inline: auto; }
 
 .compact-foot-booking-name {color:var(--on-ink);font-size:.86rem;margin:.7rem 0 0;}
 .compact-footer .compact-foot-contact {margin-top:.25rem;}
+
+/* Editorial desktop: rotating art with explicit controls, open service stories and a continuous SPR canvas. */
+.hero-art-controls[hidden]{display:none!important}
+.hero-art-controls{display:flex;align-items:center;justify-content:center;gap:1rem;margin:.65rem auto 0;}
+.hero-art-tabs{display:flex;gap:.22rem;align-items:center}
+.hero-art-tabs button{width:32px;height:32px;display:grid;place-items:center;border:0;background:transparent;cursor:pointer;padding:0}
+.hero-art-tabs button:after{content:"";width:8px;height:8px;border-radius:50%;background:#a5b8ce}
+.hero-art-tabs button[aria-pressed=true]:after{width:24px;border-radius:8px;background:#215e95;}
+.hero-art-play{border:0;color:#215e95;background:transparent;font:inherit;font-size:.82rem;text-decoration:underline;text-underline-offset:.18em;cursor:pointer;min-height:32px}
+.hero-art-controls button:focus-visible{outline:2px solid #21619d;outline-offset:2px}
+.guide-home-art img{aspect-ratio:900/570;object-fit:contain;transition:opacity .24s ease}
+.guide-home-art img.is-changing{opacity:0}
+.desktop-guide-list{display:none}
+.editorial-faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.5rem,5vw,5rem);align-items:start;padding:clamp(1.5rem,3.5vw,3rem) 0}
+.editorial-faq-heading h2{font-size:clamp(1.6rem,3vw,2.65rem);line-height:1.12;margin:.55rem 0;}
+.editorial-faq-list{border-top:1px solid #8199b5}
+.editorial-faq-list details{border-bottom:1px solid #8199b5}
+.editorial-faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:600;color:var(--ink);padding:.85rem 0;list-style:none;cursor:pointer;min-height:48px}
+.editorial-faq-list summary::-webkit-details-marker{display:none}
+.editorial-faq-list summary:focus-visible{outline:2px solid #215e95;outline-offset:3px}
+.editorial-faq-list details[open] .guide-topic-toggle:after{transform:translate(-50%,-50%) rotate(0)}
+.editorial-faq-list details p{margin:0 1.75rem 1rem 0;line-height:1.6;color:#243953}
+.editorial-faq-source{font-size:.8rem;margin-top:.8rem;color:#526a82}
+.editorial-faq-source a{text-decoration:underline;text-underline-offset:.14em}
+.guide-spr-intro .editorial-faq{grid-column:1/-1;order:2;width:100%;border-top:1px solid #91abd5;padding-bottom:0}
+.home-page{background:#ccdcfa}
+.home-page .hero{background:#fff}
+.home-page .compact-footer{margin-top:0!important}
+.service-faq-section{background:#edf4fa;padding-block:1rem}
+@media(min-width:861px){
+ .desktop-guide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.75rem,4vw,3.5rem) clamp(2rem,5vw,5rem);margin:2rem 0 2.75rem}
+ .desktop-guide-list ~ .guide-topic{display:none}
+ .desktop-guide-topic{border-top:1px solid #b7c8de;padding-top:1.2rem;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:1rem}
+ .desktop-guide-topic figure{margin:0;display:block;width:100%;max-width:430px;align-self:center}
+ .desktop-guide-topic img{width:100%;height:auto;aspect-ratio:900/570;object-fit:contain;display:block}
+ .desktop-topic-copy{max-width:57ch}
+ .desktop-topic-copy small{color:var(--azure);font-size:.75rem;letter-spacing:.1em;font-weight:600}
+ .desktop-topic-copy h3{font-size:clamp(1.35rem,2.2vw,2rem);line-height:1.19;margin:.45rem 0}
+ .desktop-topic-copy p{margin:.65rem 0;line-height:1.6}
+ .desktop-topic-teaser{font-weight:600;color:#314c68}
+ .desktop-guide-list:has(>article:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,2.5rem)}
+ .home-page .guide-home-hero .hero-copy h1{font-size:clamp(3rem,4.7vw,5.5rem);line-height:1.03;letter-spacing:-.045em}
+}
+@media(max-width:860px){
+ .hero-art-controls{display:none!important}
+ .editorial-faq{grid-template-columns:1fr;gap:.6rem;padding:1.25rem 0}
+ .editorial-faq-heading h2{margin:.35rem 0}
+ .guide-spr-intro .editorial-faq{margin-top:.5rem;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.guide-home-art img{transition:none}}
+
+.spr-desktop-meaning{display:none}
+@media(min-width:861px){
+ .guide-spr-intro .spr-desktop-meaning{grid-column:1/-1;order:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,4vw,4rem);padding-top:1.5rem;border-top:1px solid #91abd5;}
+ .spr-desktop-meaning h3{font-size:clamp(1.4rem,2.3vw,2.1rem);color:#164587;font-weight:650;margin:0 0 .6rem}
+ .spr-desktop-meaning p{color:#243b51;line-height:1.6;max-width:40ch;margin:0}
+ .guide-spr-intro .editorial-faq{order:3}
+ .desktop-guide-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,2.7rem)}
+ .desktop-guide-topic figure{max-width:none}
+ .home-page .guide-home-hero .hero-copy h1{font-weight:450;max-width:12ch;}
+}
+.desktop-quick-actions{display:none}
+@media(min-width:861px){
+ .desktop-quick-actions{position:fixed;right:clamp(.9rem,2.2vw,2rem);bottom:1.25rem;z-index:160;display:flex;align-items:center;gap:.35rem;padding:.35rem;background:#fff;border:1px solid #d8e4ed;border-radius:99px;box-shadow:0 6px 24px #0b20412b}
+ .desktop-quick-actions a{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.65rem .95rem;min-height:44px;font-size:.84rem;font-weight:650;border-radius:99px;white-space:nowrap;text-decoration:none}
+ .desktop-quick-chat{color:#155b45;background:#e4f6eb}
+ .desktop-quick-book{background:#0b2041;color:white}
+ .desktop-quick-actions .icon{width:17px;height:17px}
+ .desktop-quick-actions a:focus-visible{outline:3px solid #2a82bb;outline-offset:3px}
+ .desktop-quick-actions a:hover{filter:brightness(.95)}
+ .compact-footer .foot-bottom{padding-bottom:3.5rem}
+ html.booking-embed .desktop-quick-actions{display:none}
+}
+@media(min-width:861px){
+ .home-page .guide-home-hero .hero-copy h1{max-width:18ch;font-size:clamp(2.85rem,4.25vw,4.55rem);text-wrap:balance}
+}
+@media(max-width:860px){
+ .home-page{background:linear-gradient(to bottom,#ccdcfa 0%,#ccdcfa calc(100% - 112px),#0b2041 calc(100% - 112px),#0b2041 100%)}
+}

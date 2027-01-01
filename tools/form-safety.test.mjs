@@ -427,11 +427,15 @@ async function assertDirectContactMode(browser, base) {
           assert.match(personal,/Surname: Patient/);
           assert.match(personal,/Callback number: 0000000000/);
           assert.match(personal,/Payment preference: Medical aid/);
-          await page.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async(text)=>{window.__testCopied=text;}}});window.open=(url)=>{window.__testOpened=url;return null;};});
+          await page.evaluate(()=>{Object.defineProperty(navigator,'share',{configurable:true,value:async(data)=>{window.__testShared=data.text;}});Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});window.open=(url)=>{window.__testOpened=url;return null;};});
           await page.locator('[data-copy-request]').click();
-          await page.waitForFunction(()=>window.__testOpened==='https://wa.me/27834507861');
-          assert.equal(await page.evaluate(()=>window.__testCopied),personal,'full request copied only on explicit click');
-          assert.equal(await page.evaluate(()=>window.__testOpened),'https://wa.me/27834507861','WhatsApp opens without identity or payment in URL');
+          await page.waitForFunction(()=>!!window.__testShared);
+          assert.equal(await page.evaluate(()=>window.__testShared),personal,'complete request passed through native share on explicit click');
+          assert.equal(await page.evaluate(()=>window.__testOpened),undefined,'no URL opened with personal data');
+          await page.evaluate(()=>{Object.defineProperty(navigator,'share',{configurable:true,value:undefined});});
+          await page.locator('[data-copy-request]').click();
+          await page.waitForFunction(()=>!!window.__testOpened);
+          assert.equal(await page.evaluate(()=>window.__testOpened),callbackHref,'non-identifying direct link if native sharing unavailable');
 
           await date.fill(past);
           assert.equal(await panel.locator('[data-callback-whatsapp]').getAttribute('href'),null);

@@ -19,7 +19,7 @@ const base='http://127.0.0.1:'+server.address().port;
 const { chromium }=loadPlaywright();
 const browser=await chromium.launch({headless:true});
 const titles={
- 'index.html':['Precision health. Clear next steps.','X-rays, scans and medicals in Randburg'],
+ 'index.html':['Know your health. Live stronger.','X-rays, scans and medicals in Randburg'],
  'scanning.html':['See progress that weight alone cannot show','Body and bone scans'],
  'xray.html':['X-Ray services on Malibongwe Drive, Randburg','X-rays in Randburg'],
  'workforce.html':['Medical services for employers, with a dedicated quote journey','Workplace medicals for employers'],
@@ -62,6 +62,19 @@ try {
         const shortcuts=await page.locator('#choose-your-route .route-card').evaluateAll(as=>as.map(a=>({rect:a.getBoundingClientRect().toJSON()})));
         assert.equal(shortcuts.length,3);
         assert.ok(shortcuts.every(a=>a.rect.height>=44&&a.rect.left>=0&&a.rect.right<=width), 'three usable illustrated mobile service routes');
+      }
+      if(file==='index.html') {
+        assert.equal(await page.locator('.desktop-quick-actions').isVisible(),!mobile,'desktop quick actions only on desktop');
+        assert.equal(new URL(await page.locator('.desktop-quick-chat').getAttribute('href')).hostname,'wa.me');
+        if(!mobile){await page.locator('.desktop-quick-book').click();await page.locator('dialog[open]').waitFor({state:'visible'});await page.keyboard.press('Escape');}
+        assert.equal(await page.locator('.hero-art-controls').isVisible(),!mobile,'hero switching desktop only');
+        assert.equal(await page.locator('.editorial-faq-list details').count(),3);
+        if(!mobile){await page.locator('[data-art-index="2"]').click(); await page.waitForFunction(()=>document.querySelector('.guide-home-art img').src.includes('care-guide-older-bone.webp'));}
+      }
+      if(['xray.html','scanning.html','workforce.html'].includes(file)){
+        assert.equal(await page.locator('.desktop-guide-list').isVisible(),!mobile,'desktop explanations visible');
+        assert.equal(await page.locator('.guide-service-guide .guide-topic').first().isVisible(),mobile,'mobile native disclosures');
+        assert.equal(await page.locator('.editorial-faq-list details').count(),4);
       }
       if(file==='scanning.html') {
         assert.equal(await page.locator('.guide-service-guide .guide-topic').count(),3);
@@ -122,6 +135,19 @@ try {
     console.log('✓ Patient flow, headings, illustrations, no horizontal overflow at '+width+'px');
     await ctx.close();
   }
+  const rotating=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+  await rotating.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+  const rotatingPage=await rotating.newPage();await rotatingPage.goto(base+'/index.html');
+  await rotatingPage.waitForFunction(()=>document.querySelector('[data-art-index="1"]').getAttribute('aria-pressed')==='true',{},{timeout:15000});
+  await rotatingPage.locator('.hero-art-play').click();
+  assert.equal(await rotatingPage.locator('.hero-art-play').innerText(),'Play');
+  await rotatingPage.locator('[data-art-index="3"]').click();
+  await rotatingPage.waitForFunction(()=>document.querySelector('.guide-home-art img').src.includes('care-guide-workplace.webp'));
+  await rotatingPage.setViewportSize({width:390,height:844});
+  await rotatingPage.waitForFunction(()=>document.querySelector('.guide-home-art img').src.includes('care-guide-welcome.webp'));
+  assert.equal(await rotatingPage.locator('.hero-art-controls').isVisible(),false);
+  await rotating.close();
+  console.log('Desktop artwork rotates, can be paused and resets to mobile illustration');
   // Confirm the mobile reordering also reverses when an existing browser widens.
   const c=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
   await c.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
