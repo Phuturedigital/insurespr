@@ -3030,3 +3030,5 @@ main h1, main h2, main h3, .reference-intro h3, .reference-group h4 {text-wrap:b
 main p, main li, main dd, .editorial-faq-list summary, .visual-reference-link span {text-wrap:pretty;overflow-wrap:break-word}
 @supports (text-wrap:pretty){.lede,.verification-note,.desktop-topic-copy p,.guide-process li p,.editorial-faq-list summary{ text-wrap:pretty; }}
 @media(min-width:861px){main .section-head h2,main .head-split h2,.guide-section-heading h2{max-width:100%;text-wrap:balance}}
+
+.footer-brand-mark{width:34px;height:34px;flex:0 0 34px}
