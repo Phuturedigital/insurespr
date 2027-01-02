@@ -2942,3 +2942,82 @@ html.booking-embed .request-send{margin:.6rem 0 0}
 
 @media(max-width:860px){.desktop-guide-topic .service-detail .patient-mobile-copy{display:block}.desktop-guide-topic .service-detail .patient-desktop-copy{display:none}}
 @media(min-width:861px){.desktop-guide-topic .service-detail .patient-desktop-copy{display:block}.desktop-guide-topic .service-detail .patient-mobile-copy{display:none}}
+
+/* An open, icon-led directory: no cards, no borders around individual links. */
+.guide-reference-links{margin-top:1.4rem;padding:1.25rem 0 0}
+.reference-intro h3{font-size:1.25rem;letter-spacing:-.02em;margin:0 0 .25rem;line-height:1.2;color:var(--ink)}
+.reference-intro p{font-size:.9rem;color:var(--muted);margin:0 0 1rem}
+.reference-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 2rem}
+.reference-groups--single{grid-template-columns:1fr}
+.reference-group h4{margin:.2rem 0 .25rem;text-transform:uppercase;letter-spacing:.08em;font-size:.73rem;font-weight:650;color:#215e95}
+.guide-reference-links .reference-group ul{display:block;list-style:none;padding:0;margin:0}
+.guide-reference-links .reference-group li{margin:0;border-bottom:1px solid #dbe4ee}
+.guide-reference-links .visual-reference-link{display:grid;grid-template-columns:25px minmax(0,1fr) 16px;align-items:center;gap:.6rem;min-height:48px;color:var(--ink);font-size:.92rem;font-weight:550;text-decoration:none;padding:.65rem 0}
+.reference-icon{width:23px;height:23px;color:#215e95;stroke-width:1.55}
+.reference-arrow{width:16px;height:16px;color:#215e95;stroke-width:1.7}
+.visual-reference-link:hover span{text-decoration:underline;text-underline-offset:.18em;color:#215e95}
+.visual-reference-link:focus-visible{outline:2px solid #215e95;outline-offset:3px}
+.reference-groups--single .reference-group ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem;}
+/* Linked clinical guides use the same reading hierarchy and an explicit return path. */
+.detail-back-link{display:inline-flex;align-items:center;gap:.45rem;color:#215e95;font-size:.87rem;font-weight:600;text-decoration:none;margin:0 0 .65rem;min-height:38px}
+.detail-back-link:hover{text-decoration:underline;text-underline-offset:.15em}
+.detail-back-arrow{width:16px;height:16px;transform:rotate(180deg);stroke-width:1.7}
+.detail-visit-section{padding-block:clamp(1.6rem,4vw,3.2rem)}
+.detail-visit-section .section-head{max-width:unset;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:1rem 3rem;align-items:center;margin:0 0 1.2rem}
+.detail-visit-section .section-head h2{margin:0;font-size:clamp(1.65rem,3vw,2.5rem);line-height:1.15;text-wrap:balance}
+.detail-visit-section .section-head p{margin:0;max-width:65ch;line-height:1.55}
+.detail-visit-section .guide-during{max-width:none;border-left:3px solid #b5caea;padding:.7rem 1rem;margin:.9rem 0 1.1rem;background:#eef5fb}
+.detail-visit-section .guide-during h3{margin:0 0 .35rem;font-size:1.15rem}
+.detail-visit-section .guide-during p{margin:0;line-height:1.55;font-size:.94rem}
+.detail-visit-section .editorial-faq{border-top:1px solid var(--line-2);padding-block:1.25rem}
+[data-service-slug] .service-hero .lede{max-width:65ch}
+[data-service-slug] .service-hero .verification-note{max-width:64ch}
+@media(max-width:860px){
+ .reference-groups{display:block}
+ .reference-group{margin:.75rem 0 0}
+ .reference-group h4{font-size:.68rem;margin:.6rem 0 .15rem}
+ .guide-reference-links .reference-group ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .9rem}
+ .guide-reference-links .visual-reference-link{grid-template-columns:22px minmax(0,1fr);gap:.45rem;min-height:44px;padding:.5rem 0;font-size:.84rem;line-height:1.3}
+ .reference-arrow{display:none}
+ .reference-icon{width:21px;height:21px}
+ .reference-intro h3{font-size:1.12rem}
+ .reference-intro p{font-size:.84rem;line-height:1.4;margin:0 0 .6rem}
+ .detail-back-link{margin:0;min-height:32px;font-size:.8rem}
+ [data-service-slug] .service-hero .split{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem}
+ [data-service-slug] .service-hero .split > :first-child{display:contents}
+ [data-service-slug] .service-hero .detail-back-link{order:0}
+ [data-service-slug] .service-hero .split h1{order:1;margin:0}
+ [data-service-slug] .service-hero .split .lede{order:2;margin:0;font-size:.97rem;line-height:1.5}
+ [data-service-slug] .service-hero .split .media{order:3;max-width:430px;margin:0 auto;}
+ [data-service-slug] .service-hero .split .verification-note{order:4;margin:.1rem 0 .45rem;line-height:1.5;font-size:.82rem}
+ [data-service-slug] .service-hero .split .btn-row{order:5}
+ [data-service-slug] .service-hero .split .eyebrow{order:0;margin:0}
+ .detail-visit-section{padding-block:1.4rem}
+ .detail-visit-section .section-head{grid-template-columns:minmax(0,1fr);gap:.5rem;margin-bottom:.8rem}
+ .detail-visit-section .section-head h2{font-size:1.45rem}
+ .detail-visit-section .section-head p{font-size:.9rem}
+ .detail-visit-section .guide-during{margin:.75rem 0 1rem}
+ .detail-visit-section .editorial-faq{padding-block:.9rem}
+}
+/* Footer is a useful destination, not a second full navigation menu. */
+.compact-footer .foot-in{max-width:1280px;width:calc(100% - clamp(2rem,8vw,8rem))}
+.compact-footer .compact-foot-main{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1rem,5vw,5rem)}
+.compact-footer .compact-foot-navigation{display:block}
+.compact-footer .compact-foot-navigation ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.1rem 1.7rem}
+.compact-footer .compact-foot-contact{gap:.2rem 1rem}
+.compact-footer .compact-foot-contact a{gap:.35rem;text-decoration:none;min-height:40px}
+.compact-footer .compact-foot-contact a:hover{text-decoration:underline}
+.footer-contact-icon{width:16px;height:16px;flex:0 0 16px;color:#8bd7ee;stroke-width:1.65}
+.compact-footer .foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem}
+.footer-legal-nav{display:flex;flex-wrap:wrap;gap:.75rem 1.3rem;}
+.footer-legal-nav a{font-size:.83rem;color:#dbeafc;min-height:32px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:860px){
+ .compact-footer .foot-in{width:calc(100% - 32px)}
+ .compact-footer .compact-foot-main{grid-template-columns:1fr;gap:.65rem}
+ .compact-footer .compact-foot-navigation{border-top:1px solid rgba(255,255,255,.17);padding-top:.65rem}
+ .compact-footer .compact-foot-navigation ul{gap:0 .8rem}
+ .compact-footer .compact-foot-navigation a{min-height:37px}
+ .compact-footer .compact-foot-contact{gap:.1rem .8rem}
+ .compact-footer .foot-bottom{display:block;margin-top:.65rem}
+ .footer-legal-nav{margin-bottom:.3rem}
+}

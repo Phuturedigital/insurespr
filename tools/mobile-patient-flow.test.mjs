@@ -143,6 +143,33 @@ try {
       assert.ok(await page.locator('#callback-payment').isVisible());
       // Never open WhatsApp, never submit a booking or invoke any provider.
     }
+    if(width===1440||width===390){
+      const linked=new Set();
+      for(const hub of ['xray.html','scanning.html','workforce.html']){
+        await page.goto(base+'/'+hub);
+        const links=await page.locator('.guide-reference-links .visual-reference-link').evaluateAll(els=>els.map(el=>({href:el.getAttribute('href'),icon:!!el.querySelector('.reference-icon')})));
+        assert.ok(links.every(link=>link.icon),'all reference links have bespoke icons');
+        links.forEach(link=>linked.add(link.href));
+      }
+      assert.equal(linked.size,16,'all 16 unique detailed service routes available');
+      for(const file of linked){
+        const response=await page.goto(base+'/'+file);
+        assert.equal(response.status(),200,file+' valid linked page');
+        assert.equal(await page.locator('main h1').count(),1,file+' single heading');
+        assert.ok(await page.locator('.detail-back-link').isVisible(),file+' return path visible');
+        const art=page.locator('.service-hero .care-illustration img');
+        await art.scrollIntoViewIfNeeded();await art.evaluate(img=>img.decode());
+        assert.ok(await art.isVisible(),file+' illustration visible');
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,file+' no horizontal overflow at '+width);
+        assert.equal(await page.locator('.editorial-faq-list details').count(),5,file+' five FAQs');
+        await page.locator('.editorial-faq-list details summary').first().click();
+        assert.equal(await page.locator('.editorial-faq-list details[open]').count(),1,file+' FAQ opens');
+        assert.equal(await page.locator('.foot-bottom .footer-legal-nav a').count(),2,file+' compact legal links');
+        assert.equal(await page.locator('.compact-foot-contact a').count(),4,file+' four contact actions');
+        assert.equal(await page.locator('.compact-foot-navigation nav').count(),1,file+' one directory');
+      }
+      console.log('✓ All 16 linked layouts and FAQs verified at '+width+'px');
+    }
     console.log('✓ Patient flow, headings, illustrations, no horizontal overflow at '+width+'px');
     await ctx.close();
   }
