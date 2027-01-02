@@ -1,10 +1,10 @@
-/* ============================================================================
-   InsureSPR Health — concept redesign by Phuture Digital
-   ----------------------------------------------------------------------------
-   A DESIGN CONCEPT. InsureSPR Health is a real practice in Randburg; this is
-   not their site and is not affiliated with them. See the banner on every page.
 
-   BUILT FROM SCRATCH against a longevity-clinic reference layout: a pale
+/* Self-hosted OFL typefaces, Latin & Latin Extended; license files in assets/fonts. */
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-mono-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-stretch:100%;font-display:swap;src:url(assets/fonts/ibm-plex-sans-variable-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-stretch:100%;font-display:swap;src:url(assets/fonts/ibm-plex-sans-variable-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url(assets/fonts/ibm-plex-sans-variable-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url(assets/fonts/ibm-plex-sans-variable-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(assets/fonts/ibm-plex-sans-variable-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url(assets/fonts/ibm-plex-sans-variable-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face{font-family:'Outfit';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/outfit-variable-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family:'Outfit';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/outfit-variable-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face{font-family:'Outfit';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/outfit-variable-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family:'Outfit';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/outfit-variable-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face{font-family:'Outfit';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/outfit-variable-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family:'Outfit';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/outfit-variable-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/outfit-variable-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/outfit-variable-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+/* ============================================================================
+   InsureSPR Precision Healthcare — website design system
+   ----------------------------------------------------------------------------
+   Built around a pale
    blue-grey ground, everything living inside generously rounded white cards, a
    floating pill navigation, light-weight display type and circular arrow
    badges on every action. The register is premium-clinical rather than
@@ -38,7 +38,15 @@
   --ink: #0a1c3d;          /* headings and the deepest surface */
   --ink-2: #14305f;
   --body: #4a5875;         /* body copy, softer than headings */
-  --muted: #6b7a96;
+  /* Was #6b7a96, which computes to 4.35:1 on white — under the 4.5 AA floor
+     for body text, on every card on every page.
+
+     Solved against the DARKEST ground it sits on, not against white. Muted
+     text appears on --paper, --ground and --ground-2, and a value that passes
+     on white can still fail on the pale bands: the first fix here was #66738f,
+     which passes at 4.76 on paper and fails at 3.99 on --ground-2. This value
+     clears 4.5 on all three (5.43 / 4.87 / 4.56). */
+  --muted: #5d6a85;
 
   /* Text ON the dark panels. Six near-identical blue-greys had drifted in doing
      this one job (#c3d2e8 #a9bcd8 #b9c9e2 #d6e2f2 #cfdcef #8ea3c2). Three
@@ -80,9 +88,9 @@
   --f-body: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --wrap: 1180px;
-  --gutter: clamp(1rem, 3vw, 2.25rem);
-  --step: clamp(2.5rem, 6vw, 5.5rem);   /* vertical rhythm between bands */
+  --wrap: 1480px;
+  --gutter: clamp(1rem, 2.25vw, 2.5rem);
+  --step: clamp(2.25rem, 4.5vw, 4.75rem);   /* vertical rhythm between bands */
 
   --shadow-sm: 0 1px 2px rgb(10 28 61 / .04), 0 8px 24px -12px rgb(10 28 61 / .12);
   --shadow: 0 2px 4px rgb(10 28 61 / .04), 0 22px 50px -20px rgb(10 28 61 / .18);
@@ -170,6 +178,7 @@ p:last-child { margin-bottom: 0; }
 .wrap--narrow { width: min(100% - (var(--gutter) * 2), 820px); margin-inline: auto; }
 
 section { padding-block: var(--step); }
+main > section + section { padding-top: 0; }
 .pad-sm { padding-block: calc(var(--step) * .6); }
 
 .section-head { max-width: 42rem; margin-bottom: clamp(1.75rem, 3.5vw, 3rem); }
@@ -187,6 +196,7 @@ section { padding-block: var(--step); }
 }
 .head-split h2 { margin: 0; }
 .head-split p { margin: 0; color: var(--muted); font-size: 1rem; }
+.page-intro .head-split { margin-bottom: 0; }
 
 /* --------------------------------------------------------------- surfaces -- */
 .card {
@@ -207,11 +217,12 @@ section { padding-block: var(--step); }
 
 /* --------------------------------------------------------------- buttons -- */
 .btn {
-  display: inline-flex; align-items: center; gap: .7rem;
-  padding: .5rem .5rem .5rem 1.35rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: .7rem;
+  min-height: 44px; padding: .68rem 1.25rem;
   border: 1px solid transparent; border-radius: var(--r-pill);
   font-family: var(--f-body); font-size: .9688rem; font-weight: 600;
-  letter-spacing: -.005em; text-decoration: none; cursor: pointer;
+  line-height: 1.2; letter-spacing: -.005em; text-align: center;
+  text-decoration: none; cursor: pointer;
   transition: background .18s ease, color .18s ease, border-color .18s ease;
 }
 .btn-badge {
@@ -238,11 +249,15 @@ section { padding-block: var(--step); }
 .btn--on-ink:hover { background: rgb(255 255 255 / .18); color: #fff; }
 .btn--on-ink .btn-badge { background: var(--cyan); color: var(--ink); }
 
-.btn--sm { font-size: .875rem; padding: .3rem .3rem .3rem 1rem; gap: .5rem; }
+.btn--sm { min-height: 44px; font-size: .875rem; padding: .58rem 1rem; gap: .5rem; }
 .btn--sm .btn-badge { width: 1.6rem; height: 1.6rem; }
 .btn--sm .btn-badge .icon { width: 13px; height: 13px; }
+.btn > .icon { width: 1.05rem; height: 1.05rem; }
+.btn--back > .icon { transform: scaleX(-1); }
+.btn > span { min-width: 0; }
 
 .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.btn-row .btn { min-width: 0; }
 
 /* A bare circular control, used for the carousel. */
 .rbtn {
@@ -257,7 +272,42 @@ section { padding-block: var(--step); }
 .rbtn .icon { width: 17px; height: 17px; }
 .rbtn--flip .icon { transform: scaleX(-1); }
 
-.icon { width: 20px; height: 20px; flex: none; }
+/* ------------------------------------------------------------------ icons -- */
+/* ONE stroke weight for the whole set.
+   The sprite's header says the icons are "drawn at 24x24 on a 1.7px stroke …
+   so the icons read as part of the same hand". They are drawn that way — all
+   37 stroked symbols are built identically — but they were not RENDERED that
+   way. Measured across the 11 production pages, 80 icons drew at three
+   different weights:
+
+       1.8   43%   from `.btn > .icon`
+       1.0   35%   nothing reached them, so SVG's own default applied
+       1.7   23%   the documented brand value
+
+   The 35% is the real damage: a third of the site's icons were drawing at the
+   browser default, noticeably lighter than the ones beside them.
+
+   Setting it on `.icon` itself means an icon cannot be added anywhere in
+   future and quietly miss the brand weight. The four filled brand glyphs
+   (facebook/linkedin/x/whatsapp) carry no stroke, so this is a no-op on them.
+
+   Stroke stays in viewBox units and therefore scales with rendered size —
+   1.02px optical on a 14.4px chip up to 1.56px at 22px. That is deliberate
+   and is how 24-grid sets are built; a large icon needs a proportionally
+   larger stroke or it reads as spindly next to its own label. */
+.icon {
+  width: 20px; height: 20px; flex: none;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* These four contexts additionally force fill/stroke, because they place an
+   icon on a coloured chip where an inherited fill would fill the glyph solid. */
+.route-icon .icon,
+.journey-icon .icon,
+.statstrip dt .icon,
+.mobile-quick-action .icon {
+  fill: none; stroke: currentColor;
+}
 
 /* --------------------------------------------------------- concept banner -- */
 /* This must never be mistaken for the practice's own site. The banner is the
@@ -302,6 +352,12 @@ section { padding-block: var(--step); }
 }
 .nav-links a:hover { background: var(--ground); color: var(--ink); }
 .nav-links a[aria-current="page"] { color: var(--ink); font-weight: 600; background: var(--ground-2); }
+.nav-links a.nav-spr {
+  margin-inline: .2rem; padding-inline: 1rem;
+  background: var(--azure); color: #fff; font-weight: 700;
+}
+.nav-links a.nav-spr:hover,
+.nav-links a.nav-spr[aria-current="page"] { background: var(--indigo); color: #fff; }
 /* The CTA exists twice in the markup: once inside the collapsible panel (where
    it belongs on a phone) and once outside it (where it belongs on a desktop).
    Exactly one must be visible at any width, or it renders twice. */
@@ -324,36 +380,84 @@ section { padding-block: var(--step); }
   }
   .nav { position: relative; flex-wrap: wrap; }
   .nav-links a { padding: .7rem .9rem; }
-  .js .nav-links[data-open="false"] { display: none; }
+  .site-ready .nav-links[data-open="false"] { display: none; }
   .nav .btn { display: none; }
-  .nav-links .btn { display: inline-flex; justify-content: space-between; margin-top: .35rem; }
+  .nav-links .btn { display: inline-flex; justify-content: center; margin-top: .35rem; }
 }
 
 /* ----------------------------------------------------------------- hero -- */
-/* One big rounded photo card rather than a full-bleed band. The rounding is
-   what keeps it feeling like an object on the page. */
+/* Full-viewport editorial hero: the imagery carries the page while every
+   message and control stays inside the intentionally face-free zones. */
 .hero { padding-top: .85rem; }
 .hero-card {
   position: relative; isolation: isolate;
   border-radius: var(--r-xl); overflow: hidden;
-  min-height: clamp(430px, 66vh, 620px);
-  display: flex; align-items: flex-end;
-  padding: clamp(1.5rem, 4vw, 3.25rem);
+  min-height: clamp(450px, 60vh, 550px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
   background: var(--ink);
 }
-.hero-card > img {
-  position: absolute; inset: 0; z-index: -2;
-  width: 100%; height: 100%; object-fit: cover; object-position: var(--focal, 50% 45%);
+.nav-toggle .icon { width: 1rem; height: 1rem; }
+.hero-copy {
+  align-self: center; max-width: none;
+  padding: clamp(2rem, 5vw, 4.5rem);
+  color: var(--on-ink);
 }
-/* Directional scrim: heavy where the words sit, light over the rest, so the
-   photograph stays a photograph. */
-.hero-card::after {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background:
-    linear-gradient(95deg, rgb(6 18 40 / .9) 0%, rgb(6 18 40 / .74) 38%, rgb(6 18 40 / .3) 66%, rgb(6 18 40 / .16) 100%),
-    linear-gradient(to top, rgb(6 18 40 / .5), transparent 45%);
+.hero-visual { position: relative; min-width: 0; min-height: 100%; overflow: hidden; background: var(--ink-2); }
+.hero-visual .hero-slide {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: var(--slide-focal, 50% 45%);
+  opacity: 0; visibility: hidden;
+  transition: opacity .7s ease, visibility .7s ease;
 }
-.hero-copy { max-width: 40rem; color: var(--on-ink); }
+.hero-visual .hero-slide[width][height] { height: 100%; }
+.hero-visual .hero-slide.is-active { opacity: 1; visibility: visible; }
+/* ⚠️ The dots and the booking panel are both absolutely positioned in the
+   bottom-right of the hero, and they used to be offset in DIFFERENT UNITS —
+   the panel `bottom: clamp(1rem, 2.5vw, 2.5rem)` (viewport WIDTH), the dots
+   `bottom: clamp(7.6rem, 14vh, 9rem)` (viewport HEIGHT). Each rule is
+   individually sensible, and the pair silently collided whenever the window
+   was short relative to its width: clean at 1440x1080, overlapping by 6px at
+   1440x900 and by 10px at 1440x720.
+
+   Both now derive from ONE inset plus the panel's own reserved height, so the
+   gap between them is a constant that cannot drift with the viewport.
+   tools/overlaps.mjs asserts this across nine window sizes. */
+:root { --hero-inset: clamp(1rem, 2.5vw, 2.5rem); --hero-panel-h: 96px; --hero-stack-gap: .85rem; }
+.hero-booking-panel {
+  position: absolute; z-index: 5; right: var(--hero-inset); bottom: var(--hero-inset);
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .85rem;
+  width: min(360px, calc(100% - 2rem)); min-height: var(--hero-panel-h); padding: .8rem .85rem;
+  border: 1px solid rgb(255 255 255 / .58); border-radius: 14px; background: rgb(255 255 255 / .93);
+  box-shadow: 0 18px 45px rgb(6 18 40 / .24); color: var(--ink); text-decoration: none;
+  backdrop-filter: blur(14px); transition: transform .25s ease, box-shadow .25s ease;
+}
+.hero-booking-panel:hover { transform: translateY(-3px); box-shadow: 0 22px 50px rgb(6 18 40 / .32); }
+.hero-booking-panel small,
+.hero-booking-panel strong,
+.hero-booking-panel em { display: block; }
+.hero-booking-panel small { margin-bottom: .2rem; font-family: var(--f-mono); font-size: .62rem; font-style: normal; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan-ink); }
+.hero-booking-panel strong { font-family: var(--f-display); font-size: 1.08rem; font-weight: 600; line-height: 1.15; }
+.hero-booking-panel em { margin-top: .22rem; font-size: .72rem; font-style: normal; color: var(--muted); }
+.hero-booking-icon { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 10px; background: var(--ink); color: #fff; }
+.hero-booking-icon .icon { width: 22px; height: 22px; }
+.hero-booking-arrow { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 1.2rem; }
+.hero-dots {
+  position: absolute; z-index: 6; right: var(--hero-inset);
+  bottom: calc(var(--hero-inset) + var(--hero-panel-h) + var(--hero-stack-gap));
+  display: flex; align-items: center; gap: .3rem; padding: .35rem .55rem; border-radius: var(--r-pill);
+  background: rgb(6 18 40 / .65); backdrop-filter: blur(8px);
+}
+.hero-dots > span { min-width: 1.45rem; font-family: var(--f-mono); font-size: .58rem; letter-spacing: .08em; color: #fff; text-align: center; }
+.hero-dots button {
+  position: relative; width: 2.3rem; height: 2.3rem; padding: 0; border: 0;
+  border-radius: var(--r-pill); background: transparent; cursor: pointer;
+}
+.hero-dots button::after {
+  content: ''; position: absolute; inset: 50% auto auto 50%; width: 1.65rem; height: 2px;
+  transform: translate(-50%, -50%); background: rgb(255 255 255 / .55); border-radius: var(--r-pill);
+}
+.hero-dots button.is-active::after { height: 4px; background: var(--cyan-lift); }
 .hero-copy h1 { color: #fff; }
 .hero-copy .lede { color: var(--on-ink); }
 .hero .btn-row { margin-top: 1.6rem; }
@@ -362,6 +466,139 @@ section { padding-block: var(--step); }
   margin-top: 1.35rem; font-size: .9375rem; color: var(--on-ink-soft);
 }
 .hero-note .icon { width: 17px; height: 17px; color: var(--cyan-lift); }
+/* These were 38px tall carrying 12.5px text, sitting under an 80px headline —
+   they read as captions rather than as the three ways into the site. Sized to
+   the same 48px rhythm as .btn so the hero has one button scale, not two. */
+.hero-route-pills { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.6rem; }
+.hero-route-pills a {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px;
+  padding: .7rem 1.35rem; border: 1px solid rgb(255 255 255 / .38); border-radius: var(--r-pill);
+  color: #fff; font-size: .95rem; font-weight: 600; line-height: 1; text-decoration: none;
+  background: rgb(10 28 61 / .34); backdrop-filter: blur(8px);
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.hero-route-pills .icon { width: 1.05rem; height: 1.05rem; }
+.hero-route-pills a:hover { border-color: #fff; background: #fff; color: var(--ink); }
+
+@media (min-width: 1000px) and (min-aspect-ratio: 3/2) {
+  .hero-card {
+    display: grid; grid-template-columns: 1fr; min-height: clamp(560px, calc(100svh - 125px), 760px);
+  }
+  .hero-copy {
+    position: relative; z-index: 4; grid-area: 1 / 1; align-self: center;
+    width: min(56%, 820px);
+    /* The hero card is full-bleed to the viewport edge while the nav above it
+       is inset, so the headline was landing 72px from the screen edge at 1440
+       and only 48px at 1280 — tight under 80px display type, and visibly out
+       of line with the nav. The left inset now tracks the nav's own gutter
+       and grows with the viewport instead of being capped at 4.5rem. */
+    padding-left: clamp(1.75rem, 6vw, 7rem);
+    padding-right: clamp(1rem, 4vw, 3rem);
+  }
+  /* Outfit LIGHT, sentence case — the site's own display voice, which every
+     other page uses and which the base `h1` rule already sets at weight 300.
+     This override arrived with an imported visual reference and forced
+     `font-weight: 500` + `text-transform: uppercase` at 92px, so the homepage
+     shouted in a register nothing else on the site speaks. Light-at-large-size
+     is most of the premium feel; uppercase heavy is a different brand. */
+  /* max-width in `ch` scales WITH the font, so at a hero size 15ch resolved to
+     a ~256px column at 1280 and broke the headline to one word per line. A
+     px measure is stable: the line breaks where the design wants it to. */
+  .hero-copy h1 { max-width: 13em; font-size: clamp(2.9rem, 5vw, 4.9rem); line-height: 1.04; letter-spacing: -.038em; }
+  .hero-copy .lede { max-width: 590px; }
+  .hero-visual { grid-area: 1 / 1; min-height: 100%; }
+  /* ⚠️ The legibility scrim lives on .hero-card, NOT on .hero-visual::after.
+     It was written as `.hero-visual::after` — the same element and the same
+     pseudo the scan line at the bottom of this file already owns. Media
+     queries add no specificity, so the later scan-line rule won outright and
+     this scrim never rendered at all: the white headline was relying on
+     whatever the photograph happened to be doing behind it.
+
+     The card is the better owner anyway; the scrim protects the copy column,
+     which is the card's left half, not the image's. .hero-copy is z-index 4,
+     so it stays above this at z-index 2. */
+  .hero-card::after {
+    content: ''; position: absolute; z-index: 2; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgb(6 18 40 / .92) 0%, rgb(6 18 40 / .8) 34%, rgb(6 18 40 / .28) 52%, transparent 70%);
+  }
+  .hero-dots { z-index: 6; }
+}
+
+/* ----------------------------------------------------------------- bands -- */
+/* A two-tone page rhythm. The site was one continuous pale-blue field from the
+   hero to the footer, so every section ran into the next and the eye had no
+   landmarks to travel between — a long page read as one undifferentiated
+   scroll regardless of how good the individual sections were.
+
+   Two grounds only, alternating: the default --ground, and --paper for the
+   bands that carry photography or a grid. Deliberately NOT a third tone —
+   more than two reads as decoration rather than structure, and the dark navy
+   panels (journey-flow, home-before-travel) already provide the third beat.
+
+   The band paints full-bleed while its content stays inside .wrap, so the
+   colour change spans the window and the reading measure does not. */
+.band-paper { background: var(--paper); }
+.band-ground { background: var(--ground-2); }
+
+/* The navy band. This is the hard break in the rhythm — the page goes from
+   pale to ink and back, which is what stops a long scroll reading as one
+   continuous field.
+
+   ⚠️ A navy band inverts every text colour inside it. The tokens below are
+   the same three-step hierarchy the footer uses (--on-ink / --on-ink-soft /
+   --on-ink-dim) rather than new values, because six near-identical blue-greys
+   had already drifted into doing this job once before. White CARDS are left
+   alone: a white card on navy is the strongest object this design makes, and
+   the whole point of putting a card grid in a navy band. */
+.band-ink { background: var(--ink); color: var(--on-ink); }
+.band-ink h1, .band-ink h2, .band-ink h3, .band-ink .card-title { color: #fff; }
+/* --cyan-ink is the partner that carries small text on PALE grounds; on navy
+   it computes to 3.19:1 and is unreadable. Every element that uses it needs
+   the light partner instead inside a navy band. */
+.band-ink .eyebrow, .band-ink .eyebrow--plain,
+.band-ink .route-card-label .eyebrow,
+.band-ink .service-choice-icon,
+.band-ink .statstrip dt .icon { color: var(--cyan-lift); }
+.band-ink p, .band-ink .lede, .band-ink .section-intro { color: var(--on-ink-soft); }
+.band-ink dt { color: var(--on-ink-soft); }
+/* ⚠️ Scoped to links sitting DIRECTLY on the navy. A blanket
+   `.band-ink a { color: var(--cyan-lift) }` also repainted the phone and email
+   links inside the statstrip's WHITE cells, where pale cyan on white computes
+   to 1.5:1 — an unreadable phone number on the booking page. A navy band
+   inverts its own text, not the text of light cards sitting on it. */
+.band-ink a:not(.btn):not(.card):not(.route-card) { color: var(--cyan-lift); }
+/* ⚠️ The :not() chain above is worth counting. Each :not(.class) contributes a
+   CLASS to specificity, so that selector is (0,4,1) — not the (0,1,1) it looks
+   like. A plain `.band-ink .statstrip a` override is (0,2,1) and silently
+   loses, which is exactly what happened: the phone number stayed at 1.5:1
+   through a "fix" that never applied. These carry the same chain so they win
+   on source order. */
+.band-ink .card a:not(.btn):not(.card):not(.route-card),
+.band-ink .statstrip a:not(.btn):not(.card):not(.route-card),
+.band-ink .route-card a:not(.btn):not(.card):not(.route-card) { color: var(--azure); }
+/* …but anything inside a light card keeps the card's own colours. */
+.band-ink .card, .band-ink .route-card, .band-ink .statstrip > div { color: var(--body); }
+.band-ink .card h1, .band-ink .card h2, .band-ink .card h3, .band-ink .card .card-title,
+.band-ink .route-card .card-title, .band-ink .statstrip dd { color: var(--ink); }
+.band-ink .card p, .band-ink .route-card p { color: var(--muted); }
+.band-ink .statstrip dt { color: var(--muted); }
+/* The pale hairline that separates statstrip cells vanishes on navy. */
+.band-ink .statstrip { background: rgb(255 255 255 / .16); border-color: rgb(255 255 255 / .16); }
+
+.band-paper,
+.band-ground,
+.band-ink { padding-block: clamp(2.75rem, 5.5vw, 5rem); }
+/* A section that already sets its own padding should not gain a second lot. */
+.band-paper.pad-sm,
+.band-ground.pad-sm,
+.band-ink.pad-sm { padding-block: clamp(2.25rem, 4.5vw, 4rem); }
+/* Hairlines only where two like-toned bands meet, so the seam is legible
+   without drawing a rule across every join. Navy needs none — it is its own
+   boundary. */
+.band-paper + .band-paper,
+.band-ground + .band-ground { border-top: 1px solid var(--line); }
+/* A navy band running straight into the navy footer would merge with it. */
+.band-ink:last-of-type { margin-bottom: var(--step); }
 
 /* ------------------------------------------------------------ stat strip -- */
 .statstrip {
@@ -370,9 +607,140 @@ section { padding-block: var(--step); }
   grid-template-columns: repeat(4, 1fr); overflow: hidden;
 }
 .statstrip > div { background: var(--paper); padding: 1.25rem 1.35rem; min-width: 0; }
-.statstrip dt { font-family: var(--f-mono); font-size: .6875rem; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); margin-bottom: .35rem; }
+.statstrip dt { display: flex; align-items: center; gap: .45rem; font-family: var(--f-mono); font-size: .6875rem; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); margin-bottom: .35rem; }
+.statstrip dt .icon { width: .9rem; height: .9rem; color: var(--cyan-ink); }
 .statstrip dd { margin: 0; font-family: var(--f-display); font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 400; color: var(--ink); letter-spacing: -.03em; line-height: 1.15; }
 .statstrip dd small { display: block; font-family: var(--f-body); font-size: .8125rem; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-top: .2rem; }
+
+/* ----------------------------------------------------------- SPR story -- */
+.spr-story {
+  display: grid; grid-template-columns: minmax(420px, .92fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 4vw, 4.5rem); align-items: center;
+}
+.spr-visual-grid {
+  display: grid; grid-template-columns: minmax(0, .42fr) minmax(0, .58fr);
+  grid-template-rows: minmax(210px, 1.35fr) minmax(130px, .75fr); gap: .85rem;
+  min-height: 470px;
+}
+.spr-visual-grid figure { margin: 0; overflow: hidden; border-radius: 12px; background: var(--ground-2); }
+.spr-visual-grid img { width: 100%; height: 100%; object-fit: cover; }
+.spr-feature-photo { grid-column: 1 / -1; }
+.spr-feature-photo img { object-position: 50% 35%; }
+.spr-support-photo img { object-position: 50% 45%; }
+.spr-metric {
+  display: flex; flex-direction: column; justify-content: center; min-width: 0;
+  padding: clamp(1rem, 2.2vw, 1.6rem); border-radius: 12px;
+  background: var(--azure); color: #fff;
+}
+.spr-metric strong { font: 500 clamp(2rem, 4vw, 3.5rem)/.95 var(--f-display); letter-spacing: -.05em; }
+.spr-metric span { margin-top: .65rem; font-weight: 700; }
+.spr-metric p { margin: .35rem 0 0; color: rgb(255 255 255 / .78); font-size: .8rem; line-height: 1.4; }
+.spr-content { min-width: 0; }
+.spr-intro { max-width: 760px; }
+.spr-intro h2 { margin: 0 0 .7rem; color: var(--ink); }
+.spr-intro > p { margin: 0; color: var(--body); }
+.spr-intro .btn { margin-top: 1.15rem; }
+.spr-flow {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch; gap: .45rem; min-width: 0; margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+.spr-flow-step {
+  min-width: 0; padding: clamp(1rem, 2vw, 1.35rem); border-radius: 12px;
+  background: #fff; box-shadow: 0 8px 26px rgb(10 28 61 / .07);
+}
+.spr-flow-step:nth-of-type(2) { background: #dff7ff; }
+.spr-flow-step:nth-of-type(3) { background: var(--ink); }
+.spr-flow-icon {
+  display: inline-grid; place-items: center; width: 2.35rem; height: 2.35rem;
+  margin-bottom: .8rem; border: 1px solid var(--line-2);
+  border-radius: 50%; color: var(--azure);
+}
+.spr-flow-icon .icon { width: 1.2rem; height: 1.2rem; }
+.spr-flow-code {
+  display: block; color: var(--cyan-ink); font-family: var(--f-mono);
+  font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+}
+.spr-flow-step h3 { margin: .35rem 0 .45rem; color: var(--ink); font-size: 1.15rem; }
+.spr-flow-step p { margin: 0; color: var(--body); font-size: .8rem; line-height: 1.4; }
+.spr-flow-step:nth-of-type(3) .spr-flow-icon { border-color: rgb(127 224 255 / .4); color: var(--cyan-lift); }
+.spr-flow-step:nth-of-type(3) .spr-flow-code { color: var(--cyan-lift); }
+.spr-flow-step:nth-of-type(3) h3 { color: #fff; }
+.spr-flow-step:nth-of-type(3) p { color: var(--on-ink-soft); }
+.spr-flow-link {
+  display: grid; align-content: center; justify-items: center; gap: .15rem;
+  width: 1.7rem; color: var(--azure); font-family: var(--f-mono);
+}
+.spr-flow-link span { font-size: 1.4rem; line-height: 1; }
+.spr-flow-result {
+  margin: 1rem 0 0; color: var(--muted); font-size: .84rem;
+}
+.spr-flow-result strong { color: var(--ink); }
+
+/* ------------------------------------------------------- SPR deep dive -- */
+.spr-page-hero .split { align-items: stretch; }
+.spr-page-hero .split > :first-child { align-self: center; }
+.spr-page-hero .media { min-height: 470px; }
+.spr-page-hero .media img { object-position: 50% 38%; }
+.spr-process-rail {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--azure);
+}
+.spr-process-rail li { min-width: 0; padding: 1.35rem clamp(1rem, 2vw, 1.8rem) 0; border-left: 1px solid var(--line); }
+.spr-process-rail li:first-child { border-left: 0; padding-left: 0; }
+.spr-process-rail span { display: block; margin-bottom: 1.25rem; color: var(--cyan-ink); font: 600 .68rem/1 var(--f-mono); letter-spacing: .12em; }
+.spr-process-rail strong { display: block; margin-bottom: .45rem; color: var(--ink); font: 500 clamp(1.2rem, 2vw, 1.55rem)/1.15 var(--f-display); }
+.spr-process-rail p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.spr-deep-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+.spr-deep-pillar { min-width: 0; min-height: 390px; padding: clamp(1.4rem, 2.8vw, 2.35rem); border-radius: 14px; }
+
+/* Photographed pillars. The alternating white / pale-cyan / navy fill is a
+   signature of this design and is NOT sacrificed for the image: the picture
+   becomes a banner across the top and the fill still carries the body below,
+   so the three-across colour rhythm reads exactly as before.
+
+   The band is 16/7 rather than the 16/10 used elsewhere. These pillars are
+   already 390px tall by design, and a 16/10 crop on top pushed them past a
+   full viewport at desktop width. */
+.spr-deep-pillar--media { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.spr-deep-pillar--media .card-media { aspect-ratio: 16 / 7; }
+.spr-deep-pillar-body { flex: 1; padding: clamp(1.4rem, 2.8vw, 2.35rem); }
+/* Without the photograph the icon needed a big drop to anchor the column.
+   With one above it, that gap reads as a hole. */
+.spr-deep-pillar--media .spr-deep-icon { margin-bottom: 1.35rem; }
+.spr-deep-pillar--strong { background: #fff; }
+.spr-deep-pillar--prevent { background: #dff7ff; }
+.spr-deep-pillar--reclaim { background: var(--ink); color: var(--on-ink); }
+.spr-deep-icon {
+  display: inline-grid; place-items: center; width: 2.8rem; height: 2.8rem; margin-bottom: 2.6rem;
+  border: 1px solid var(--line-2); border-radius: 50%; color: var(--azure);
+}
+.spr-deep-icon .icon { width: 1.25rem; height: 1.25rem; }
+.spr-deep-code { margin: 0 0 .7rem; color: var(--cyan-ink); font: 600 .68rem/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
+.spr-deep-pillar h2 { margin-bottom: .9rem; font-size: clamp(1.55rem, 2.5vw, 2.15rem); }
+.spr-deep-pillar > p:last-child { margin: 0; color: var(--body); font-size: .94rem; line-height: 1.58; }
+.spr-deep-pillar--reclaim .spr-deep-icon { border-color: rgb(127 224 255 / .38); color: var(--cyan-lift); }
+.spr-deep-pillar--reclaim .spr-deep-code { color: var(--cyan-lift); }
+.spr-deep-pillar--reclaim h2 { color: #fff; }
+.spr-deep-pillar--reclaim > p:last-child { color: var(--on-ink-soft); }
+.spr-route-list { border-top: 1px solid var(--line-2); }
+.spr-route-list a {
+  display: grid; grid-template-columns: 3rem minmax(170px, .55fr) minmax(0, 1fr) 2.5rem;
+  align-items: center; gap: 1rem; min-height: 92px; padding: 1rem 0;
+  border-bottom: 1px solid var(--line-2); color: var(--ink); text-decoration: none;
+}
+.spr-route-list a:hover { color: var(--azure); }
+.spr-route-list span { font: 600 .7rem/1 var(--f-mono); color: var(--cyan-ink); letter-spacing: .1em; }
+.spr-route-list strong { font: 500 clamp(1.2rem, 2.2vw, 1.65rem)/1.15 var(--f-display); }
+.spr-route-list p { margin: 0; color: var(--muted); }
+.spr-route-list b { display: inline-grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: 50%; background: var(--ink); color: #fff; }
+.spr-clarity {
+  display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(1.6rem, 3.5vw, 3.4rem); border-radius: var(--r-lg); background: var(--ink); color: var(--on-ink);
+}
+.spr-clarity h2,
+.spr-clarity h3 { color: #fff; }
+.spr-clarity p { color: var(--on-ink-soft); }
+.spr-clarity .btn-row { margin-top: 1.25rem; }
 
 /* ------------------------------------------------------- programme cards -- */
 .pgrid { display: grid; gap: 1.15rem; grid-template-columns: repeat(3, 1fr); }
@@ -488,7 +856,20 @@ section { padding-block: var(--step); }
 /* ------------------------------------------------------------------ misc -- */
 .split { display: grid; gap: clamp(1.5rem, 4vw, 3.25rem); grid-template-columns: 1fr 1fr; align-items: center; }
 .split > * { min-width: 0; }
-.media { border-radius: var(--r); overflow: hidden; background: var(--ground-2); }
+/* ⚠️ `width: 100%` is load-bearing — the SAME trap as .hero-visual, and this
+   one was live on spr.html at desktop, not just on phones.
+
+   `aspect-ratio` sizes whichever axis is not already definite. `.media--wide`
+   sets 16/10 and `.spr-page-hero .media` sets `min-height: 470px`, so with no
+   definite width the height resolved first and the ratio ran BACKWARDS to
+   demand 470 x 1.6 = 752px of width from a grid column that had far less.
+   Result: 138px of page-level horizontal scroll at 1280, 58px at 1440, 10px
+   at 1536 — the nav visibly cut off.
+
+   Pinning the width makes the ratio derive the HEIGHT, which is the direction
+   intended everywhere .media is used. Any future `min-height` on a .media is
+   then a floor, not a width instruction. */
+.media { width: 100%; border-radius: var(--r); overflow: hidden; background: var(--ground-2); }
 .media img { width: 100%; height: 100%; object-fit: cover; }
 .media--tall { aspect-ratio: 4 / 5; }
 .media--wide { aspect-ratio: 16 / 10; }
@@ -562,6 +943,9 @@ section { padding-block: var(--step); }
 .foot a:hover { color: var(--cyan-lift); text-decoration: underline; }
 .foot .brand-name { color: #fff; }
 .foot p { font-size: .9375rem; }
+/* Was an inline style on index and spr only; a class so the stamped footer
+   carries it to all eleven pages. */
+.foot-blurb { margin-top: 1rem; max-width: 32ch; }
 .foot-bottom { border-top: 1px solid rgb(255 255 255 / .14); padding-top: 1.5rem; display: grid; gap: .7rem; }
 .foot-bottom p { margin: 0; font-size: .8125rem; line-height: 1.6; color: var(--on-ink-dim); max-width: none; }
 .foot-bottom strong { color: var(--on-ink); }
@@ -588,18 +972,16 @@ section { padding-block: var(--step); }
 .field-row > * { min-width: 0; }
 
 /* --------------------------------------------------------- scroll reveal -- */
-/* `.js` is stamped on <html> by an inline <head> script, before first paint —
-   a deferred script cannot do it without a flash, because the stylesheet
-   blocks rendering and the script does not. */
-.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
-.js .reveal.in { opacity: 1; transform: none; }
-.js .reveal-d1 { transition-delay: .08s; }
-.js .reveal-d2 { transition-delay: .16s; }
+/* Hide enhancement-only elements after shared behaviour is ready, not on the inline JS probe. */
+.site-ready .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.site-ready .reveal.in { opacity: 1; transform: none; }
+.site-ready .reveal-d1 { transition-delay: .08s; }
+.site-ready .reveal-d2 { transition-delay: .16s; }
 
 /* Reduced motion MUST force full opacity. A reveal that only un-hides via
    script leaves a blank page for anyone who has motion turned down. */
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .site-ready .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
@@ -646,10 +1028,10 @@ section { padding-block: var(--step); }
    ========================================================================= */
 
 /* ----------------------------------------------------------- the scan line -- */
-.hero-card::before {
+.hero-visual::after {
   content: "";
   position: absolute; left: 0; right: 0; top: 0; height: 42%;
-  z-index: 0; pointer-events: none;
+  z-index: 1; pointer-events: none;
   background: linear-gradient(to bottom,
     transparent 0%,
     rgb(0 174 239 / .05) 62%,
@@ -669,12 +1051,12 @@ section { padding-block: var(--step); }
 /* -------------------------------------------------------- hero entrance -- */
 /* Staggered rather than simultaneous: the eye is led down the block in the
    order the content should be read. */
-.js .hero-copy > * { animation: rise .7s cubic-bezier(.22, 1, .36, 1) both; }
-.js .hero-copy > :nth-child(1) { animation-delay: .10s; }
-.js .hero-copy > :nth-child(2) { animation-delay: .18s; }
-.js .hero-copy > :nth-child(3) { animation-delay: .28s; }
-.js .hero-copy > :nth-child(4) { animation-delay: .38s; }
-.js .hero-copy > :nth-child(5) { animation-delay: .48s; }
+.site-ready .hero-copy > * { animation: rise .7s cubic-bezier(.22, 1, .36, 1) both; }
+.site-ready .hero-copy > :nth-child(1) { animation-delay: .10s; }
+.site-ready .hero-copy > :nth-child(2) { animation-delay: .18s; }
+.site-ready .hero-copy > :nth-child(3) { animation-delay: .28s; }
+.site-ready .hero-copy > :nth-child(4) { animation-delay: .38s; }
+.site-ready .hero-copy > :nth-child(5) { animation-delay: .48s; }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
 /* ------------------------------------------------------------- surfaces -- */
@@ -702,17 +1084,17 @@ section { padding-block: var(--step); }
 /* --------------------------------------------------- density tile reveal -- */
 /* The dots arrive left to right, which is the direction the density gradient
    itself runs — so the animation says the same thing the graphic does. */
-.ptile img { opacity: 0; transition: opacity .9s ease; }
-.ptile.in img, .reveal.in .ptile img, .ptile img.in { opacity: 1; }
+.site-ready .ptile img { opacity: 0; transition: opacity .9s ease; }
+.site-ready .ptile.in img, .site-ready .reveal.in .ptile img, .site-ready .ptile img.in { opacity: 1; }
 
 /* --------------------------------------------------------- reduced motion -- */
 @media (prefers-reduced-motion: reduce) {
-  .hero-card::before { animation: none; display: none; }
-  .js .hero-copy > * { animation: none; opacity: 1; transform: none; }
+  .hero-visual::after { animation: none; display: none; }
+  .site-ready .hero-copy > * { animation: none; opacity: 1; transform: none; }
   .pcard, .card, .step, .media, .step > img, .media img, .nav, .statstrip > div { transition: none; }
   .pcard:hover, .card:hover, .step:hover { transform: none; }
   .step:hover > img, .media:hover img { transform: none; }
-  .ptile img { opacity: 1; transition: none; }
+  .site-ready .ptile img { opacity: 1; transition: none; }
 }
 
 /* pd-network:start */
@@ -802,3 +1184,1851 @@ section { padding-block: var(--step); }
   .pd-network-card a:hover { transform: none; }
 }
 /* pd-network:end */
+
+/* ------------------------------------------------ production journeys -- */
+/* These rules support the live acquisition, booking and intake journeys.
+   Keep hidden content hidden even when a component class sets display. */
+[hidden] { display: none !important; }
+
+.production .concept-banner,
+.production .pd-network { display: none; }
+
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* ------------------------------------------------------- SPR pathway rail -- */
+/* These are audience routes, not extra machines.  The rail deliberately uses
+   shared rules instead of cards-inside-cards: on desktop it reads as one
+   continuous decision surface; on a phone it becomes a short, swipeable row
+   so adding useful pathways does not create an endless vertical page. */
+.pathway-section { overflow: hidden; }
+.pathway-section .head-split { margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
+.pathway-rail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-lg);
+  background: var(--line-2);
+}
+.pathway-link {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .9rem;
+  min-width: 0;
+  min-height: 168px;
+  padding: clamp(1.15rem, 2.2vw, 1.65rem);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+.pathway-link:nth-child(3n + 2) { background: #e9f8ff; }
+.pathway-link:nth-child(3n) { background: var(--ink); color: #fff; }
+.pathway-link:hover { color: var(--azure); }
+.pathway-link:nth-child(3n):hover { color: var(--cyan-lift); }
+.pathway-link:focus-visible { z-index: 2; outline: 3px solid var(--cyan); outline-offset: -4px; }
+.pathway-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  border: 1px solid #b9d7e6;
+  border-radius: 50%;
+  color: var(--azure);
+}
+.pathway-link:nth-child(3n) .pathway-icon { border-color: rgb(127 224 255 / .35); color: var(--cyan-lift); }
+.pathway-icon .icon { width: 1.1rem; height: 1.1rem; }
+.pathway-copy { min-width: 0; }
+.pathway-kicker {
+  display: block;
+  margin-bottom: .5rem;
+  color: var(--cyan-ink);
+  font: 600 .64rem/1.2 var(--f-mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.pathway-link:nth-child(3n) .pathway-kicker { color: var(--cyan-lift); }
+.pathway-copy strong {
+  display: block;
+  font: 500 clamp(1.1rem, 1.8vw, 1.35rem)/1.18 var(--f-display);
+  letter-spacing: -.02em;
+}
+.pathway-copy p { margin: .55rem 0 0; color: var(--muted); font-size: .84rem; line-height: 1.45; }
+.pathway-link:nth-child(3n) .pathway-copy p { color: var(--on-ink-soft); }
+.pathway-arrow { align-self: end; color: var(--azure); font-size: 1.2rem; }
+.pathway-link:nth-child(3n) .pathway-arrow { color: var(--cyan-lift); }
+
+.procedure-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border-block: 1px solid var(--line-2);
+  background: var(--line-2);
+}
+.procedure-link {
+  display: flex;
+  min-width: 0;
+  min-height: 142px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.45rem);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+}
+.procedure-link:hover { color: var(--azure); }
+.procedure-link:focus-visible { z-index: 2; outline: 3px solid var(--cyan); outline-offset: -4px; }
+.procedure-link span:first-child { color: var(--cyan-ink); font: 600 .64rem/1.2 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
+.procedure-link strong { font: 500 clamp(1.02rem, 1.7vw, 1.28rem)/1.18 var(--f-display); }
+.procedure-link b { align-self: flex-end; color: var(--azure); font-weight: 500; }
+.route-card {
+  display: flex; flex-direction: column;
+  padding: 0; overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+.route-card:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+/* The photograph band inside a card. `.card-media` is the canonical name and
+   `.route-card-media` is kept as its alias: the service pages needed exactly
+   this band and nothing else, so giving them a second, parallel image-card
+   rule would have split one system into two — the mistake the later `.btn`
+   rule made when its asymmetric padding silently squashed 25 existing
+   buttons. New markup should use `.card-media`. */
+.card-media,
+.route-card-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--ground-2); }
+.card-media img,
+.route-card-media img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 44%;
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+.card-media img[width][height],
+.route-card-media img[width][height] { height: 100%; }
+.route-card:hover .route-card-media img { transform: scale(1.035); }
+.route-card-body {
+  display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: .75rem;
+  width: 100%; padding: clamp(1.25rem, 2.4vw, 1.75rem);
+}
+.route-card p { margin: 0; color: var(--muted); }
+.route-card-label { display: flex; align-items: center; gap: .7rem; }
+.route-card-label .eyebrow { color: var(--cyan-ink); }
+.route-action {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 42px; margin-top: auto; padding: .6rem 2.2rem;
+  border-radius: var(--r-pill); background: var(--ink); color: #fff;
+  font-size: .875rem; font-weight: 600; line-height: 1.25; text-align: center;
+}
+.route-action > span { position: absolute; right: .9rem; color: var(--cyan-lift); font-size: 1.1rem; }
+.route-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--ground-2);
+  color: var(--cyan-ink);
+}
+.route-icon .icon { width: 1.2rem; height: 1.2rem; }
+.card-title { font-size: clamp(1.25rem, 2.2vw, 1.65rem); }
+
+.service-choice { position: relative; min-height: 100%; }
+.service-choice-icon {
+  display: inline-grid; place-items: center; width: 2.8rem; height: 2.8rem;
+  margin-bottom: 1.1rem; border: 1px solid #b9d7e6; border-radius: 50%;
+  background: #eaf8ff; color: var(--azure);
+}
+.service-choice-icon .icon { width: 1.2rem; height: 1.2rem; }
+.service-choice .btn { margin-top: auto; }
+
+/* --- the photographed variant ---------------------------------------------
+   A service-choice that leads on a photograph. The body below the image is
+   deliberately the same stack as .route-card-body — icon chip, title, copy —
+   because these ARE the same object: a service, shown and named. Only the
+   homepage's version happened to keep its picture.
+
+   Zero padding on the card itself so the image can reach the corners; the
+   padding moves to .service-choice-body. */
+.service-choice--media { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.service-choice-body {
+  display: flex; flex: 1; flex-direction: column; align-items: flex-start;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+}
+/* The icon chip sits tighter under a photograph than it does floating at the
+   top of a bare card, where it needed the extra space to anchor the column. */
+.service-choice--media .service-choice-icon { margin-bottom: .85rem; }
+.service-choice--media .card-title { margin-bottom: .55rem; }
+.service-choice--media p { margin: 0 0 .7rem; color: var(--muted); }
+.service-choice--media p:last-child { margin-bottom: 0; }
+.service-choice--media:hover .card-media img { transform: scale(1.035); }
+
+/* A plain card that leads on a photograph — the aside variant, for panels that
+   are not part of a service grid. Same deal as .service-choice--media: the
+   padding moves off the card and onto the body so the image reaches the
+   clipped corners. */
+/* The booking page's two columns. This was `align-items: start` inline, which
+   left the short step-1 form card floating against a much taller aside and a
+   large empty patch of ground beside it. Stretching makes both columns one
+   pair of panels; the form's own content stays top-aligned inside its card,
+   so nothing moves as the wizard grows through steps 2-4. */
+.book-split { align-items: stretch; }
+.book-split > aside > .card { height: 100%; }
+
+/* The statstrip's sizes were four repeated inline styles on the homepage.
+   Reusing that strip on the booking page made them classes instead — an inline
+   style would have had to be retyped correctly a second time.
+
+   ⚠️ Both selectors are qualified with `dd` deliberately. An inline style wins
+   the cascade outright, but a bare `.statstrip-lead` (0-1-0) LOSES to the
+   `.statstrip dd` rule above (0-1-1) that sets a clamp() display size. The
+   page still renders — just at the wrong size — which is exactly the kind of
+   regression a visual check waves through. It surfaced here as the email
+   address breaking mid-word, because it was being drawn at 1.75rem. */
+.statstrip dd.statstrip-lead { font-size: 1.05rem; line-height: 1.4; }
+.statstrip dd.statstrip-mail { font-size: .95rem; overflow-wrap: anywhere; }
+
+.card--media-top { padding: 0; overflow: hidden; }
+.card-media-body { padding: clamp(1.25rem, 2.4vw, 1.75rem); }
+.card-media-body > :first-child { margin-top: 0; }
+.card-media-body > :last-child { margin-bottom: 0; }
+
+@media (min-width: 861px) {
+  /* Above 861px a bare service-choice sheds its card entirely and becomes a
+     column separated by a hairline. That is what left the service pages
+     reading as loose text in a lot of dead space — and it must NOT apply to
+     the photographed variant, whose image needs the card's clipped corners
+     and whose fill is what separates it from its neighbour. */
+  .route-grid > .service-choice:not(.service-choice--media) {
+    padding: clamp(1.25rem, 2.5vw, 2.25rem); border: 0; border-left: 1px solid var(--line-2);
+    border-radius: 0; background: transparent; box-shadow: none;
+  }
+  .route-grid > .service-choice:not(.service-choice--media):first-child { border-left: 0; padding-left: 0; }
+  .route-grid > .service-choice:not(.service-choice--media):last-child { padding-right: 0; }
+}
+
+.service-flow-section { padding: 0 0 clamp(2.1rem, 4vw, 3.6rem); }
+.service-flow-section .wrap {
+  display: grid; grid-template-columns: minmax(210px, .55fr) minmax(0, 1.45fr);
+  align-items: stretch; gap: clamp(1.25rem, 3vw, 3rem);
+  padding-top: clamp(1.15rem, 2vw, 1.75rem); border-top: 1px solid var(--line-2);
+}
+.service-flow-head { align-self: center; }
+.service-flow-head h2 { max-width: 12ch; margin: 0 0 .5rem; font-size: clamp(1.45rem, 2.5vw, 2rem); }
+.service-flow-head p { margin: 0; color: var(--muted); font-size: .9rem; }
+.service-flow {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0; padding: 0; list-style: none;
+}
+.service-flow li {
+  position: relative; display: grid; grid-template-columns: auto 1fr; align-content: center;
+  gap: .8rem; min-width: 0; padding: 1rem clamp(.8rem, 1.8vw, 1.35rem);
+  border-left: 1px solid var(--line);
+}
+.service-flow li:first-child { border-left: 0; }
+.service-flow li:not(:last-child)::after {
+  content: ''; position: absolute; z-index: 1; top: 50%; right: -.28rem;
+  width: .55rem; height: .55rem; border-top: 1px solid var(--azure); border-right: 1px solid var(--azure);
+  background: var(--ground); transform: translateY(-50%) rotate(45deg);
+}
+.service-flow-icon {
+  display: inline-grid; place-items: center; width: 2.55rem; height: 2.55rem;
+  border-radius: 50%; background: var(--ink); color: var(--cyan-lift);
+}
+.service-flow-icon .icon { width: 1.05rem; height: 1.05rem; }
+.service-flow strong { display: block; margin-bottom: .25rem; color: var(--ink); font-family: var(--f-display); font-size: 1.05rem; }
+.service-flow p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.4; }
+
+/* The practical answers. This was a hairline table — a continuous 3x3 grid of
+   shared 1px borders on a 66%-opacity fill — which read as a spreadsheet and
+   flattened nine genuinely useful answers into data. Everything else on this
+   site is an object sitting ON the pale ground, so these become cards too.
+
+   Several answers are honestly "not yet approved for publication", and those
+   carry .is-pending so an unknown looks deliberate rather than unfinished. */
+.service-answers {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .7rem; margin: clamp(1.4rem, 3vw, 2.25rem) 0 0;
+}
+.service-answers > div {
+  position: relative; min-width: 0; padding: 1.25rem 1.35rem;
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: var(--paper); box-shadow: var(--shadow-sm);
+}
+/* A short cyan rule above the question, in place of the old cell border. It
+   gives the card a top edge to hang from without re-drawing a table. */
+.service-answers > div::before {
+  content: ''; position: absolute; top: 0; left: 1.35rem;
+  width: 1.75rem; height: 2px; border-radius: 0 0 2px 2px; background: var(--cyan);
+}
+.service-answers dt {
+  margin-bottom: .5rem; color: var(--ink);
+  font-family: var(--f-display); font-size: 1.02rem; font-weight: 500; line-height: 1.3;
+}
+.service-answers dd { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+.service-answers .is-pending::before { background: var(--warn-line); }
+.service-answers .is-pending dd { color: var(--warn-ink); }
+/* The old hairline table butted straight up against the action row beneath
+   it, so the primary call-to-action read as another table cell. */
+.service-answers + .btn-row { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+
+.journey-flow {
+  position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px; margin: 0; padding: 0; overflow: hidden; list-style: none;
+  border: 1px solid rgb(255 255 255 / .12); border-radius: var(--r-lg);
+  background: rgb(255 255 255 / .12); color: var(--on-ink);
+}
+.journey-flow::before {
+  content: ""; position: absolute; z-index: 1;
+  top: 3.15rem; left: 16.666%; right: 16.666%; height: 1px;
+  background: linear-gradient(90deg, var(--cyan), var(--cyan-lift), var(--cyan));
+  transform-origin: left center; transition: transform .9s cubic-bezier(.22, 1, .36, 1) .15s;
+}
+.site-ready .journey-flow::before { transform: scaleX(0); }
+.site-ready .journey-flow.in::before { transform: scaleX(1); }
+.journey-step { position: relative; z-index: 2; min-width: 0; padding: clamp(1.25rem, 3vw, 2rem); background: var(--ink); }
+.journey-step-top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1.1rem; }
+.journey-number { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .12em; color: var(--cyan-lift); }
+.journey-icon {
+  display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem;
+  border: 1px solid rgb(127 224 255 / .35); border-radius: 50%;
+  background: var(--ink); color: var(--cyan-lift);
+}
+.journey-icon .icon { width: 1rem; height: 1rem; }
+.journey-step h3 { margin: 0 0 .55rem; color: #fff; font-size: clamp(1.15rem, 2vw, 1.4rem); }
+.journey-step p { margin: 0; color: var(--on-ink-soft); font-size: .94rem; line-height: 1.55; }
+
+.mobile-quick-actions { display: none; }
+
+.booking-progress {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px;
+  margin: 0 0 1.5rem; padding: 0; overflow: hidden; list-style: none;
+  border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--line);
+}
+.booking-progress li {
+  display: flex; align-items: center; justify-content: center; gap: .45rem;
+  min-width: 0; padding: .7rem .5rem; background: var(--ground);
+  color: var(--ink); font-size: .78rem; line-height: 1.2; text-align: center;
+}
+.booking-progress span {
+  display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem;
+  border-radius: 50%; background: var(--ink); color: #fff;
+  font-family: var(--f-mono); font-size: .67rem; flex: none;
+}
+.booking-progress li[aria-current="step"] { background: #dff7ff; color: var(--ink); }
+.booking-progress li[aria-current="step"] span { background: var(--azure); }
+.booking-step-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .65rem; margin-top: 1.15rem; }
+.booking-step-actions .btn { min-width: 9rem; }
+.booking-actions .btn { flex: 1 1 13rem; }
+.booking-review dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; margin: 1rem 0; }
+.booking-review dl > div { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.booking-review dt { margin-bottom: .25rem; color: var(--muted); font-family: var(--f-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+.booking-review dd { margin: 0; overflow-wrap: anywhere; color: var(--ink); }
+.turnstile-field { margin-top: 1rem; }
+.turnstile-field > p { margin: .45rem 0 0; color: var(--muted); font-size: .82rem; }
+
+.booking-dialog {
+  width: min(720px, calc(100% - 1rem)); height: min(92dvh, 860px);
+  max-width: none; max-height: none; margin: auto auto 0; padding: 0;
+  overflow: hidden; border: 0; border-radius: 26px 26px 0 0;
+  background: var(--paper); box-shadow: 0 -18px 60px rgb(10 28 61 / .3);
+}
+.booking-dialog::backdrop { background: rgb(6 18 40 / .58); backdrop-filter: blur(5px); }
+.booking-dialog-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 58px; padding: .75rem 1rem .75rem 1.25rem; border-bottom: 1px solid var(--line);
+  background: #fff; color: var(--ink);
+}
+.booking-dialog-bar button {
+  display: inline-grid; place-items: center; width: 2.35rem; height: 2.35rem;
+  padding: 0; border: 0; border-radius: 50%; background: var(--ground-2);
+  color: var(--ink); font: 500 1.5rem/1 var(--f-body); cursor: pointer;
+}
+.booking-dialog iframe { display: block; width: 100%; height: calc(100% - 58px); border: 0; background: var(--paper); }
+.booking-dialog-focus-guard {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.booking-open { overflow: hidden; }
+@media (min-width: 861px) {
+  .booking-dialog { width: min(760px, calc(100% - 2rem)); height: min(88dvh, 840px); margin: auto; border-radius: 24px; }
+}
+
+html.booking-embed .nav-shell,
+html.booking-embed main > section:first-child,
+html.booking-embed main aside,
+html.booking-embed .mobile-quick-actions,
+html.booking-embed .foot { display: none; }
+html.booking-embed body { min-height: 0; padding: 0; background: var(--paper); }
+html.booking-embed main > section { padding: 0; }
+html.booking-embed main > section .wrap { width: 100%; }
+html.booking-embed main .split { display: block; }
+html.booking-embed main .card { border: 0; border-radius: 0; box-shadow: none; }
+
+.narrow { max-width: 780px; }
+.prose > * + * { margin-top: 1rem; }
+.prose h2 { margin-top: 2.4rem; }
+.prose ul { padding-left: 1.25rem; }
+
+.hp-field {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+.optional { color: var(--muted); font-weight: 400; }
+.form-help {
+  margin: .5rem 0 1rem;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.js-form-gate {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.js-form-gate[disabled] {
+  display: none;
+}
+.form-gate-notice { margin: 1rem 0 1.25rem; }
+.form-gate-notice [data-form-gate-copy],
+.form-gate-options { margin-top: .3rem; }
+.form-consent-version {
+  margin: -1rem 0 1.25rem;
+  font-family: var(--f-mono);
+  font-size: .72rem;
+  letter-spacing: .02em;
+}
+.form-consent-version strong { color: var(--ink); }
+.service-facts {
+  margin: -.25rem 0 1.2rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--ground);
+}
+.service-facts p { margin: 0; }
+.service-facts p + p { margin-top: .45rem; }
+.verification-note { color: var(--muted); font-size: .88rem; }
+
+fieldset.field,
+.field fieldset {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+fieldset.field legend,
+.field legend {
+  margin-bottom: .55rem;
+  font-weight: 600;
+}
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+}
+.check-grid label,
+.check-field,
+.slot-option {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  line-height: 1.45;
+}
+.check-grid input,
+.check-field input,
+.slot-option input {
+  flex: 0 0 auto;
+  /* 1.5rem = 24px, the WCAG 2.5.8 (AA) minimum target size. These were 1.1rem
+     = 17.6px. The wrapping <label> already made the whole row clickable, but
+     the box itself is what a finger aims at, and the consent checkbox in
+     particular gates form submission — an 18px target that is hard to hit is
+     a conversion problem as well as an accessibility one.
+
+     Note this exemption does NOT apply the way it does to links: the 2.5.8
+     inline-text exemption covers targets sized by the line-height of a
+     sentence they sit inside. A form control is not inline text. */
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0;
+  accent-color: var(--cyan);
+}
+.check-field {
+  margin: 1rem 0 1.25rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--ground);
+  font-size: .9rem;
+}
+.slot-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: .65rem;
+}
+.slot-option {
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: #fff;
+  cursor: pointer;
+}
+.slot-option:has(input:checked) {
+  border-color: var(--cyan-ink);
+  background: var(--ground-2);
+}
+.note--success {
+  border-color: #9cd9bc;
+  background: #edf9f3;
+  color: #145c3c;
+}
+.confirmation-card { padding: clamp(1.35rem, 4vw, 2.5rem); }
+.confirmation-list { margin: 1.5rem 0; }
+.confirmation-list > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, .35fr) 1fr;
+  gap: 1rem;
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.confirmation-list dt { color: var(--muted); }
+.confirmation-list dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.whatsapp-continuation {
+  margin: 1.5rem 0; padding: clamp(1.1rem, 3vw, 1.5rem) 0;
+  border-block: 1px solid var(--line-2);
+  background: linear-gradient(90deg, rgb(8 174 225 / .08), transparent 72%);
+}
+.whatsapp-continuation h3 { margin: .2rem 0 .55rem; font-size: clamp(1.25rem, 2.6vw, 1.65rem); }
+.whatsapp-continuation > p:not(.eyebrow) { max-width: 62ch; margin-top: 0; color: var(--muted); }
+.whatsapp-continuation .field { margin-top: 1rem; }
+.whatsapp-continuation textarea {
+  min-height: 11rem; background: rgb(255 255 255 / .82);
+  font-family: var(--f-mono); font-size: .82rem; line-height: 1.6;
+}
+.whatsapp-continuation [data-whatsapp-status]:empty { display: none; }
+
+@media (max-width: 860px) {
+  .hero-card { min-height: 0; grid-template-columns: 1fr; }
+  .hero-copy { padding: clamp(1.65rem, 6vw, 2.5rem); }
+  /* ⚠️ `width: 100%` is load-bearing, not tidying.
+     `aspect-ratio` is bidirectional: it sizes whichever axis is not already
+     definite. With only `min-height: 260px` set and no definite width, the
+     browser resolved the HEIGHT first and then ran the ratio backwards to get
+     a width — 240 x 16/9 = 427px — inside a 390px (and a 320px) card.
+
+     Because .hero-card is `overflow: hidden` this never produced page-level
+     horizontal scroll, so documentElement.scrollWidth stayed clean and an
+     overflow check passed. It silently cropped the right of the photograph
+     and pushed the booking panel, which anchors to `right` of THIS box, 26px
+     past the edge of the screen. Pinning the width makes the ratio derive the
+     height, which is the direction intended. */
+  .hero-visual { width: 100%; min-height: 260px; aspect-ratio: 16 / 9; }
+  /* The slides are focal-pointed to their right-hand third so the desktop
+     hero keeps faces clear of the copy column on the left. Once the copy
+     stacks ABOVE the image there is no column to avoid, and holding the right
+     edge just crops people out of a much narrower frame. */
+  .hero-visual .hero-slide { object-position: 50% 42%; }
+  .hero-route-pills { display: none; }
+  .hero-visual .hero-dots { left: .7rem; right: auto; }
+  .route-grid { grid-template-columns: 1fr; }
+  .pathway-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pathway-link:nth-child(3n),
+  .pathway-link:nth-child(3n + 2) { background: var(--paper); color: var(--ink); }
+  .pathway-link:nth-child(even) { background: #e9f8ff; }
+  .pathway-link:nth-child(3n) .pathway-icon { border-color: #b9d7e6; color: var(--azure); }
+  .pathway-link:nth-child(3n) .pathway-kicker { color: var(--cyan-ink); }
+  .pathway-link:nth-child(3n) .pathway-copy p { color: var(--muted); }
+  .pathway-link:nth-child(3n) .pathway-arrow { color: var(--azure); }
+  .procedure-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .service-hero .split {
+    gap: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r);
+    background: var(--paper); box-shadow: var(--shadow-sm);
+  }
+  .service-hero .split > :first-child { order: 2; padding: clamp(1.2rem, 5vw, 1.75rem); }
+  .service-hero .media { order: 1; min-height: 210px; margin: 0; border: 0; border-radius: 0; }
+  .service-hero .media img[width][height] { width: 100%; height: 100%; object-fit: cover; }
+  .spr-story { grid-template-columns: 1fr; }
+  .spr-visual-grid { min-height: 400px; }
+  .spr-page-hero .media { min-height: 250px; }
+  .spr-process-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0; }
+  .spr-process-rail li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .spr-deep-grid { grid-template-columns: 1fr; }
+  .spr-deep-pillar { min-height: 0; }
+  .spr-clarity { grid-template-columns: 1fr; }
+  .route-card { display: grid; grid-template-columns: minmax(112px, 34%) 1fr; min-height: 170px; }
+  .route-card-media { height: 100%; aspect-ratio: auto; }
+  .route-card-body { gap: .5rem; padding: 1.05rem; }
+  .route-icon { width: 2.25rem; height: 2.25rem; }
+  .route-icon .icon { width: 1rem; height: 1rem; }
+  .route-action { min-height: 38px; padding-block: .5rem; }
+  .mobile-quick-actions {
+    position: fixed; z-index: 160; display: grid; grid-template-columns: 1fr 1fr;
+    left: max(.75rem, env(safe-area-inset-left)); right: max(.75rem, env(safe-area-inset-right));
+    bottom: max(.65rem, env(safe-area-inset-bottom)); gap: .5rem; padding: .45rem;
+    border: 1px solid var(--line); border-radius: var(--r-pill);
+    background: rgb(255 255 255 / .94); box-shadow: 0 12px 40px rgb(10 28 61 / .24);
+    backdrop-filter: blur(16px) saturate(160%);
+  }
+  .mobile-quick-action {
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: .65rem 1rem; border-radius: var(--r-pill);
+    color: var(--ink); font-size: .9rem; font-weight: 600; line-height: 1;
+    text-align: center; text-decoration: none;
+  }
+  .mobile-quick-action--primary { background: var(--ink); color: #fff; }
+  .mobile-quick-action:hover { color: var(--ink); background: var(--ground); }
+  .mobile-quick-action--primary:hover { color: #fff; background: var(--ink-2); }
+  .mobile-quick-action .icon,
+  .mobile-quick-glyph { position: absolute; left: 1rem; width: 1.05rem; height: 1.05rem; }
+  .mobile-quick-glyph { display: inline-grid; place-items: center; font-size: 1.05rem; line-height: 1; }
+  .has-mobile-actions { padding-bottom: 5.25rem; }
+}
+@media (max-width: 620px) {
+  .check-grid { grid-template-columns: 1fr; }
+  .confirmation-list > div { grid-template-columns: 1fr; gap: .2rem; }
+  .home-page section { padding-block: 2.1rem; }
+  .home-page main > section + section { padding-top: 0; }
+  .home-page .hero { padding-top: .65rem; padding-bottom: 1.8rem; }
+  .hero-card { border-radius: var(--r-lg); }
+  .hero-copy { padding: 1.4rem; }
+  .hero-copy h1 { font-size: clamp(2rem, 10vw, 3rem); }
+  .hero-copy .lede { font-size: .98rem; line-height: 1.5; }
+  .hero .btn-row { margin-top: 1.1rem; }
+  .hero .btn-row .btn { flex: 1 1 100%; }
+  .hero-note { margin-top: 1rem; font-size: .84rem; }
+  /* Same width pin as the 860px block — this rule re-declares min-height and
+     aspect-ratio together, so without it the 427px miscomputation returns
+     below 620px. */
+  .hero-visual { width: 100%; min-height: 240px; aspect-ratio: 16 / 9; }
+  .hero-media-actions { gap: .45rem; padding: 3rem .75rem .75rem; }
+  .hero-media-actions .btn { min-height: 38px; padding: .5rem .7rem; font-size: .78rem; }
+  .hero-dots { top: .7rem; right: .7rem; }
+  .hero-visual .hero-dots { left: .7rem; right: auto; }
+  .home-page .head-split { margin-bottom: 1.15rem; }
+  .home-page .head-split .section-intro { display: none; }
+  .home-page .spr-section { padding-block: 1.6rem; }
+  .spr-story { gap: 1.35rem; }
+  .spr-visual-grid { min-height: 292px; grid-template-rows: 170px 108px; gap: .55rem; }
+  .spr-visual-grid figure,
+  .spr-metric { border-radius: 10px; }
+  .spr-metric { padding: .75rem; }
+  .spr-metric strong { font-size: 1.75rem; }
+  .spr-metric span { margin-top: .35rem; font-size: .72rem; }
+  .spr-metric p { display: none; }
+  .spr-intro h2 { font-size: 1.85rem; }
+  .spr-intro > p { font-size: .88rem; line-height: 1.5; }
+  .spr-flow { grid-template-columns: minmax(0, 1fr) .8rem minmax(0, 1fr) .8rem minmax(0, 1fr); gap: .2rem; margin-top: 1.25rem; }
+  .spr-flow-step { padding: .72rem .5rem; border-radius: 10px; }
+  .spr-flow-icon { width: 1.8rem; height: 1.8rem; margin-bottom: .55rem; }
+  .spr-flow-icon .icon { width: .9rem; height: .9rem; }
+  .spr-flow-code { font-size: .5rem; letter-spacing: .06em; }
+  .spr-flow-step h3 { margin: .25rem 0 0; font-size: .86rem; }
+  .spr-flow-step p { display: none; }
+  .spr-flow-link { width: .8rem; }
+  .spr-flow-link span { font-size: .9rem; }
+  .spr-flow-result { margin-top: .75rem; font-size: .72rem; line-height: 1.4; }
+  .spr-page-hero .media { min-height: 220px; }
+  .spr-process-rail { grid-template-columns: 1fr; gap: 0; }
+  .spr-process-rail li,
+  .spr-process-rail li:first-child,
+  .spr-process-rail li:nth-child(3) { padding: 1rem 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .spr-process-rail span { margin-bottom: .55rem; }
+  .spr-process-rail p { font-size: .82rem; }
+  .spr-deep-pillar { padding: 1.15rem; border-radius: 11px; }
+  .spr-deep-icon { margin-bottom: 1.35rem; }
+  .spr-route-list a { grid-template-columns: 2rem 1fr 2.2rem; gap: .65rem; min-height: 82px; }
+  .spr-route-list p { display: none; }
+  .spr-clarity { gap: 1.25rem; padding: 1.3rem; border-radius: 18px; }
+  .route-grid { gap: .75rem; }
+  .pathway-section .head-split .section-intro { display: block; }
+  .pathway-rail {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(272px, 82vw);
+    gap: .65rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .pathway-rail::-webkit-scrollbar { display: none; }
+  .pathway-link,
+  .pathway-link:nth-child(even),
+  .pathway-link:nth-child(3n) {
+    min-height: 154px;
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+    background: var(--paper);
+    color: var(--ink);
+    scroll-snap-align: start;
+  }
+  .pathway-link:nth-child(even) { background: #e9f8ff; }
+  .procedure-strip {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(210px, 72vw);
+    gap: .65rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    border: 0;
+    background: transparent;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .procedure-strip::-webkit-scrollbar { display: none; }
+  .procedure-link { min-height: 132px; border: 1px solid var(--line-2); border-radius: 16px; scroll-snap-align: start; }
+  /* 104px of a 390px screen left the photograph an unreadable vertical
+     sliver — the x-ray frame in particular became abstract grey. Widening to
+     38% with a taller card makes the subject legible while keeping the
+     horizontal layout, so three route cards still fit in roughly a screen
+     rather than tripling the page's scroll depth. */
+  .route-card { grid-template-columns: 38% 1fr; min-height: 188px; border-radius: 18px; }
+  .route-card-body { padding: .85rem; }
+  .route-card-label { gap: .5rem; }
+  .route-icon { width: 1.9rem; height: 1.9rem; }
+  .route-card .card-title { font-size: 1.08rem; line-height: 1.15; }
+  .route-card-copy {
+    display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    font-size: .78rem; line-height: 1.35;
+  }
+  .route-action { min-height: 34px; padding: .4rem .7rem; font-size: .76rem; }
+  /* Three steps STACK on a phone rather than staying three-across.
+     At 390px three columns leave roughly 110px of content each, which broke
+     "Choose the right route" over three lines in a column narrower than the
+     words in it. These are sequential steps, and a phone reads a sequence
+     down the page perfectly well.
+
+     The connector rail is HIDDEN rather than rotated. .journey-step paints an
+     opaque --ink background at z-index 2 over the z-index-1 rail, so the rail
+     only ever shows through the 1px grid gaps. Rotated vertically that leaves
+     two cyan dots. The horizontal rules between stacked steps already carry
+     the sequence, and the numbers say it outright. */
+  .journey-flow { grid-template-columns: 1fr; border-radius: 18px; }
+  .journey-flow::before { display: none; }
+  /* Number and icon lead the row together instead of being pushed to opposite
+     ends of a column that no longer exists. */
+  .journey-step-top { justify-content: flex-start; gap: .85rem; margin-bottom: .65rem; }
+  .journey-step { padding: 1rem .95rem 1.15rem; }
+  .journey-number { font-size: .62rem; }
+  .journey-icon { width: 1.8rem; height: 1.8rem; }
+  /* Full width restores the title to a readable size and brings the
+     descriptions back. Both were shrunk and then hidden outright only because
+     three columns at 390px had nowhere to put them — the text was never the
+     problem, the column count was. These lines carry the actual detail
+     ("Give only the practical details needed for a booking request"), so
+     losing them left three bare labels explaining nothing. */
+  .journey-step h3 { margin: 0 0 .35rem; font-size: 1.05rem; line-height: 1.25; }
+  .journey-step p { font-size: .85rem; line-height: 1.5; }
+  .home-page .home-contact-strip { display: none; }
+  .home-before-travel .lede,
+  .home-before-travel .card { display: none; }
+  .home-before-travel h2 { font-size: 1.55rem; }
+  .home-before-travel .btn-row .btn { flex: 1 1 100%; }
+  .home-page .foot { margin-top: 2rem; }
+  .home-page .foot-in { padding-top: 1.75rem; }
+  .home-page .foot-top { gap: 1.25rem; margin-bottom: 1.5rem; }
+  /* Services and Information used to be `display: none` here, to keep the
+     phone footer short. That removed the site's ONLY always-visible list of
+     pages on mobile — the main nav is behind the hamburger — and it did so on
+     the homepage, which is the most common mobile entry point.
+
+     Pairing them on one row costs roughly the vertical space the hiding was
+     protecting, and keeps the navigation. */
+  .home-page .foot-top > :nth-child(2),
+  .home-page .foot-top > :nth-child(3) { grid-column: span 1; }
+  .home-page .foot-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-page .foot-top > :first-child,
+  .home-page .foot-top > :last-child { grid-column: 1 / -1; }
+  .booking-progress li { flex-direction: column; gap: .35rem; padding: .65rem .15rem; font-size: .64rem; }
+  .booking-step-actions .btn { flex: 1 1 8rem; min-width: 0; }
+  .booking-review dl { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-flow::before { transform: none !important; transition: none; }
+  /* Both card systems, not just the alias. The reduced-motion rules were
+     written when .route-card was the only photographed card; leaving
+     .service-choice--media and .card--media-top out would have recreated the
+     exact split these two classes were merged to avoid. */
+  .card-media img,
+  .route-card-media img { transition: none; }
+  .route-card:hover .route-card-media img,
+  .service-choice--media:hover .card-media img { transform: none; }
+  .hero-visual .hero-slide { transition: none; }
+}
+
+/* The homepage opens as one uninterrupted canvas. The floating navigation is
+   intentionally taken out of document flow here only; service pages retain
+   their compact sticky navigation and practical page rhythm. */
+.home-page .nav-shell { position: fixed; left: 0; right: 0; top: 0; }
+.home-page .hero { padding: 0; }
+.home-page .hero > .wrap { width: 100%; max-width: none; }
+.home-page .hero-card { min-height: 100svh; border-radius: 0; }
+
+@media (max-width: 860px) {
+  .home-page .hero-card { min-height: 0; }
+  .home-page .hero-copy { padding-top: 6.5rem; }
+  .hero-visual .hero-dots { top: .65rem; bottom: auto; left: .65rem; right: auto; }
+  .hero-booking-panel {
+    right: .65rem; bottom: .65rem; width: min(285px, calc(100% - 1.3rem)); min-height: 78px;
+    grid-template-columns: auto minmax(0, 1fr) auto; gap: .55rem; padding: .6rem;
+  }
+  .hero-booking-icon { width: 40px; height: 40px; }
+  .hero-booking-icon .icon { width: 19px; height: 19px; }
+  .hero-booking-panel small { font-size: .52rem; }
+  .hero-booking-panel strong { font-size: .9rem; }
+  .hero-booking-panel em { display: none; }
+  .hero-booking-arrow { width: 30px; height: 30px; }
+  .service-flow-section .wrap { grid-template-columns: 1fr; gap: .85rem; }
+  .service-flow-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
+  .service-flow-head h2 { max-width: 18ch; margin: 0; }
+  .service-flow-head p { max-width: 28ch; text-align: right; }
+  .service-flow li { padding-inline: .7rem; gap: .55rem; }
+  .service-flow-icon { width: 2.15rem; height: 2.15rem; }
+  .service-flow p { font-size: .72rem; }
+  .service-answers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Tablet keeps one continuous hero, but uses a hard visual split because the
+   taller crop removes the photograph's negative space. Copy and faces never
+   share a layer. */
+@media (min-width: 621px) and (max-width: 999px),
+       (min-width: 1000px) and (max-aspect-ratio: 149/100) {
+  .home-page .hero-card {
+    display: grid; grid-template-columns: minmax(0, .43fr) minmax(0, .57fr);
+    min-height: min(720px, 100svh); background: var(--ink);
+  }
+  .home-page .hero-copy {
+    position: relative; z-index: 4; grid-area: auto; align-self: center;
+    width: auto; padding: 7.5rem clamp(1.35rem, 3vw, 2.25rem) 4rem clamp(2rem, 4vw, 3rem);
+  }
+  .home-page .hero-copy h1 {
+    max-width: 8ch; font-size: clamp(2.7rem, 6.2vw, 3.65rem); font-weight: 500;
+    line-height: .92; letter-spacing: -.05em; text-transform: uppercase;
+  }
+  .home-page .hero-copy .lede { font-size: .9rem; line-height: 1.48; }
+  .home-page .hero-note { font-size: .76rem; }
+  .home-page .hero-visual { grid-area: auto; min-height: 100%; aspect-ratio: auto; }
+  .home-page .hero-visual::after { display: none; }
+  .home-page .hero-visual::before {
+    content: ''; position: absolute; z-index: 3; inset: 0 auto 0 0; width: 52px;
+    pointer-events: none; background: linear-gradient(90deg, var(--ink), rgb(6 18 40 / .75) 42%, transparent);
+  }
+  .home-page .hero-visual .hero-dots { top: auto; bottom: 7rem; left: auto; right: .8rem; }
+  .home-page .hero-booking-panel { right: 1rem; bottom: 1rem; }
+}
+
+@media (max-width: 620px) {
+  .service-flow-section { padding-bottom: 2rem; }
+  .service-flow-section .wrap { gap: .75rem; }
+  .service-flow-head { display: block; }
+  .service-flow-head h2 { max-width: none; font-size: 1.35rem; }
+  /* The Ask/Confirm/Visit rail stacks on a phone for the same reason the
+     journey-flow does: three columns of ~120px forced 0.66rem type and broke
+     every caption over three lines. Stacked, each step gets the full width and
+     its normal size back, and the supporting line no longer has to be hidden
+     to make room. */
+  .service-flow { grid-template-columns: 1fr; }
+  .service-flow li {
+    display: grid; grid-template-columns: auto 1fr; align-items: start;
+    gap: .75rem; padding: .7rem .2rem; text-align: left;
+    border-left: 0; border-top: 1px solid var(--line);
+  }
+  .service-flow li:first-child { border-top: 0; }
+  /* The connector chevron pointed right, between columns. Stacked, it would
+     sit in the middle of a row pointing at nothing. */
+  .service-flow li:not(:last-child)::after { display: none; }
+  .service-flow-icon { margin: 0; }
+  .service-flow strong { font-size: .96rem; }
+  .service-flow p { font-size: .8rem; line-height: 1.45; }
+  .service-answers { grid-template-columns: 1fr; }
+  .service-answers > div { padding: .95rem 1rem; }
+  .spr-visual-grid { position: relative; min-height: 205px; display: block; }
+  .spr-feature-photo { height: 205px; }
+  .spr-support-photo { display: none; }
+  .spr-metric {
+    position: absolute; left: .65rem; bottom: .65rem; width: 124px; min-height: 78px;
+    padding: .7rem .8rem; box-shadow: 0 10px 28px rgb(6 18 40 / .22);
+  }
+  .spr-metric strong { font-size: 1.5rem; }
+  .spr-metric span { margin-top: .25rem; font-size: .64rem; }
+  .spr-story { gap: 1rem; }
+}
+
+/* Proof-only domain boundary. The live practice host never receives the
+   is-concept-preview class, so its layout and interactions remain unchanged. */
+.concept-preview-banner {
+  position: fixed;
+  z-index: 10000;
+  inset: 0 0 auto;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: .65rem clamp(1rem, 4vw, 2.5rem);
+  border-bottom: 2px solid #06c7c7;
+  background: #061228;
+  color: #fff;
+  font: 600 .78rem/1.35 "IBM Plex Sans", system-ui, sans-serif;
+  letter-spacing: .01em;
+  text-align: center;
+  box-shadow: 0 6px 22px rgb(6 18 40 / .28);
+}
+
+.is-concept-preview body { padding-top: var(--concept-preview-banner-height, 44px); }
+.is-concept-preview .nav-shell { top: var(--concept-preview-banner-height, 44px); }
+.is-concept-preview .concept-preview-disabled-action {
+  cursor: not-allowed;
+  opacity: .62;
+  text-decoration: line-through;
+}
+
+/* Approved editorial care illustrations: high-resolution source crops, with natural proportions. */
+.care-illustration {
+  display: flex; position: relative; flex-direction: column; justify-content: center;
+  align-items: center; padding: clamp(.65rem, 1.3vw, 1rem);
+  background: #fff; min-height: 0;
+}
+.care-illustration img[width][height] {
+  display: block; width: min(100%, 520px); max-width: 520px; height: auto;
+  max-height: 100%; object-fit: contain; margin: 0 auto; transform: none;
+}
+.route-card:hover .care-illustration img,
+.service-choice--media:hover .care-illustration img,
+.media.care-illustration:hover img { transform: none; }
+.media.care-illustration { min-height: 230px; }
+.card-media.care-illustration img, .route-card-media.care-illustration img { max-width: 400px; }
+.spr-visual-grid .care-illustration { background: #fff; }
+@media (max-width: 1000px) {
+  html:not(.site-ready) .nav-shell { position: static; }
+  html:not(.site-ready) .nav-toggle { display: none; }
+  html:not(.site-ready) .nav-links { position: static; flex: 1 1 100%; box-shadow: none; }
+}
+html:not(.site-ready) .hero-dots,
+html:not(.site-ready) [data-rail-prev],
+html:not(.site-ready) [data-rail-next] { display: none; }
+
+/* Refined care-art layout and accessible direct contact options. */
+@media (max-width: 1000px) {
+  .nav-links a.btn--primary, .nav-links a.btn--primary[aria-current="page"] {
+    background: var(--ink); color: #fff; font-weight: 600;
+  }
+  .nav-links a.btn--primary:hover, .nav-links a.btn--primary:focus-visible {
+    background: var(--azure); color: #fff;
+  }
+}
+@media (max-width: 600px) {
+  .route-card-copy { display: block; overflow: visible; -webkit-line-clamp: unset; font-size: .82rem; }
+  .route-action { min-height: 44px; }
+  .route-icon .icon { width: 1.15rem; height: 1.15rem; }
+  .route-card-media.care-illustration { padding: .45rem; }
+}
+.form-gate-action-heading {
+  margin: .75rem 0 .5rem; font-size: .82rem; font-weight: 600; color: var(--ink);
+}
+.form-gate-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: .5rem; }
+.note .form-gate-action {
+  display: inline-flex; align-items: center; gap: .45rem; padding: .6rem .8rem;
+  min-height: 44px; border: 1px solid var(--line-2); border-radius: 9px;
+  background: #fff; color: var(--ink); text-decoration: none; font-weight: 600;
+  font-size: .83rem; line-height: 1.35;
+}
+.note .form-gate-action .icon { display: block; flex: none; width: 19px; height: 19px; color: var(--azure); }
+.note .form-gate-action:hover { background: var(--ground-2); color: var(--ink); }
+.note .form-gate-action:focus-visible { outline: 3px solid var(--azure); outline-offset: 3px; }
+.note .form-gate-action span { overflow-wrap: normal; }
+@media (max-width: 520px) {
+  .form-gate-action { flex: 1 1 100%; }
+}
+.card:has(> #book-form > fieldset[data-form-gate][disabled]) > .booking-progress {
+  display: none;
+}
+.booking-dialog-bar button { width: 44px; height: 44px; }
+.booking-dialog-bar button .icon { width: 22px; height: 22px; }
+
+/* Direct contact while online intake is paused: immediate, no form. */
+.direct-contact-panel { padding-block: .5rem 1.25rem; }
+.direct-contact-actions { display:grid; grid-template-columns:1fr; gap:.75rem; margin:1.4rem 0 1rem; }
+.direct-contact-actions .btn { min-height:48px; width:100%; justify-content:flex-start; text-align:left; }
+.direct-contact-details { font-size:.85rem; overflow-wrap:anywhere; }
+@media (min-width: 680px) { .direct-contact-actions { grid-template-columns: repeat(2,minmax(0,1fr)); } .direct-contact-actions .btn:first-child { grid-column:1/-1; } }
+
+/* New editorial art is fully framed, preserving complete illustrated scenes. */
+.spr-feature-photo img[src*="care-spr-"] { object-fit:contain; object-position:center; background:#fff; }
+.spr-deep-pillar--media .card-media:has(img[src*="care-spr-"]) { aspect-ratio: 3 / 2; background:#fff; }
+.spr-deep-pillar--media .card-media img[src*="care-spr-"], .card-media img[src*="care-occupational-"], .card-media img[src*="care-osteoporosis-"], .media img[src*="care-employer-"] { object-fit:contain; object-position:center; background:#fff; }
+.callback-preferences { min-width:0; margin: 1.3rem 0 1rem; padding: 1.15rem; border:1px solid var(--line-2); border-radius:14px; background:var(--ground-2); }
+.callback-preferences[hidden] { display:none; }
+.callback-preferences legend { font-weight:700; font-size:.95rem; color:var(--ink); padding:0 .3rem; }
+.callback-fields { display:grid; grid-template-columns:1fr; gap:.75rem; margin-top:1rem; }
+.callback-fields .field { min-width:0; }
+.callback-fields input,.callback-fields select { width:100%; min-width:0; min-height:48px; }
+.callback-clear { margin-top:.65rem; }
+.callback-message { margin-top:1rem; padding:.85rem; background:#fff; border-radius:8px; overflow-wrap:anywhere; }
+.callback-message p { margin: .35rem 0 0; font-size:.84rem; line-height:1.5; }
+.callback-date-error { display:block; color:#9b1c1c; font-size:.8rem; }
+[data-callback-whatsapp][aria-disabled="true"] { cursor:not-allowed; opacity:.55; pointer-events:none; }
+@media (min-width:680px) { .callback-fields { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+/* Compact callback sheet: keep the calendar, action and draft review close. */
+.callback-preferences { padding:.8rem; margin:.9rem 0 .7rem; }
+.callback-preferences .form-help { margin:.25rem 0 .35rem; }
+.callback-fields { margin-top:.5rem; gap:.5rem; }
+.callback-clear { margin-top:.35rem; }
+.callback-message { margin-top:.7rem; padding:.7rem; }
+.callback-message summary { cursor:pointer; color:var(--ink); font-size:.87rem; font-weight:700; }
+.direct-contact-panel[data-direct-contact-panel="booking"] .direct-contact-actions { margin:.7rem 0; }
+html.booking-embed .booking-privacy-note { padding:.45rem .6rem; margin-bottom:.45rem !important; font-size:.83rem; line-height:1.4; }
+html.booking-embed .direct-contact-panel { padding-block:.2rem .5rem; }
+html.booking-embed .direct-contact-panel .eyebrow { margin-bottom:.3rem; }
+html.booking-embed .direct-contact-panel .card-title { margin:.25rem 0 .35rem; }
+
+/* One spot illustration language: the artwork and its white field are visible in full. */
+.service-hero .media.care-illustration { background:#fff; padding:clamp(.5rem,2vw,1.25rem); }
+.service-hero .media.care-illustration img[width][height] { width:100%; max-width:100%; height:auto; max-height:100%; object-fit:contain; object-position:center; }
+.spr-feature-photo.care-illustration, .card-media.care-illustration { background:#fff; }
+.spr-feature-photo.care-illustration img[width][height] { max-width:100%; max-height:100%; width:100%; height:auto; object-fit:contain; }
+#appointment-preferences { scroll-margin-top: 92px; }
+@media (max-width: 1000px) { .service-hero .media.care-illustration { min-height: 0; aspect-ratio: 16 / 10; padding:.7rem; } .service-hero .media.care-illustration img[width][height] { width:auto; max-width:100%; height:auto; max-height:100%; } }
+
+/* Patient-first mobile reading flow; desktop editorial treatment is unchanged. */
+.patient-mobile-copy, .patient-mobile-links { display: none; }
+@media (max-width: 860px) {
+  .patient-mobile-copy { display: inline; }
+  .patient-desktop-copy { display: none; }
+  .home-page .hero-copy h1 { max-width: 20ch; font-size: clamp(1.95rem, 7vw, 3.5rem); line-height: 1.08; letter-spacing: -.035em; text-transform: none; }
+  .home-page .hero-copy .hero-note { margin-top: .7rem; }
+  .home-page .hero-route-pills { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; margin-top: 1rem; }
+  .home-page .hero-route-pills a { justify-content: flex-start; min-height: 46px; border-radius: 8px; padding: .65rem .85rem; line-height: 1.25; }
+  .service-hero .split > :first-child { order: 0; }
+  .service-hero .split > .media { order: 1; }
+  .service-hero .split > :first-child { padding: clamp(1.1rem, 4.5vw, 1.65rem); }
+  .service-hero h1 { font-size: clamp(1.8rem, 7vw, 2.5rem); line-height: 1.12; }
+  .service-hero .lede { font-size: 1rem; line-height: 1.55; }
+  .patient-mobile-links { display: grid; margin: 1rem 0; border-top: 1px solid var(--line); }
+  .patient-mobile-links a { display: flex; justify-content: space-between; align-items: center; min-height: 46px; gap: .75rem; padding: .65rem .2rem; border-bottom: 1px solid var(--line); color: var(--azure); font-size: 1rem; font-weight: 600; text-decoration: underline; text-underline-offset: .15em; }
+  .patient-mobile-links a:focus-visible { outline: 3px solid var(--azure); outline-offset: 3px; }
+  .patient-mobile-links a span { flex-shrink: 0; }
+  #xray-services-title, #request-quote { scroll-margin-top: 90px; }
+}
+@media (max-width: 620px) {
+  .home-page .hero-visual { min-height: 190px; aspect-ratio: 16 / 9; }
+  .home-page .hero-copy { padding-bottom: 1.25rem; }
+  .service-hero .media.care-illustration { aspect-ratio: 16 / 8.5; padding: .45rem; }
+  .pathway-rail, .procedure-strip { grid-template-columns: minmax(0,1fr); grid-auto-flow: row; grid-auto-columns: auto; margin-inline: 0; padding-inline: 0; overflow: visible; gap: 0; scroll-snap-type: none; border: 0; border-radius: 0; background: transparent; }
+  .pathway-link, .pathway-link:nth-child(even), .pathway-link:nth-child(3n) { min-height: 0; padding: .85rem 0; background: transparent; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; color: var(--ink); align-items: center; gap: .75rem; }
+  .pathway-link:nth-child(3n) .pathway-icon { border-color: var(--line-2); color: var(--azure); }
+  .pathway-link:nth-child(3n) .pathway-kicker { color: var(--cyan-ink); }
+  .pathway-link:nth-child(3n) .pathway-copy p { color: var(--muted); }
+  .pathway-link:nth-child(3n) .pathway-arrow { color: var(--azure); }
+  .pathway-copy strong { font-size: 1.08rem; line-height: 1.3; }
+  .pathway-copy p { font-size: .93rem; }
+  .procedure-link { min-height: 64px; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .25rem .65rem; padding: .8rem .1rem; border: 0; border-bottom: 1px solid var(--line-2); background: transparent; border-radius: 0; }
+  .procedure-link span:first-child { grid-column: 1; font-size: .72rem; }
+  .procedure-link strong { grid-column: 1; font-size: 1.05rem; }
+  .procedure-link b { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .service-answers { gap: 0; }
+  .service-answers > div { padding: .95rem 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
+  .service-answers > div::before { display: none; }
+  .service-answers dt { font-size: 1.06rem; }
+  .service-answers dd { font-size: .94rem; line-height: 1.6; }
+  .service-flow p { font-size: .93rem; line-height: 1.5; }
+  .route-card-copy { font-size: .93rem; line-height: 1.5; }
+  .direct-contact-actions .btn { white-space: normal; }
+}
+
+/* Primary mobile actions are concrete services, not category jargon. */
+.home-page .hero-route-pills .patient-mobile-service { display: none; }
+.patient-education .patient-facts { list-style: none; padding: 0; margin: 0 0 1rem; }
+.patient-education .patient-facts li { border-bottom: 1px solid var(--line-2); padding: .7rem 0; line-height: 1.55; }
+.patient-education .patient-facts li:first-child { border-top: 1px solid var(--line-2); }
+.patient-education .patient-facts strong { color: var(--ink); }
+@media (max-width: 860px) {
+ .home-page .hero-route-pills .patient-mobile-service { display: flex; }
+ .home-page .hero-route-pills .patient-desktop-copy { display: none; }
+}
+
+.patient-mobile-help { display: none; }
+@media (max-width: 860px) {
+ .home-page .patient-mobile-help { display: block; font-size: .9rem; line-height: 1.5; margin: .8rem 0 0; color: var(--on-ink); }
+ .home-page .patient-mobile-help a { color: #fff; text-underline-offset: .15em; font-weight: 600; }
+}
+
+/* Shared editorial hierarchy: one section background, clean illustration fields,
+   open information rows. The brand hero, image language and actual controls stay. */
+section.band-ink:has(> .wrap > .route-grid) { background: var(--paper); color: var(--ink); }
+section.band-ink:has(> .wrap > .route-grid) .head-split h2 { color: var(--ink); }
+section.band-ink:has(> .wrap > .route-grid) .head-split .section-intro { color: var(--muted); }
+.route-grid { gap: clamp(1rem, 3.5vw, 2.6rem); }
+.route-grid > .route-card, .route-grid > .service-choice--media {
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+  color: var(--ink); overflow: visible; min-height: 0;
+}
+.route-grid > .route-card .card-title, .route-grid > .service-choice--media .card-title { color: var(--ink); }
+.route-grid > .route-card p, .route-grid > .service-choice--media p { color: var(--muted); }
+.route-grid .route-card-media, .route-grid .card-media {
+  background: #fff; border-radius: 0; box-shadow: none; border: 0;
+}
+.route-grid .route-card-body, .route-grid .service-choice-body { padding: 1rem 0 .75rem; gap: .5rem; }
+.route-grid .route-icon, .route-grid .service-choice-icon {
+  background: transparent; border: 0; width: 1.7rem; height: 1.7rem; border-radius: 0; color: var(--azure); margin: 0;
+}
+.route-grid .route-action {
+  justify-content: flex-start; align-items: center; font-size: .96rem; min-height: 44px; width: auto;
+  padding: .4rem 0; gap: .6rem; color: var(--azure); background: transparent; border-radius: 0;
+  text-align: left; text-decoration: underline; text-underline-offset: .15em;
+}
+.route-grid .route-action > span { position: static; color: var(--azure); }
+.route-grid .service-choice .btn--ghost {
+  justify-content: flex-start; padding-inline: 0; border: 0; background: transparent;
+  color: var(--azure); border-radius: 0; text-decoration: underline; text-underline-offset: .15em;
+}
+.route-grid .service-choice .btn--primary { margin-top: .45rem; }
+.pathway-rail, .procedure-strip {
+  border: 0; border-radius: 0; background: transparent; overflow: visible; gap: 0 clamp(1.2rem, 3vw, 2.5rem);
+}
+.pathway-link, .pathway-link:nth-child(even), .pathway-link:nth-child(3n + 2), .pathway-link:nth-child(3n) {
+  border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background: transparent;
+  color: var(--ink); min-height: 0; padding: 1.1rem 0;
+}
+.pathway-link:nth-child(3n) .pathway-icon { border-color: var(--line-2); color: var(--azure); }
+.pathway-link:nth-child(3n) .pathway-kicker { color: var(--cyan-ink); }
+.pathway-link:nth-child(3n) .pathway-copy p { color: var(--muted); }
+.pathway-link:nth-child(3n) .pathway-arrow { color: var(--azure); }
+.pathway-link:hover, .pathway-link:nth-child(3n):hover { color: var(--azure); }
+.procedure-link { border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background: transparent; padding: .9rem .1rem; min-height: 92px; }
+.service-answers { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 clamp(1.5rem,4vw,3.5rem); }
+.service-answers > div { padding: 1.1rem 0; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background: transparent; box-shadow: none; }
+.service-answers > div::before { display: none; }
+.service-answers dt { font-size: 1.12rem; }
+.service-answers dd { font-size: .98rem; line-height: 1.6; }
+.journey-flow { border: 0; border-radius: 0; background: transparent; overflow: visible; gap: clamp(.9rem,3vw,2.25rem); }
+.journey-flow::before { display: none; }
+.journey-step { background: transparent; border-top: 1px solid var(--line-2); color: var(--ink); padding: 1rem 0; }
+.journey-number { color: var(--cyan-ink); font-size: .85rem; }
+.journey-icon { background: transparent; border-color: var(--line-2); color: var(--azure); }
+.journey-step h3 { color: var(--ink); }
+.journey-step p { color: var(--muted); }
+.spr-flow-step, .spr-flow-step:nth-of-type(2), .spr-flow-step:nth-of-type(3) {
+  background: transparent; border: 0; border-radius: 0; border-top: 1px solid var(--line-2); padding: .8rem .35rem;
+}
+.spr-flow-step:nth-of-type(3) h3 { color: var(--ink); }
+.spr-flow-step:nth-of-type(3) p { color: var(--body); }
+.spr-flow-step:nth-of-type(3) .spr-flow-code { color: var(--cyan-ink); }
+.spr-flow-step:nth-of-type(3) .spr-flow-icon { border-color: var(--line-2); color: var(--azure); }
+.book-split > .card { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding-inline: 0; }
+.callback-preferences { background: transparent; border: 0; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); padding-inline: 0; border-radius: 0; }
+.callback-message { background: transparent; padding-inline: 0; border-radius: 0; }
+@media (max-width: 860px) {
+ .service-hero .split { background: transparent; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+ .service-hero .split > :first-child { padding: .35rem 0 1rem; }
+ .service-hero .media.care-illustration { border-radius: 0; }
+ .route-grid > .route-card { grid-template-columns: minmax(90px,31%) minmax(0,1fr); align-items: center; gap: .8rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line-2); }
+ .route-grid > .route-card .route-card-media { aspect-ratio: 4 / 3; height: auto; }
+ .route-grid .route-card-body { padding: .15rem 0; gap: .35rem; }
+ .route-grid > .route-card .route-icon { display: none; }
+ .route-grid > .route-card .card-title { font-size: 1.1rem; }
+ .route-grid .route-card-copy { font-size: .94rem; }
+ .route-grid .route-action { margin-top: 0; }
+ .route-grid .service-choice--media { border-bottom: 1px solid var(--line-2); padding-bottom: 1.4rem; }
+ .route-grid .service-choice--media .card-media { aspect-ratio: 16 / 8; max-height: 200px; }
+ .route-grid .service-choice--media .service-choice-icon { display: none; }
+ .spr-story .spr-content { order: 0; }
+ .spr-story .spr-visual-grid { order: 1; }
+}
+@media (max-width: 620px) {
+ .service-answers { grid-template-columns: minmax(0,1fr); }
+ .procedure-strip { grid-template-columns: minmax(0,1fr); }
+ .procedure-link { min-height: 64px; }
+ .journey-flow { grid-template-columns: minmax(0,1fr); gap: .1rem; }
+ .journey-step { display: block; padding: .8rem 0 1rem; }
+ .journey-step-top { margin-bottom: .45rem; }
+ .journey-step h3 { margin-bottom: .25rem; }
+ .spr-visual-grid { display: block; min-height: 0; }
+ .spr-visual-grid .spr-metric, .spr-visual-grid .spr-support-photo { display: none; }
+ .spr-visual-grid .spr-feature-photo { width: 100%; aspect-ratio: 3/2; border-radius: 0; }
+ .spr-flow { display: grid; grid-template-columns: 1fr; gap: 0; }
+ .spr-flow-link { display: none; }
+ .spr-flow-step { display: grid; grid-template-columns: auto 1fr; gap: .15rem .65rem; }
+ .spr-flow-step .spr-flow-icon { grid-row: 1 / span 3; }
+ .spr-flow-step .spr-flow-code, .spr-flow-step h3, .spr-flow-step p { grid-column: 2; }
+ .spr-flow-step p { display: block; font-size: .93rem; }
+ .spr-flow-step h3 { font-size: 1.12rem; }
+}
+
+/* Narrow phones: a single service list and an uninterrupted landing photo. */
+@media (max-width: 860px) {
+ .home-page .hero-route-pills { gap: 0; border-top: 1px solid rgb(255 255 255 / .25); }
+ .home-page .hero-route-pills a {
+   background: transparent; backdrop-filter: none; border: 0;
+   border-bottom: 1px solid rgb(255 255 255 / .25); border-radius: 0;
+   padding: .65rem .15rem; gap: .65rem; min-height: 46px;
+ }
+ .home-page .hero-route-pills a::after { content: "→"; margin-left: auto; color: var(--cyan-lift); }
+ .home-page .hero-route-pills a:hover, .home-page .hero-route-pills a:focus-visible { background: rgb(255 255 255 / .08); color: #fff; }
+ .home-page .hero-booking-panel { display: none; }
+ .home-page .hero-dots { backdrop-filter: none; background: rgb(6 18 40 / .6); }
+ .book-split .direct-contact-panel[data-direct-contact-panel="booking"] > .eyebrow { display: none; }
+ .book-split .booking-privacy-note { margin-bottom: .45rem !important; padding: .65rem 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+ .book-split .direct-contact-panel { padding-top: .25rem; }
+ .callback-fields .field { margin: 0; }
+ .callback-preferences .form-help { margin-block: .4rem; }
+ .callback-preferences .callback-clear { margin: .45rem 0 0; }
+ .callback-message { margin-top: .45rem; }
+}
+@media (max-width: 620px) {
+ .spr-story { grid-template-columns: minmax(0, 1fr); }
+ .spr-story .spr-content, .spr-story .spr-visual-grid { min-width: 0; width: 100%; }
+ .spr-flow { grid-template-columns: minmax(0, 1fr); }
+ .spr-flow-step { grid-template-columns: auto minmax(0, 1fr); }
+}
+
+/* Illustrated patient handbook: the original scan artwork anchors the visual system. */
+main > section > .wrap { max-width: 1280px; margin-inline: auto; }
+.home-page .hero { background: #fff; padding-top: clamp(1.5rem,4vw,3.8rem); }
+.home-page .hero > .wrap { max-width: 1280px; padding-inline: clamp(1rem,4vw,2.5rem); }
+.home-page .hero-card.guide-home-hero { min-height: 0; display: grid; grid-template-columns: minmax(0, .94fr) minmax(0,1.06fr); gap: clamp(1.1rem,3vw,3rem); border-radius: 0; background: #fff; box-shadow: none; overflow: visible; align-items:center; padding:clamp(2.75rem,6vw,6rem) 0 clamp(2rem,4vw,4rem); }
+.home-page .guide-home-hero .hero-copy { padding: 0; color: var(--ink); align-self:center; max-width: 53ch; }
+.home-page .guide-home-hero .hero-copy h1 { color: var(--ink); font-size:clamp(2.7rem,5vw,5rem); letter-spacing:-.045em; line-height:1.04; }
+.home-page .guide-home-hero .hero-copy .lede {color:var(--body); max-width:47ch;}
+.home-page .guide-home-hero .hero-note {color:var(--cyan-ink); font-weight:650; margin-top:1rem;}
+.guide-home-art {min-width:0; width:100%; align-self:center; }
+.guide-home-art img {width:100%; height:auto; display:block; min-height:0; object-fit:contain;}
+.guide-hero-actions {display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1.2rem; margin:1.4rem 0}
+.home-page .guide-home-hero .hero-route-pills {display:none;}
+.home-page .guide-home-hero .patient-mobile-help {color:var(--body);}
+.home-page .guide-home-hero .patient-mobile-help a {color:var(--azure);}
+.guide-text-link {color:var(--azure); font-weight:650; text-decoration:underline; text-underline-offset: .19em; display:inline-flex; align-items:center; min-height:44px;}
+.guide-chapter {padding:clamp(2.8rem,6vw,5.5rem) 0; background:#fff; }
+.guide-section-heading {max-width:64ch; margin-bottom:clamp(1.65rem,3vw,3rem);}
+.guide-section-heading h2 {font-size:clamp(1.9rem,3.5vw,3.3rem); line-height:1.1; letter-spacing:-.035em;}
+.guide-section-heading p:last-child {max-width:60ch; color:var(--body);}
+.guide-feature {display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:center; gap:clamp(1.5rem,4vw,5rem);}
+.guide-feature h2 {font-size:clamp(2rem,3.5vw,3.4rem); line-height:1.09; letter-spacing:-.035em;}
+.guide-figure,.guide-pathway-row figure {margin:0; min-width:0;}
+.guide-figure img,.guide-pathway-row img {width:100%; height:auto; display:block; object-fit:contain;}
+.guide-visit {background:#eaf4fa;}
+.guide-visit-columns {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.5rem,5vw,5rem);}
+.guide-visit-columns > div {border-top:2px solid #215e95; padding:1.2rem 0 0; max-width:55ch;}
+.guide-step-number {display:block; font-variant-numeric:tabular-nums; color:var(--azure); font-weight:700; font-size:.88rem; letter-spacing:.1em; margin-bottom:.75rem;}
+.guide-visit-columns h3,.guide-pathway-row h3 {font-size:clamp(1.5rem,2.3vw,2.25rem); line-height:1.12; letter-spacing:-.025em;}
+.guide-pathway-row {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.7rem,6vw,5.4rem); padding:clamp(1.7rem,4vw,3.5rem) 0; border-top:1px solid var(--line-2); align-items:center;}
+.guide-pathway-row:nth-of-type(even) figure {order:2;}
+.guide-pathway-row:nth-of-type(even)>div {order:1;}
+.guide-link-list {padding:0; list-style:none; margin:1.2rem 0 0;}
+.guide-link-list li {border-top:1px solid var(--line-2); padding:.65rem 0;}
+.guide-link-list a {display:flex; align-items:center; justify-content:space-between; gap:1rem; color:var(--azure); text-decoration:underline; text-underline-offset:.18em; min-height:44px; }
+.guide-link-list p {font-size:.95rem;margin:.15rem 0 .3rem;max-width:55ch;}
+.service-hero {background:#fff; }
+.service-hero .split {background:#fff; border:0; box-shadow:none; border-radius:0; }
+.service-hero .split > :first-child {padding-inline:0;}
+.service-hero .media.care-illustration {border:0; border-radius:0; box-shadow:none; background:#fff;}
+.patient-education {background:#eef6fa;}
+.guide-faq {margin:1rem 0 2rem; border-top:1px solid var(--line-2); border-bottom:1px solid var(--line-2);}
+.guide-faq > summary {cursor:pointer; font-weight:680; color:var(--ink); padding:1rem 0;}
+.guide-faq > summary:focus-visible {outline:3px solid var(--azure);outline-offset:4px;}
+.guide-faq .service-answers {margin:0 0 1rem;}
+@media (max-width:860px) {
+ .home-page .hero-card.guide-home-hero {grid-template-columns:minmax(0,1fr); padding:2.5rem 0 1.2rem; gap:1.1rem;}
+ .home-page .guide-home-hero .hero-copy h1 {font-size:clamp(2rem,8vw,3.5rem);}
+ .home-page .guide-home-hero .hero-copy {max-width:none;}
+ .home-page .guide-home-hero .hero-route-pills {display:grid; border-top:1px solid var(--line-2); margin:.7rem 0 0;}
+ .home-page .guide-home-hero .hero-route-pills a {color:var(--azure);border-bottom:1px solid var(--line-2); font-weight:650;}
+ .home-page .guide-home-hero .hero-route-pills a::after {color:var(--azure);}
+ .home-page .guide-home-hero .hero-route-pills a:hover,.home-page .guide-home-hero .hero-route-pills a:focus-visible {background:#eaf4fa;color:var(--ink);}
+ .guide-home-art {max-width:540px;margin:0 auto;}
+ .guide-feature,.guide-pathway-row,.guide-visit-columns {grid-template-columns:minmax(0,1fr);gap:1.35rem;}
+ .guide-pathway-row:nth-of-type(even) figure,.guide-pathway-row:nth-of-type(even)>div {order:initial;}
+ .guide-pathway-row figure {max-width:440px;margin:0 auto;}
+ .guide-visit-columns > div {max-width:none;}
+ .service-hero .media.care-illustration {aspect-ratio:auto;padding:0;}
+}
+
+/* Match the owner's approved mobile service treatment: navy section, white illustrated rows. */
+.home-page #choose-your-route {background:#0b2041;color:#fff; padding:clamp(2.2rem,4vw,4.25rem) 0;}
+.home-page #choose-your-route .head-split h2,.home-page #choose-your-route .head-split .section-intro {color:#fff;}
+.home-page #choose-your-route .head-split .section-intro {opacity:.85}
+.home-page #choose-your-route .route-grid>.route-card {background:#fff;border:1px solid #d8e4ed; border-radius:18px;padding:clamp(.85rem,2vw,1.5rem);overflow:hidden; display:flex;flex-direction:column;}
+.home-page #choose-your-route .route-grid .route-card-media {background:#fff; padding:.15rem;aspect-ratio:4/3; width:100%;}
+.home-page #choose-your-route .route-grid .route-icon {background:#e8f0f8; border-radius:50%;height:34px;width:34px;display:flex;align-items:center;justify-content:center;}
+.home-page #choose-your-route .route-grid .route-action {background:#0b2041;color:white;border-radius:99px;text-decoration:none;display:flex;justify-content:center;padding:.65rem .85rem; width:100%;min-height:46px;margin-top:.5rem;}
+.home-page #choose-your-route .route-grid .route-action span {margin-left:auto;color:#7bd8ec;}
+.guide-spr-intro {background:#d9edf2; padding:clamp(2.2rem,6vw,5.25rem) 0;}
+.guide-spr-intro .wrap {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(1.5rem,5vw,5rem);align-items:center;}
+.guide-spr-head h2 {font-size:clamp(2.5rem,5vw,4.75rem);line-height:1.01;letter-spacing:-.045em; color:#0b2041;margin:.55rem 0 1.4rem;}
+.guide-spr-head p {max-width:55ch;color:#243b51;}
+.guide-spr-art {margin:0;min-width:0; }
+.guide-spr-art img {display:block;width:100%;height:auto;mix-blend-mode:multiply;}
+.guide-process {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1.2rem,3vw,2.5rem);list-style:none;padding:0;margin:1.2rem 0 0}
+.guide-process li {border-top:2px solid #2d729c;padding:1.1rem 0}
+.guide-process span {display:block;color:var(--azure);font-size:.85rem;font-weight:650;letter-spacing:.1em;margin-bottom:.55rem}
+.guide-process strong {display:block;font-size:1.3rem;color:var(--ink);}
+.guide-process p {margin-top:.4rem;}
+.guide-spr-explain {background:#eaf4fa}
+.guide-spr-pillars .guide-pathway-row h2 {font-size:clamp(1.8rem,3vw,2.8rem);line-height:1.12;letter-spacing:-.025em;}
+.guide-spr-examples {background:#f0f6f8;}
+.guide-spr-examples .guide-feature {padding:1.6rem 0;border-top:1px solid var(--line-2);}
+.guide-spr-examples .guide-feature img {mix-blend-mode:multiply;}
+.guide-spr-examples .guide-reverse figure {order:2;}
+.guide-spr-examples .guide-disclaimer {max-width:68ch;font-size:.95rem;margin-top:1.3rem;}
+@media(max-width:860px){
+ .home-page #choose-your-route .route-grid>.route-card {display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:1rem;padding:1rem;align-items:center;}
+ .home-page #choose-your-route .route-grid .route-card-media {aspect-ratio:4/3;}
+ .home-page #choose-your-route .route-grid .route-card-body {padding:0;min-width:0;}
+ .home-page #choose-your-route .route-grid .route-action {font-size:.84rem; white-space:normal;}
+ .home-page #choose-your-route .route-grid .route-card-copy {font-size:.93rem;}
+ .guide-spr-intro .wrap,.guide-process {grid-template-columns:minmax(0,1fr);}
+ .guide-spr-intro .guide-spr-art {max-width:420px;margin:auto;}
+ .guide-spr-examples .guide-reverse figure {order:initial;}
+}
+
+/* Remove the obsolete slideshow overlay and sizing; illustrations are editorial figures. */
+.home-page .guide-home-hero::before,.home-page .guide-home-hero::after {content:none;display:none;}
+.home-page .guide-home-hero .hero-copy {width:100%;grid-area:auto;min-width:0;max-width:60ch;}
+.home-page .guide-home-hero .guide-home-art {grid-area:auto;}
+.home-page .guide-home-hero .hero-copy h1 {max-width:12ch;}
+.home-page .hero-card.guide-home-hero {padding-top:clamp(3.25rem,5vw,5rem);}
+.guide-service-guide .guide-pathway-row {padding-block:clamp(1.5rem,3vw,2.7rem);}
+.guide-service-guide .guide-pathway-row p {max-width:56ch;}
+.guide-service-guide .guide-pathway-row h3 {max-width:22ch;}
+@media(max-width:860px){
+ .home-page .hero-card.guide-home-hero {padding-top:3.7rem;gap:.75rem;}
+ .home-page .guide-home-hero .hero-copy h1 {max-width:none;}
+ .home-page .guide-home-hero .hero-copy {padding:0;}
+ .guide-home-art {max-width:460px;}
+ .guide-service-guide .guide-pathway-row {grid-template-columns:minmax(0,1fr);gap:.7rem;}
+ .guide-service-guide .guide-pathway-row figure {max-width:350px;}
+ .guide-service-guide .guide-pathway-row h3 {max-width:none;}
+}
+
+.patient-education .head-split {align-items:start;}
+.guide-during {max-width:68ch; margin:1rem 0 1.65rem;}
+.guide-during h3 {font-size:1.32rem; color:var(--ink); margin-bottom:.45rem;}
+.guide-during p {line-height:1.65;}
+/* Compact reading path; group the health topics as informative rows, not a second service directory. */
+.guide-scan-pathways {background:#f0f6f8;}
+.guide-scan-pathways .guide-pathway-row {grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr); gap:clamp(1.5rem,4vw,3.8rem);}
+.guide-scan-pathways .guide-pathway-row:nth-of-type(even) {grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);}
+.guide-scan-pathways .guide-pathway-row img {mix-blend-mode:multiply;}
+.guide-scan-pathways .guide-pathway-row figure {max-width:450px;}
+@media(max-width:860px){
+ .guide-scan-pathways .guide-pathway-row,.guide-scan-pathways .guide-pathway-row:nth-of-type(even) {grid-template-columns:minmax(0,1fr);gap:.65rem;}
+ .guide-scan-pathways .guide-pathway-row figure {max-width:320px;}
+}
+
+/* In-place patient handbook: open lines and native disclosures, not navigation cards. */
+.guide-topic {border-top:1px solid var(--line-2); background:transparent; margin:0; }
+.guide-topic:last-child {border-bottom:1px solid var(--line-2)}
+.guide-topic summary {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1.2rem;list-style:none;cursor:pointer;padding:1rem 0;min-height:74px;color:var(--ink); }
+.guide-topic summary::-webkit-details-marker {display:none;}
+.guide-topic summary:focus-visible {outline:3px solid var(--azure);outline-offset:4px}
+.guide-topic summary:hover .guide-topic-heading strong {color:var(--azure)}
+.guide-topic .guide-topic-heading {display:grid;gap:.16rem;min-width:0;}
+.guide-topic-heading small {font-size:.72rem;letter-spacing:.10em;text-transform:uppercase;color:var(--cyan-ink);font-weight:650;}
+.guide-topic-heading strong {font-size:clamp(1.2rem,2.1vw,1.65rem);font-weight:650;line-height:1.25;}
+.guide-topic-heading .guide-topic-teaser {font-size:.95rem;color:var(--body);line-height:1.4;}
+.guide-topic-toggle {width:30px;height:30px;position:relative;flex-shrink:0;display:block;color:var(--azure);}
+.guide-topic-toggle::before,.guide-topic-toggle::after {content:"";position:absolute;background:currentColor;left:50%;top:50%;width:17px;height:2px;transform:translate(-50%,-50%);border-radius:1px}
+.guide-topic-toggle::after {transform:translate(-50%,-50%) rotate(90deg);transition:transform .16s}
+.guide-topic[open] .guide-topic-toggle::after {transform:translate(-50%,-50%) rotate(0)}
+.guide-topic-body {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.25rem,4vw,3rem);align-items:center;padding:.5rem 0 1.4rem; max-width:980px;}
+.guide-topic-body figure {margin:-.5rem 0 0;min-width:0; width:100%;overflow:visible; background:transparent; position:relative;}
+.guide-topic-body img {display:block; width:100%;height:auto; mix-blend-mode:multiply; object-fit:contain; border-radius:0; box-shadow:none; }
+.guide-topic-body p {max-width:57ch;line-height:1.6;margin:0 0 .7rem;}
+.guide-quote {max-width:740px; margin:0 auto;}
+.guide-quote-inner {padding:0;}
+@media(max-width:860px){
+ .guide-topic summary {gap:.65rem;padding:.83rem 0;}
+ .guide-topic-heading strong {font-size:1.12rem;}
+ .guide-topic-heading .guide-topic-teaser {font-size:.9rem;}
+ .guide-topic-body {grid-template-columns:minmax(0,1fr);gap:.6rem;padding:0 0 1rem;}
+ .guide-topic-body figure {max-width:340px;margin:0 auto;}
+ .guide-topic-body p {font-size:.95rem}
+}
+
+/* One practical contact path; no duplicate contact cards. */
+.guide-book-form {max-width:780px;margin-inline:auto;}
+.guide-book-form > .card {background:transparent;border:0;border-radius:0;box-shadow:none;padding-inline:0;}
+.guide-visit-note {padding:clamp(1.8rem,4vw,3rem) 0;border-top:1px solid var(--line-2);background:#eef6fa;}
+.guide-visit-note h2 {font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.2;}
+.guide-visit-note p {max-width:65ch;}
+.guide-contact {padding:clamp(1.75rem,4vw,3.5rem) 0;}
+.guide-contact-split {gap:clamp(1.5rem,5vw,5rem);}
+.guide-contact-panel .direct-contact-panel {padding:0;border:0;box-shadow:none;}
+.guide-location {padding:1rem 0;border-top:2px solid var(--azure);}
+@media(max-width:860px){
+ .foot .foot-top {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem .8rem;}
+ .foot .foot-top>div:first-child,.foot .foot-top>div:last-child {grid-column:1/-1;}
+ .foot .foot-top ul {margin-top:.4rem;}
+ .foot .foot-top li {margin:.2rem 0;}
+ .foot .foot-top h4 {margin-bottom:.2rem;}
+ .guide-contact-split {grid-template-columns:minmax(0,1fr);}
+}
+
+/* Refined service label and action alignment; mobile SPR is a compact editorial feature. */
+.home-page #choose-your-route .route-title {display:flex;align-items:center;gap:.55rem;min-width:0;}
+.home-page #choose-your-route .route-title .route-icon {flex:0 0 34px;margin:0;}
+.home-page #choose-your-route .route-title .card-title {margin:0;line-height:1.24;overflow-wrap:normal;min-width:0;}
+.guide-spr-intro {background:#ccdcfa;}
+.guide-spr-head h2 {color:#163e83;}
+.guide-spr-head h2 span {display:block;}
+.guide-spr-head .eyebrow {color:#163e83;}
+.guide-spr-head p {color:#203650;}
+@media(max-width:860px) {
+ .home-page #choose-your-route .route-title {gap:.42rem;}
+ .home-page #choose-your-route .route-title .route-icon {width:28px;height:28px;flex-basis:28px;}
+ .home-page #choose-your-route .route-title .route-icon .icon {width:16px;height:16px;}
+ .home-page #choose-your-route .route-title .card-title {font-size:1.08rem;}
+ .guide-spr-intro {padding:2rem 0 2.35rem;}
+ .guide-spr-intro .wrap {display:grid;grid-template-columns:minmax(0,1fr);gap:.85rem;align-items:start;}
+ .guide-spr-intro .guide-spr-head {display:contents;}
+ .guide-spr-head > div:first-child {order:0;}
+ .guide-spr-head > div:last-child {order:2;}
+ .guide-spr-head h2 {display:flex;flex-wrap:wrap;gap:.32em;font-size:clamp(1.18rem,6.65vw,2.1rem);line-height:1.15;margin:.5rem 0 0;letter-spacing:-.045em;font-weight:650;}
+ .guide-spr-head h2 span {display:inline-block;white-space:nowrap;}
+ .guide-spr-intro .guide-spr-art {order:1;max-width:340px;margin:-.25rem auto 0;}
+ .guide-spr-head > div:last-child p {margin:.1rem 0 1rem;font-size:1rem;line-height:1.62;}
+ .btn-row:has(> .btn + .btn) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;align-items:stretch;width:100%;}
+ .btn-row:has(> .btn + .btn) > .btn {width:100%;min-width:0;min-height:48px;justify-content:center;align-items:center;margin:0;white-space:normal;text-align:center;line-height:1.25;font-size:.88rem;gap:.38rem;padding:.6rem .66rem;}
+ .btn-row:has(> .btn + .btn) > .btn .icon {flex:0 0 1rem;width:1rem;height:1rem;}
+ .btn-row:has(> .btn + .btn) > .btn span {min-width:0;overflow-wrap:anywhere;}
+}
+@media(max-width:360px){
+ .home-page #choose-your-route .route-title .card-title {font-size:.99rem;}
+ .home-page #choose-your-route .route-title .route-icon {width:24px;height:24px;flex-basis:24px;}
+ .btn-row:has(> .btn + .btn) > .btn {font-size:.82rem;padding:.6rem .45rem;gap:.25rem;}
+}
+
+.action-label-compact {display:none;}
+@media(max-width:860px){
+ .service-hero .btn-row .action-label-wide {display:none;}
+ .service-hero .btn-row .action-label-compact {display:inline;}
+ .service-hero .btn-row:has(> .btn + .btn) > .btn {min-height:48px;font-size:.91rem;}
+}
+@media(max-width:360px){.service-hero .btn-row:has(> .btn + .btn) > .btn {font-size:.82rem;}}
+
+/* Home: introduction, open illustration, two clear visit actions. */
+.home-page .hero-card.guide-home-hero {grid-template-areas:"intro art" "actions art";grid-template-rows:auto auto;column-gap:clamp(1.1rem,3vw,3rem);row-gap:1.2rem;align-content:center;}
+.home-page .guide-home-hero .hero-copy {grid-area:intro;align-self:end;}
+.home-page .guide-home-hero .guide-home-art {grid-area:art;align-self:center;}
+.home-page .guide-home-hero .guide-hero-actions {grid-area:actions;display:block;align-self:start;margin:0;max-width:520px;}
+.guide-hero-action-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;align-items:stretch;}
+.guide-hero-action-row .btn {min-width:0;width:100%;min-height:48px;justify-content:center;gap:.45rem;white-space:normal;text-align:center;font-size:1rem;padding:.65rem .8rem;line-height:1.25;}
+.guide-hero-action-row .btn .icon {flex:0 0 1rem;width:1rem;height:1rem;}
+.guide-hero-confirmation {font-size:.86rem;color:var(--muted);margin:.6rem 0 0;line-height:1.4;}
+@media(max-width:860px){
+ .home-page .hero-card.guide-home-hero {grid-template-areas:"intro" "art" "actions";grid-template-rows:auto auto auto;gap:.8rem;padding-bottom:1.65rem;}
+ .home-page .guide-home-hero .guide-hero-actions {max-width:none;}
+ .home-page .guide-home-hero .hero-note {margin-top:.7rem;font-size:.86rem;}
+ .guide-hero-action-row {gap:.5rem;}
+ .guide-hero-action-row .btn {font-size:.9rem;padding:.6rem .42rem;gap:.3rem;}
+ .guide-hero-confirmation {text-align:center;}
+}
+@media(max-width:360px){.guide-hero-action-row .btn {font-size:.82rem;}}
+
+/* The illustrated sequence explains SPR; the philosophy opens inline. */
+.nav-links .nav-spr,.nav-links .nav-spr:hover,.nav-links .nav-spr[aria-current="page"] {background:transparent!important;color:#1553a2!important;font-weight:750;box-shadow:none!important;}
+.nav-links .nav-spr[aria-current="page"] {text-decoration:underline;text-underline-offset:.25em;}
+.spr-philosophy-title strong {font-weight:750;color:#164989;}
+.guide-process-illustrated {counter-reset:none;}
+.guide-process-illustrated li {padding:.75rem 0 0;min-width:0;}
+.guide-process-illustrated figure {margin:0 0 .65rem;min-width:0;}
+.guide-process-illustrated img {display:block;width:100%;height:auto;mix-blend-mode:multiply;}
+.guide-process-label {display:flex;align-items:baseline;gap:.55rem;}
+.guide-process-illustrated .guide-process-label span {margin:0;}
+.guide-process-illustrated .guide-process-label strong {font-weight:700;}
+.guide-process-illustrated p {font-size:.94rem;line-height:1.45;}
+.spr-pillar-topic .spr-pillar-word {font-size:clamp(1.5rem,3vw,2.25rem);color:#164989;font-weight:750;}
+.guide-reference {margin-top:1.2rem;font-size:.93rem;color:var(--muted);}
+.guide-reference summary {cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.5rem;font-weight:650;color:var(--azure);}
+.guide-reference summary::before {content:"+";display:inline-block;font-size:1.2rem;}
+.guide-reference[open] summary::before {content:"−";}
+.guide-reference ul {margin:.3rem 0 .8rem;padding-left:1.25rem;}
+.guide-reference a {display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;text-underline-offset:.15em;}
+.guide-spr-pillars .guide-disclaimer {font-size:.91rem;color:var(--muted);margin:1rem 0 0;max-width:65ch;}
+@media(max-width:860px){
+ .guide-process-illustrated {grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem .9rem;}
+ .guide-process-illustrated li {padding:.55rem 0 0;}
+ .guide-process-illustrated figure {margin:0 0 .35rem;}
+ .guide-process-label {gap:.4rem;}
+ .guide-process-illustrated .guide-process-label strong {font-size:1.12rem;}
+ .guide-process-illustrated p {font-size:.88rem;margin:.35rem 0 0;}
+ .has-mobile-actions .service-hero .btn-row:not(:has(a[href*="linkedin.com"])) {display:none;}
+ .has-mobile-actions .service-hero .patient-mobile-links {display:none;}
+ .has-mobile-actions[data-service-slug] main section:not(.service-hero)>.wrap>.btn-row {display:none;}
+ .spr-page .service-hero .spr-philosophy-title {font-size:clamp(1.75rem,7vw,2.65rem);line-height:1.13;}
+ .guide-spr-explain .guide-section-heading {margin-bottom:1rem;}
+ .guide-spr-pillars .guide-section-heading {margin-bottom:1rem;}
+}
+
+/* SPR homepage: artwork leads; the philosophy is the headline, not the eyebrow. */
+.guide-spr-intro .guide-spr-head {order:0;}
+.guide-spr-intro .guide-spr-art {order:1;}
+.guide-spr-head h2 {font-weight:700;}
+.guide-spr-head .eyebrow {margin:.65rem 0 1.1rem;}
+@media(max-width:860px){
+ .guide-spr-intro .guide-spr-art {order:0;max-width:340px;margin:0 auto;}
+ .guide-spr-intro .guide-spr-head {display:block;order:1;text-align:center;}
+ .guide-spr-head h2 {justify-content:center;margin:.1rem 0 .5rem;}
+ .guide-spr-head .eyebrow {margin:.6rem 0 1.1rem;font-size:.73rem;letter-spacing:.13em;}
+ .guide-spr-head > div:last-child p {max-width:40ch;margin:.1rem auto 1rem;}
+ .guide-spr-head > div:last-child .btn {margin-inline:auto;}
+}
+
+/* A calm, local-only appointment request with a real calendar and preferred-time choices. */
+.booking-request-panel {max-width:760px;margin:0 auto;padding:0;border:0;background:transparent;box-shadow:none;}
+.booking-request-fields {border:0!important;padding:0!important;margin:1.4rem 0 0!important;}
+.booking-request-step {padding:1rem 0 1.45rem;border-top:1px solid var(--line-2);margin:0;}
+.booking-request-step-head {display:flex;align-items:center;gap:.65rem;margin-bottom:.5rem;}
+.booking-request-step-head span {color:var(--azure);font-size:.83rem;font-weight:750;}
+.booking-request-step-head h3 {font-size:1.25rem;color:var(--ink);margin:0;font-weight:650;}
+.request-calendar {max-width:530px;margin:.9rem auto .6rem;}
+.request-calendar-head {display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;gap:.6rem;margin-bottom:.65rem;}
+.request-calendar-head button {border:1px solid var(--line-2);background:#fff;color:var(--ink);border-radius:12px;height:44px;font-size:1.6rem;cursor:pointer;}
+.request-calendar-head button:disabled {opacity:.36;cursor:default;}
+.request-calendar-head strong {font-size:1.05rem;color:var(--ink);}
+.request-calendar-days,.request-calendar-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem;}
+.request-calendar-days span {text-align:center;font-size:.75rem;font-weight:650;color:var(--muted);padding:.3rem 0;}
+.request-calendar-grid button {font:inherit;min-height:44px;min-width:0;border:1px solid transparent;background:#fff;color:var(--ink);border-radius:10px;cursor:pointer;}
+.request-calendar-grid button:hover:not(:disabled),.request-time-grid button:hover {border-color:var(--azure);}
+.request-calendar-grid button:disabled {color:#adb6c2;background:transparent;cursor:default;}
+.request-calendar-grid button.is-today {border-color:var(--azure);}
+.request-calendar-grid button[aria-pressed="true"],.request-time-grid button[aria-pressed="true"] {background:var(--ink);color:white;border-color:var(--ink);font-weight:700;}
+.request-calendar-grid button:focus-visible,.request-calendar-head button:focus-visible,.request-time-grid button:focus-visible {outline:3px solid var(--azure);outline-offset:2px;}
+.request-selected-date {font-size:.93rem;font-weight:650;color:var(--ink);margin:.7rem 0 .2rem;text-align:center;}
+.request-native-date {font-size:.88rem;margin:.7rem 0 0;color:var(--azure);}
+.request-native-date summary {cursor:pointer;min-height:38px;}
+.request-clear {border:0;background:transparent;padding:.45rem 0;cursor:pointer;font:inherit;font-size:.86rem;color:var(--azure);text-decoration:underline;text-underline-offset:.15em;}
+.request-time-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem;margin:.75rem 0 0;}
+.request-time-grid button {font:inherit;font-size:.93rem;border:1px solid var(--line-2);background:#fff;color:var(--ink);border-radius:12px;min-height:44px;cursor:pointer;padding:.35rem .2rem;}
+.request-name-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+.booking-request-step .field {margin:.65rem 0;}
+.booking-request-step input,.booking-request-step select {min-height:48px;}
+.request-send {width:100%;min-height:50px;justify-content:center;margin-top:1rem;}
+.request-copy-help {margin:.6rem 0 0;}
+.request-copy-fallback {padding:.8rem 0;}
+.request-copy-fallback textarea {display:block;width:100%;padding:.6rem;border:1px solid var(--line-2);border-radius:8px;margin:.5rem 0;}
+.booking-request-fields .callback-message {margin-top:.6rem;padding:.6rem 0;border-top:1px solid var(--line-2);}
+.booking-request-fields .callback-message pre {white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:.91rem;line-height:1.45;}
+.request-alternative {border-top:1px solid var(--line-2);padding:1rem 0;margin-top:1rem;font-size:.91rem;}
+.booking-request-page .mobile-quick-actions {display:none!important;}
+.booking-request-page main {padding-bottom:0;}
+@media(max-width:860px){
+ .request-calendar-grid button {min-height:42px;}
+ .request-time-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+ .request-name-row {gap:.65rem;}
+ .booking-request-page .service-hero .split > :first-child {padding-bottom:.45rem;}
+ .booking-request-page .guide-visit-note {padding-block:1.2rem;}
+}
+@media(max-width:360px){.request-calendar-grid button{min-height:36px;}.request-calendar-grid,.request-calendar-days{gap:.15rem;}}
+
+/* Compact site-wide footer: contact once, two short navigation groups. */
+.compact-footer .foot-in {padding:clamp(1.7rem,4vw,3.2rem) 0 1.2rem;}
+.compact-footer .compact-foot-main {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start;}
+.compact-footer .compact-foot-brand .foot-blurb {margin:.8rem 0 0;line-height:1.6;}
+.compact-foot-contact {display:flex;flex-wrap:wrap;gap:.35rem 1.15rem;margin-top:.65rem;}
+.compact-foot-contact a {min-height:34px;display:inline-flex;align-items:center;color:#dbeafc;text-decoration:underline;text-underline-offset:.16em;}
+.compact-foot-navigation {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;}
+.compact-foot-navigation ul {list-style:none;padding:0;margin:.45rem 0 0;}
+.compact-foot-navigation li {margin:.25rem 0;}
+.compact-foot-navigation a {display:inline-flex;align-items:center;min-height:32px;}
+.compact-footer .foot-bottom {margin-top:1.2rem;padding-top:.8rem;display:block;}
+.compact-footer .foot-bottom p {margin:0;font-size:.8rem;line-height:1.55;}
+@media(max-width:860px){
+ .compact-footer .foot-in {padding:1.5rem 0 .9rem;}
+ .compact-footer .compact-foot-main {grid-template-columns:minmax(0,1fr);gap:1rem;}
+ .compact-foot-navigation {gap:.5rem 1rem;border-top:1px solid rgba(255,255,255,.17);padding-top:.8rem;}
+ .compact-foot-navigation li {margin:.1rem 0;}
+ .compact-foot-navigation a,.compact-foot-contact a {min-height:29px;}
+ .compact-footer .foot-bottom {margin-top:.75rem;}
+}
+
+.booking-request-fields > .sr-only {position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;}
+
+.compact-foot-booking-name {color:var(--on-ink);font-size:.86rem;margin:.7rem 0 0;}
+.compact-footer .compact-foot-contact {margin-top:.25rem;}
+
+/* Editorial desktop: rotating art with explicit controls, open service stories and a continuous SPR canvas. */
+.hero-art-controls[hidden]{display:none!important}
+.hero-art-controls{display:flex;align-items:center;justify-content:center;gap:1rem;margin:.65rem auto 0;}
+.hero-art-tabs{display:flex;gap:.22rem;align-items:center}
+.hero-art-tabs button{width:32px;height:32px;display:grid;place-items:center;border:0;background:transparent;cursor:pointer;padding:0}
+.hero-art-tabs button:after{content:"";width:8px;height:8px;border-radius:50%;background:#a5b8ce}
+.hero-art-tabs button[aria-pressed=true]:after{width:24px;border-radius:8px;background:#215e95;}
+.hero-art-play{border:0;color:#215e95;background:transparent;font:inherit;font-size:.82rem;text-decoration:underline;text-underline-offset:.18em;cursor:pointer;min-height:32px}
+.hero-art-controls button:focus-visible{outline:2px solid #21619d;outline-offset:2px}
+.guide-home-art img{aspect-ratio:900/570;object-fit:contain;transition:opacity .24s ease}
+.guide-home-art img.is-changing{opacity:0}
+.desktop-guide-list{display:none}
+.editorial-faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.5rem,5vw,5rem);align-items:start;padding:clamp(1.5rem,3.5vw,3rem) 0}
+.editorial-faq-heading h2{font-size:clamp(1.6rem,3vw,2.65rem);line-height:1.12;margin:.55rem 0;}
+.editorial-faq-list{border-top:1px solid #8199b5}
+.editorial-faq-list details{border-bottom:1px solid #8199b5}
+.editorial-faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:600;color:var(--ink);padding:.85rem 0;list-style:none;cursor:pointer;min-height:48px}
+.editorial-faq-list summary::-webkit-details-marker{display:none}
+.editorial-faq-list summary:focus-visible{outline:2px solid #215e95;outline-offset:3px}
+.editorial-faq-list details[open] .guide-topic-toggle:after{transform:translate(-50%,-50%) rotate(0)}
+.editorial-faq-list details p{margin:0 1.75rem 1rem 0;line-height:1.6;color:#243953}
+.editorial-faq-source{font-size:.8rem;margin-top:.8rem;color:#526a82}
+.editorial-faq-source a{text-decoration:underline;text-underline-offset:.14em}
+.guide-spr-intro .editorial-faq{grid-column:1/-1;order:2;width:100%;border-top:1px solid #91abd5;padding-bottom:0}
+.home-page{background:#ccdcfa}
+.home-page .hero{background:#fff}
+.home-page .compact-footer{margin-top:0!important}
+.service-faq-section{background:#edf4fa;padding-block:1rem}
+@media(min-width:861px){
+ .desktop-guide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.75rem,4vw,3.5rem) clamp(2rem,5vw,5rem);margin:2rem 0 2.75rem}
+ .desktop-guide-list ~ .guide-topic{display:none}
+ .desktop-guide-topic{border-top:1px solid #b7c8de;padding-top:1.2rem;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:1rem}
+ .desktop-guide-topic figure{margin:0;display:block;width:100%;max-width:430px;align-self:center}
+ .desktop-guide-topic img{width:100%;height:auto;aspect-ratio:900/570;object-fit:contain;display:block}
+ .desktop-topic-copy{max-width:57ch}
+ .desktop-topic-copy small{color:var(--azure);font-size:.75rem;letter-spacing:.1em;font-weight:600}
+ .desktop-topic-copy h3{font-size:clamp(1.35rem,2.2vw,2rem);line-height:1.19;margin:.45rem 0}
+ .desktop-topic-copy p{margin:.65rem 0;line-height:1.6}
+ .desktop-topic-teaser{font-weight:600;color:#314c68}
+ .desktop-guide-list:has(>article:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,2.5rem)}
+ .home-page .guide-home-hero .hero-copy h1{font-size:clamp(3rem,4.7vw,5.5rem);line-height:1.03;letter-spacing:-.045em}
+}
+@media(max-width:860px){
+ .hero-art-controls{display:none!important}
+ .editorial-faq{grid-template-columns:1fr;gap:.6rem;padding:1.25rem 0}
+ .editorial-faq-heading h2{margin:.35rem 0}
+ .guide-spr-intro .editorial-faq{margin-top:.5rem;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.guide-home-art img{transition:none}}
+
+.spr-desktop-meaning{display:none}
+@media(min-width:861px){
+ .guide-spr-intro .spr-desktop-meaning{grid-column:1/-1;order:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,4vw,4rem);padding-top:1.5rem;border-top:1px solid #91abd5;}
+ .spr-desktop-meaning h3{font-size:clamp(1.4rem,2.3vw,2.1rem);color:#164587;font-weight:650;margin:0 0 .6rem}
+ .spr-desktop-meaning p{color:#243b51;line-height:1.6;max-width:40ch;margin:0}
+ .guide-spr-intro .editorial-faq{order:3}
+ .desktop-guide-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,2.7rem)}
+ .desktop-guide-topic figure{max-width:none}
+ .home-page .guide-home-hero .hero-copy h1{font-weight:450;max-width:12ch;}
+}
+.desktop-quick-actions{display:none}
+@media(min-width:861px){
+ .desktop-quick-actions{position:fixed;right:clamp(.9rem,2.2vw,2rem);bottom:1.25rem;z-index:160;display:flex;align-items:center;gap:.35rem;padding:.35rem;background:#fff;border:1px solid #d8e4ed;border-radius:99px;box-shadow:0 6px 24px #0b20412b}
+ .desktop-quick-actions a{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.65rem .95rem;min-height:44px;font-size:.84rem;font-weight:650;border-radius:99px;white-space:nowrap;text-decoration:none}
+ .desktop-quick-chat{color:#155b45;background:#e4f6eb}
+ .desktop-quick-book{background:#0b2041;color:white}
+ .desktop-quick-actions .icon{width:17px;height:17px}
+ .desktop-quick-actions a:focus-visible{outline:3px solid #2a82bb;outline-offset:3px}
+ .desktop-quick-actions a:hover{filter:brightness(.95)}
+ .compact-footer .foot-bottom{padding-bottom:3.5rem}
+ html.booking-embed .desktop-quick-actions{display:none}
+}
+@media(min-width:861px){
+ .home-page .guide-home-hero .hero-copy h1{max-width:18ch;font-size:clamp(2.85rem,4.25vw,4.55rem);text-wrap:balance}
+}
+@media(max-width:860px){
+ .home-page{background:linear-gradient(to bottom,#ccdcfa 0%,#ccdcfa calc(100% - 112px),#0b2041 calc(100% - 112px),#0b2041 100%)}
+}
+
+/* A wider reading measure on desktop and a truly inset booking sheet on every screen. */
+.spr-desktop-expansion{display:none}
+.faq-answer-list{margin:0 0 1.1rem;padding:0}
+.faq-answer-list>div{margin:.65rem 0 1rem}
+.faq-answer-list dt{font-size:.92rem;font-weight:650;color:var(--ink);margin:0 0 .3rem}
+.faq-answer-list dd{margin:0;line-height:1.6;color:#243953;font-size:.96rem}
+.editorial-faq-heading h2{text-wrap:balance}
+html.booking-embed .service-faq-section{display:none}
+html.booking-embed .booking-request-panel{width:100%;box-sizing:border-box;max-width:unset;padding:1.05rem clamp(16px,4vw,32px) 1.5rem!important;margin:0!important}
+html.booking-embed .guide-book-form{max-width:none;width:100%;margin:0}
+html.booking-embed .booking-request-fields{min-inline-size:0;margin:0!important}
+html.booking-embed .request-schedule-column,html.booking-embed .request-details-column{min-width:0}
+html.booking-embed .booking-request-step{padding:.8rem 0 .95rem}
+html.booking-embed .request-calendar{max-width:100%;margin:.5rem auto}
+html.booking-embed .request-calendar-head{gap:.35rem}
+html.booking-embed .request-calendar-grid button{min-height:38px}
+html.booking-embed .request-calendar-days,.request-calendar-grid{gap:.22rem}
+html.booking-embed .request-native-date{margin:.4rem 0 0}
+html.booking-embed .request-native-date summary{min-height:30px}
+html.booking-embed .request-clear{padding:.15rem 0 .25rem}
+html.booking-embed .request-selected-date{margin:.3rem 0}
+html.booking-embed .request-time-grid{margin:.45rem 0 0}
+html.booking-embed .request-time-grid button{min-height:38px}
+html.booking-embed .request-alternative{margin:.8rem 0 0;padding:.75rem 0 0}
+html.booking-embed .booking-request-step .field{margin:.4rem 0 .7rem}
+html.booking-embed .request-copy-help{font-size:.83rem;line-height:1.5}
+html.booking-embed .request-send{margin:.6rem 0 0}
+@media(min-width:861px){
+ .home-page .guide-home-hero .hero-copy h1{font-size:clamp(3rem,4.7vw,5.15rem);max-width:100%;text-wrap:balance;font-weight:500}
+ .guide-spr-head h2{display:flex;flex-wrap:wrap;gap:.22em .28em;font-size:clamp(1.85rem,3.05vw,3.25rem);line-height:1.13;letter-spacing:-.045em;max-width:none}
+ .guide-spr-head h2 span{display:inline-block;white-space:nowrap}
+ .guide-spr-intro .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.7rem,4vw,3.5rem)}
+ .spr-desktop-expansion{display:block}
+ span.spr-desktop-expansion{margin-top:.7rem}
+ .spr-desktop-meaning p{max-width:none}
+ .spr-page-hero .spr-philosophy-title{font-size:clamp(2.45rem,4.1vw,4.65rem);line-height:1.12;text-wrap:balance;max-width:none}
+ .desktop-topic-copy h3{max-width:none;text-wrap:pretty;letter-spacing:-.025em;font-size:clamp(1.35rem,1.9vw,1.85rem)}
+ .desktop-topic-copy{max-width:none}
+ .desktop-guide-topic .desktop-topic-copy small{display:block}
+ .service-hero h1{max-width:100%;text-wrap:balance}
+ .guide-process li p{max-width:none}
+ .booking-dialog{width:min(1050px,calc(100vw - 48px));height:min(91dvh,855px);border-radius:22px;margin:auto}
+ html.booking-embed .booking-request-panel{padding:1.35rem 2rem 1.5rem!important}
+ html.booking-embed .booking-request-fields:not([hidden]){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.15rem,2.7vw,2.2rem);align-items:start}
+ html.booking-embed .request-details-column{padding-left:clamp(.75rem,2.25vw,1.6rem);border-left:1px solid var(--line-2)}
+ html.booking-embed .request-calendar-head button{height:40px}
+ html.booking-embed .request-native-date summary{min-height:24px}
+ html.booking-embed .booking-request-panel>.eyebrow{display:none}
+ html.booking-embed .booking-request-panel>.card-title{font-size:1.65rem;margin:0 0 .4rem}
+}
+@media(max-width:860px){
+ .faq-answer-list dd{font-size:.92rem}
+ .booking-dialog{width:calc(100% - 16px);height:min(92dvh,860px);border-radius:22px 22px 0 0}
+ html.booking-embed .booking-request-panel{padding:1.1rem 17px 1.55rem!important}
+ html.booking-embed .request-calendar-days span{font-size:.69rem}
+ html.booking-embed .request-calendar-grid button{min-height:37px;border-radius:8px;font-size:.93rem}
+ html.booking-embed .booking-request-step-head h3{font-size:1.15rem}
+ html.booking-embed .request-time-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html.booking-embed .request-name-row{gap:.55rem}
+}
+@media(max-width:345px){html.booking-embed .booking-request-panel{padding-inline:12px!important}}
+
+/* FAQs are a separate, quiet informational rhythm rather than a second service selector. */
+.editorial-faq-list summary{padding:.92rem .6rem .92rem 0;gap:1rem;text-align:left;}
+.editorial-faq-list .faq-chevron{display:block;flex:0 0 9px;width:9px;height:9px;border-right:2px solid #215e95;border-bottom:2px solid #215e95;transform:rotate(45deg);margin-right:.4rem;transition:transform .16s ease;align-self:center;}
+.editorial-faq-list details[open] .faq-chevron{transform:rotate(225deg)}
+.editorial-faq-list details[open] summary{color:#215e95}
+.editorial-faq-list details>p,.editorial-faq-list .faq-answer-list{padding-inline:0 1.5rem;}
+@media(max-width:860px){.editorial-faq-list summary{font-size:.96rem;font-weight:550;min-height:52px;padding:.95rem .2rem .95rem 0;gap:.9rem}.editorial-faq-list details>p{font-size:.94rem;margin-right:.35rem}.editorial-faq-heading .eyebrow{letter-spacing:.09em}.editorial-faq-list .faq-chevron{flex-basis:8px;width:8px;height:8px}.spr-page-hero .lede{line-height:1.55}}
+@media(prefers-reduced-motion:reduce){.editorial-faq-list .faq-chevron{transition:none}}
+
+/* The guide is a single visible editorial list, not two sets of services. */
+.desktop-guide-topic .service-detail p{margin:.55rem 0 0}
+.guide-reference-links{border-top:1px solid var(--line-2);padding-top:1rem;margin:1.5rem 0 0;}
+.guide-reference-links h3{font-size:1rem;font-weight:650;color:var(--ink);margin:0 0 .6rem;}
+.guide-reference-links ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem 1.4rem;list-style:none;padding:0;margin:0;}
+.guide-reference-links li{margin:0}
+.guide-reference-links a{display:inline-block;color:var(--azure);font-size:.86rem;line-height:1.4;text-decoration:underline;text-underline-offset:.15em;padding:.4rem 0}
+.guide-reference-links a:focus-visible{outline:2px solid var(--azure);outline-offset:3px}
+@media(max-width:860px){
+ .desktop-guide-list{display:block;margin:.7rem 0 0}
+ .desktop-guide-topic{display:grid;grid-template-columns:minmax(105px,.37fr) minmax(0,.63fr);gap:.75rem;align-items:start;padding:1.0rem 0;border-top:1px solid var(--line-2)}
+ .desktop-guide-topic:last-child{border-bottom:1px solid var(--line-2)}
+ .desktop-guide-topic figure{display:block;margin:.35rem 0 0;min-width:0;align-self:start}
+ .desktop-guide-topic img{display:block;width:100%;height:auto;object-fit:contain}
+ .desktop-topic-copy{min-width:0;max-width:none}
+ .desktop-topic-copy small{display:none}
+ .desktop-topic-copy h3{font-size:clamp(1.05rem,4.6vw,1.25rem);line-height:1.19;margin:0 0 .35rem;color:var(--ink);font-weight:650;letter-spacing:-.02em}
+ .desktop-topic-copy .desktop-topic-teaser{display:none}
+ .desktop-guide-topic .service-detail .patient-mobile-copy{font-size:.92rem;line-height:1.48;margin:0;color:#31465f}
+ .guide-reference-links{margin:1.1rem 0 0;padding-top:.7rem}
+ .guide-reference-links h3{font-size:.91rem;margin:0 0 .45rem}
+ .guide-reference-links ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:.2rem .7rem}
+ .guide-reference-links a{font-size:.78rem;padding:.35rem 0}
+ .guide-service-guide .guide-section-heading{margin-bottom:.75rem}
+ .guide-spr-pillars .desktop-guide-topic h3{color:#164587;font-size:1.35rem}
+}
+@media(max-width:345px){.desktop-guide-topic{grid-template-columns:minmax(89px,.35fr) minmax(0,.65fr);gap:.6rem}.desktop-guide-topic .service-detail .patient-mobile-copy{font-size:.86rem}}
+@media(min-width:861px){.desktop-guide-topic h3{margin-top:.4rem}}
+
+@media(max-width:860px){.desktop-guide-topic .service-detail .patient-mobile-copy{display:block}.desktop-guide-topic .service-detail .patient-desktop-copy{display:none}}
+@media(min-width:861px){.desktop-guide-topic .service-detail .patient-desktop-copy{display:block}.desktop-guide-topic .service-detail .patient-mobile-copy{display:none}}
+
+/* An open, icon-led directory: no cards, no borders around individual links. */
+.guide-reference-links{margin-top:1.4rem;padding:1.25rem 0 0}
+.reference-intro h3{font-size:1.25rem;letter-spacing:-.02em;margin:0 0 .25rem;line-height:1.2;color:var(--ink)}
+.reference-intro p{font-size:.9rem;color:var(--muted);margin:0 0 1rem}
+.reference-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 2rem}
+.reference-groups--single{grid-template-columns:1fr}
+.reference-group h4{margin:.2rem 0 .25rem;text-transform:uppercase;letter-spacing:.08em;font-size:.73rem;font-weight:650;color:#215e95}
+.guide-reference-links .reference-group ul{display:block;list-style:none;padding:0;margin:0}
+.guide-reference-links .reference-group li{margin:0;border-bottom:1px solid #dbe4ee}
+.guide-reference-links .visual-reference-link{display:grid;grid-template-columns:25px minmax(0,1fr) 16px;align-items:center;gap:.6rem;min-height:48px;color:var(--ink);font-size:.92rem;font-weight:550;text-decoration:none;padding:.65rem 0}
+.reference-icon{width:23px;height:23px;color:#215e95;stroke-width:1.55}
+.reference-arrow{width:16px;height:16px;color:#215e95;stroke-width:1.7}
+.visual-reference-link:hover span{text-decoration:underline;text-underline-offset:.18em;color:#215e95}
+.visual-reference-link:focus-visible{outline:2px solid #215e95;outline-offset:3px}
+.reference-groups--single .reference-group ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem;}
+/* Linked clinical guides use the same reading hierarchy and an explicit return path. */
+.detail-back-link{display:inline-flex;align-items:center;gap:.45rem;color:#215e95;font-size:.87rem;font-weight:600;text-decoration:none;margin:0 0 .65rem;min-height:38px}
+.detail-back-link:hover{text-decoration:underline;text-underline-offset:.15em}
+.detail-back-arrow{width:16px;height:16px;transform:rotate(180deg);stroke-width:1.7}
+.detail-visit-section{padding-block:clamp(1.6rem,4vw,3.2rem)}
+.detail-visit-section .section-head{max-width:unset;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:1rem 3rem;align-items:center;margin:0 0 1.2rem}
+.detail-visit-section .section-head h2{margin:0;font-size:clamp(1.65rem,3vw,2.5rem);line-height:1.15;text-wrap:balance}
+.detail-visit-section .section-head p{margin:0;max-width:65ch;line-height:1.55}
+.detail-visit-section .guide-during{max-width:none;border-left:3px solid #b5caea;padding:.7rem 1rem;margin:.9rem 0 1.1rem;background:#eef5fb}
+.detail-visit-section .guide-during h3{margin:0 0 .35rem;font-size:1.15rem}
+.detail-visit-section .guide-during p{margin:0;line-height:1.55;font-size:.94rem}
+.detail-visit-section .editorial-faq{border-top:1px solid var(--line-2);padding-block:1.25rem}
+[data-service-slug] .service-hero .lede{max-width:65ch}
+[data-service-slug] .service-hero .verification-note{max-width:64ch}
+@media(max-width:860px){
+ .reference-groups{display:block}
+ .reference-group{margin:.75rem 0 0}
+ .reference-group h4{font-size:.68rem;margin:.6rem 0 .15rem}
+ .guide-reference-links .reference-group ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .9rem}
+ .guide-reference-links .visual-reference-link{grid-template-columns:22px minmax(0,1fr);gap:.45rem;min-height:44px;padding:.5rem 0;font-size:.84rem;line-height:1.3}
+ .reference-arrow{display:none}
+ .reference-icon{width:21px;height:21px}
+ .reference-intro h3{font-size:1.12rem}
+ .reference-intro p{font-size:.84rem;line-height:1.4;margin:0 0 .6rem}
+ .detail-back-link{margin:0;min-height:32px;font-size:.8rem}
+ [data-service-slug] .service-hero .split{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem}
+ [data-service-slug] .service-hero .split > :first-child{display:contents}
+ [data-service-slug] .service-hero .detail-back-link{order:0}
+ [data-service-slug] .service-hero .split h1{order:1;margin:0}
+ [data-service-slug] .service-hero .split .lede{order:2;margin:0;font-size:.97rem;line-height:1.5}
+ [data-service-slug] .service-hero .split .media{order:3;max-width:430px;margin:0 auto;}
+ [data-service-slug] .service-hero .split .verification-note{order:4;margin:.1rem 0 .45rem;line-height:1.5;font-size:.82rem}
+ [data-service-slug] .service-hero .split .btn-row{order:5}
+ [data-service-slug] .service-hero .split .eyebrow{order:0;margin:0}
+ .detail-visit-section{padding-block:1.4rem}
+ .detail-visit-section .section-head{grid-template-columns:minmax(0,1fr);gap:.5rem;margin-bottom:.8rem}
+ .detail-visit-section .section-head h2{font-size:1.45rem}
+ .detail-visit-section .section-head p{font-size:.9rem}
+ .detail-visit-section .guide-during{margin:.75rem 0 1rem}
+ .detail-visit-section .editorial-faq{padding-block:.9rem}
+}
+/* Footer is a useful destination, not a second full navigation menu. */
+.compact-footer .foot-in{max-width:1280px;width:calc(100% - clamp(2rem,8vw,8rem))}
+.compact-footer .compact-foot-main{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1rem,5vw,5rem)}
+.compact-footer .compact-foot-navigation{display:block}
+.compact-footer .compact-foot-navigation ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.1rem 1.7rem}
+.compact-footer .compact-foot-contact{gap:.2rem 1rem}
+.compact-footer .compact-foot-contact a{gap:.35rem;text-decoration:none;min-height:40px}
+.compact-footer .compact-foot-contact a:hover{text-decoration:underline}
+.footer-contact-icon{width:16px;height:16px;flex:0 0 16px;color:#8bd7ee;stroke-width:1.65}
+.compact-footer .foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem}
+.footer-legal-nav{display:flex;flex-wrap:wrap;gap:.75rem 1.3rem;}
+.footer-legal-nav a{font-size:.83rem;color:#dbeafc;min-height:32px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:860px){
+ .compact-footer .foot-in{width:calc(100% - 32px)}
+ .compact-footer .compact-foot-main{grid-template-columns:1fr;gap:.65rem}
+ .compact-footer .compact-foot-navigation{border-top:1px solid rgba(255,255,255,.17);padding-top:.65rem}
+ .compact-footer .compact-foot-navigation ul{gap:0 .8rem}
+ .compact-footer .compact-foot-navigation a{min-height:37px}
+ .compact-footer .compact-foot-contact{gap:.1rem .8rem}
+ .compact-footer .foot-bottom{display:block;margin-top:.65rem}
+ .footer-legal-nav{margin-bottom:.3rem}
+}
+
+/* Editorial typesetting: balanced headings, natural paragraph endings and safe narrow reflow. */
+main h1, main h2, main h3, .reference-intro h3, .reference-group h4 {text-wrap:balance;overflow-wrap:break-word}
+main p, main li, main dd, .editorial-faq-list summary, .visual-reference-link span {text-wrap:pretty;overflow-wrap:break-word}
+@supports (text-wrap:pretty){.lede,.verification-note,.desktop-topic-copy p,.guide-process li p,.editorial-faq-list summary{ text-wrap:pretty; }}
+@media(min-width:861px){main .section-head h2,main .head-split h2,.guide-section-heading h2{max-width:100%;text-wrap:balance}}
+
+.footer-brand-mark{width:34px;height:34px;flex:0 0 34px}
