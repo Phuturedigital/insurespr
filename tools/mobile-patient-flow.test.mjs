@@ -84,7 +84,7 @@ try {
         }
         assert.equal(await page.locator('.hero-art-controls').isVisible(),!mobile,'hero switching desktop only');
         assert.equal(await page.locator('.editorial-faq-list details').count(),5); assert.equal(await page.locator('.editorial-faq-list .faq-chevron').count(),5); if(mobile) assert.equal(await page.locator('.editorial-faq-list .guide-topic-toggle').count(),0,'FAQ chevrons differ from service disclosures');
-        if(!mobile){await page.locator('[data-art-index="2"]').click(); await page.waitForFunction(()=>document.querySelector('.guide-home-art img').src.includes('care-guide-older-bone.webp'));}
+        if(!mobile){const scenes=['care-guide-welcome-20270102b.webp','care-guide-foot-20270102.webp','care-guide-osteoporosis-20270102.webp','care-guide-workplace-20270102.webp'];for(const [i,name] of scenes.entries()){await page.locator('[data-art-index="'+i+'"]').click(); await page.waitForFunction(name=>document.querySelector('.guide-home-art img').currentSrc.endsWith(name),name); await page.locator('.guide-home-art img').evaluate(el=>el.decode());}}
       }
       if(['xray.html','scanning.html','workforce.html'].includes(file)){
         assert.ok(await page.locator('.desktop-guide-list').isVisible(),'illustrated service explanations visible at every screen size');
@@ -169,6 +169,125 @@ try {
         assert.equal(await page.locator('.compact-foot-navigation nav').count(),1,file+' one directory');
       }
       console.log('✓ All 16 linked layouts and FAQs verified at '+width+'px');
+      // Protect the complete clinical-art family against old cached and responsive-only variants.
+      const expectedClinicalArt={
+  "index.html": [
+    "care-guide-welcome-20270102b.webp",
+    "care-step-act-20270102.webp",
+    "care-step-measure-20270102.webp",
+    "care-workforce-20270102b.webp",
+    "care-step-understand-20270102.webp"
+  ],
+  "spr.html": [
+    "care-spr-performance-20270102b.webp",
+    "care-step-measure-20270102.webp",
+    "care-step-understand-20270102.webp",
+    "care-step-act-20270102.webp",
+    "care-step-review-20270102.webp",
+    "care-spr-strength-20270102b.webp",
+    "care-spr-prevention-20270102b.webp",
+    "care-spr-recovery-20270102b.webp"
+  ],
+  "about.html": [
+    "care-accessible-consult-20270102b.webp"
+  ],
+  "xray.html": [
+    "care-xray-20270102b.webp",
+    "care-guide-foot-20270102.webp",
+    "care-guide-travel-20270102.webp",
+    "care-guide-chest-20270102.webp",
+    "care-guide-follow-up-20270102.webp",
+    "care-step-act-20270102.webp",
+    "care-employer-xray-20270102b.webp"
+  ],
+  "primary-healthcare-x-ray.html": [
+    "care-step-act-20270102.webp"
+  ],
+  "musculoskeletal-x-ray.html": [
+    "care-guide-foot-20270102.webp"
+  ],
+  "chest-x-ray.html": [
+    "care-guide-chest-20270102.webp"
+  ],
+  "orthopaedic-follow-up-x-ray.html": [
+    "care-guide-follow-up-20270102.webp"
+  ],
+  "visa-chest-x-ray.html": [
+    "care-guide-travel-20270102.webp"
+  ],
+  "workforce.html": [
+    "care-workforce-20270102b.webp",
+    "care-occupational-check-20270102b.webp",
+    "care-employer-xray-20270102b.webp",
+    "care-inclusive-employer-20270102b.webp"
+  ],
+  "workplace-medicals.html": [
+    "care-guide-workplace-20270102.webp"
+  ],
+  "workplace-chest-x-ray.html": [
+    "care-employer-xray-20270102b.webp"
+  ],
+  "scanning.html": [
+    "care-scan-20270102b.webp",
+    "care-guide-body-composition-20270102.webp",
+    "care-step-measure-20270102.webp",
+    "care-guide-osteoporosis-20270102.webp"
+  ],
+  "dxa-bone-density.html": [
+    "care-step-measure-20270102.webp"
+  ],
+  "dxa-body-composition.html": [
+    "care-guide-body-composition-20270102.webp"
+  ],
+  "osteoporosis-care.html": [
+    "care-guide-osteoporosis-20270102.webp"
+  ],
+  "runner-athlete-bone-health.html": [
+    "care-guide-runner-20270102.webp"
+  ],
+  "menopause-bone-health.html": [
+    "care-guide-midlife-20270102.webp"
+  ],
+  "treatment-related-bone-health.html": [
+    "care-treatment-consult-20270102b.webp"
+  ],
+  "post-fracture-bone-health.html": [
+    "care-guide-fracture-20270102.webp"
+  ],
+  "body-composition-progress.html": [
+    "care-step-understand-20270102.webp"
+  ],
+  "long-term-condition-bone-health.html": [
+    "care-inclusive-bone-health-20270102b.webp"
+  ],
+  "book.html": [
+    "care-reception-20270102b.webp"
+  ],
+  "contact.html": [
+    "care-contact-coordinator-20270102b.webp"
+  ],
+  "privacy.html": []
+};
+      const observed={};
+      for(const [file,expected] of Object.entries(expectedClinicalArt)){
+        await page.goto(base+'/'+file,{waitUntil:'domcontentloaded'});
+        const images=page.locator('main img[src*="care-"]');
+        const sourceNames=await images.evaluateAll(els=>els.map(el=>new URL(el.currentSrc||el.src).pathname.split('/').at(-1)));
+        assert.deepEqual(sourceNames,expected,file+' exact clinical art sources at '+width+'px');
+        const unexpectedBackgrounds=await page.locator('main *').evaluateAll(els=>els.flatMap(el=>[getComputedStyle(el).backgroundImage,getComputedStyle(el,'::before').backgroundImage,getComputedStyle(el,'::after').backgroundImage]).filter(s=>/url\(/i.test(s)));
+        assert.ok(unexpectedBackgrounds.every(s=>!(/assets\//i.test(s))),file+' no hidden alternate background artwork at '+width+'px');
+        const visible=[];
+        for(const im of await images.all()){
+          if(await im.isVisible()){
+            await im.scrollIntoViewIfNeeded(); await im.evaluate(el=>el.decode());
+            assert.ok(await im.evaluate(el=>el.complete&&el.naturalWidth===788&&el.naturalHeight===532),file+' approved full art loads at '+width+'px');
+            visible.push(await im.evaluate(el=>new URL(el.currentSrc).pathname.split('/').at(-1)));
+          }
+        }
+        observed[file]=visible;
+      }
+      console.log('✓ Clinical artwork currentSrc inventory '+width+'px '+JSON.stringify(observed));
+
     }
     console.log('✓ Patient flow, headings, illustrations, no horizontal overflow at '+width+'px');
     await ctx.close();
@@ -180,9 +299,9 @@ try {
   await rotatingPage.locator('.hero-art-play').click();
   assert.equal(await rotatingPage.locator('.hero-art-play').innerText(),'Play');
   await rotatingPage.locator('[data-art-index="3"]').click();
-  await rotatingPage.waitForFunction(()=>document.querySelector('.guide-home-art img').src.includes('care-guide-workplace.webp'));
+  await rotatingPage.waitForFunction(()=>document.querySelector('.guide-home-art img').src.includes('care-guide-workplace-20270102.webp'));
   await rotatingPage.setViewportSize({width:390,height:844});
-  await rotatingPage.waitForFunction(()=>document.querySelector('.guide-home-art img').src.includes('care-guide-welcome.webp'));
+  await rotatingPage.waitForFunction(()=>document.querySelector('.guide-home-art img').src.includes('care-guide-welcome-20270102b.webp'));
   assert.equal(await rotatingPage.locator('.hero-art-controls').isVisible(),false);
   await rotating.close();
   console.log('Desktop artwork rotates, can be paused and resets to mobile illustration');
