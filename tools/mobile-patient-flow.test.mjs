@@ -19,10 +19,10 @@ const base='http://127.0.0.1:'+server.address().port;
 const { chromium }=loadPlaywright();
 const browser=await chromium.launch({headless:true});
 const titles={
- 'index.html':['Precision health. Clear next steps.','X-rays, scans and medicals in Randburg'],
- 'scanning.html':['See progress that weight alone cannot show','Body and bone scans'],
- 'xray.html':['X-Ray services on Malibongwe Drive, Randburg','X-rays in Randburg'],
- 'workforce.html':['Medical services for employers, with a dedicated quote journey','Workplace medicals for employers'],
+ 'index.html':['See more. Live stronger.','X-rays, scans and medicals in Randburg'],
+ 'scanning.html':['Understand your body beyond the scale','Body and bone scans'],
+ 'xray.html':['See what is happening inside your body','X-rays in Randburg'],
+ 'workforce.html':['The right health assessment for the work people do','Workplace medicals for employers'],
  'book.html':['Request an appointment','Request an appointment']
 };
 try {
@@ -38,54 +38,160 @@ try {
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,file+' no horizontal page overflow '+width);
       const order=await page.locator('main > section[data-patient-mobile-order]').evaluateAll(nodes=>nodes.map(n=>Number(n.dataset.patientMobileOrder)));
       if(mobile) assert.deepEqual(order,order.slice().sort((a,b)=>a-b),file+' mobile DOM order');
-      if(!mobile && file==='index.html') assert.deepEqual(order,[0,4,1,5,2,3,6],file+' original desktop order');
+      if(!mobile && file==='index.html') assert.deepEqual(order,[0,1,2],file+' patient guide desktop order');
       const image=page.locator('main > section').first().locator('img').first();
       await image.scrollIntoViewIfNeeded();
       assert.ok(await image.evaluate(img=>img.complete && img.naturalWidth>0),file+' hero artwork loads');
       if(file==='index.html'&&mobile) {
-        const shortcuts=await page.locator('.hero-route-pills a').evaluateAll(as=>as.map(a=>({rect:a.getBoundingClientRect().toJSON(),visible:getComputedStyle(a).display!=='none'})));
-        const visible=shortcuts.filter(a=>a.visible&&a.rect.width>0);
-        assert.equal(visible.length,4);
-        assert.ok(visible.every(a=>a.rect.height>=44&&a.rect.left>=0&&a.rect.right<=width), 'four usable mobile shortcuts');
+        const rows=await page.locator('#choose-your-route .route-title').evaluateAll(nodes=>nodes.map(node=>{const i=node.querySelector('.route-icon').getBoundingClientRect(),h=node.querySelector('.card-title').getBoundingClientRect();return i.right<=h.left+1&&Math.abs((i.top+i.height/2)-(h.top+h.height/2))<2;}));
+        assert.equal(rows.length,3);assert.ok(rows.every(Boolean),'icons aligned beside headings');
+        const order=await page.locator('#nav-links > a').evaluateAll(nodes=>nodes.map(a=>a.getAttribute('href')));
+        assert.ok(order.indexOf('spr.html')>order.indexOf('workforce.html'),'SPR after service areas');
+        const sprArt=await page.locator('.guide-spr-art').boundingBox(), sprHeading=await page.locator('#spr-intro-title').boundingBox();
+        assert.ok(sprHeading.y>=sprArt.y+sprArt.height-1,'SPR illustration precedes centred mobile heading');
+        const heroActions=await page.locator('.guide-hero-action-row .btn').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().toJSON()));
+        const heroArt=await page.locator('.guide-home-art').boundingBox();
+        assert.equal(heroActions.length,2);
+        assert.ok(heroActions[0].top>=heroArt.y+heroArt.height-1&&Math.abs(heroActions[0].top-heroActions[1].top)<2&&heroActions[0].right<=heroActions[1].left,'homepage visit actions aligned below the illustration');
+        const availability=new URL(await page.locator('.guide-hero-action-row .btn--ghost').getAttribute('href'));
+        assert.equal(availability.hostname,'wa.me');
+        assert.match(availability.searchParams.get('text'),/appointment times are available/i);
+
+      }
+      if(file==='index.html'&&mobile) {
+        const shortcuts=await page.locator('#choose-your-route .route-card').evaluateAll(as=>as.map(a=>({rect:a.getBoundingClientRect().toJSON()})));
+        assert.equal(shortcuts.length,3);
+        assert.ok(shortcuts.every(a=>a.rect.height>=44&&a.rect.left>=0&&a.rect.right<=width), 'three usable illustrated mobile service routes');
+      }
+      if(file==='index.html') {
+        assert.equal(await page.locator('.desktop-quick-actions').isVisible(),!mobile,'desktop quick actions only on desktop');
+        assert.equal(new URL(await page.locator('.desktop-quick-chat').getAttribute('href')).hostname,'wa.me');
+        {
+          const trigger = mobile ? page.locator('.guide-hero-action-row .btn--primary') : page.locator('.desktop-quick-book');
+          await trigger.click();
+          await page.locator('dialog[open]').waitFor({state:'visible'});
+          const frame=page.frameLocator('dialog iframe');
+          await frame.locator('[data-calendar-grid] button').first().waitFor({state:'visible'});
+          const metrics=await frame.locator('.booking-request-panel').evaluate(el=>({padding:parseFloat(getComputedStyle(el).paddingLeft),width:innerWidth,scroll:document.documentElement.scrollWidth}));
+          assert.ok(metrics.padding>=12,'appointment sheet has inset content at '+width);
+          assert.ok(metrics.width>=metrics.scroll,'appointment sheet has no horizontal overflow '+width);
+          const calendar=await frame.locator('.request-schedule-column').boundingBox();
+          const contact=await frame.locator('.request-details-column').boundingBox();
+          if(mobile) assert.ok(contact.y>calendar.y,'mobile date and details stack');
+          else assert.ok(Math.abs(contact.y-calendar.y)<6 && contact.x>calendar.x,'desktop date and details sit side by side');
+          assert.equal(await frame.locator('.service-faq-section').isVisible(),false,'appointment popup excludes FAQ');
+          await page.locator('dialog .booking-dialog-bar button').click();
+        }
+        assert.equal(await page.locator('.hero-art-controls').isVisible(),!mobile,'hero switching desktop only');
+        assert.equal(await page.locator('.editorial-faq-list details').count(),5); assert.equal(await page.locator('.editorial-faq-list .faq-chevron').count(),5); if(mobile) assert.equal(await page.locator('.editorial-faq-list .guide-topic-toggle').count(),0,'FAQ chevrons differ from service disclosures');
+        if(!mobile){await page.locator('[data-art-index="2"]').click(); await page.waitForFunction(()=>document.querySelector('.guide-home-art img').src.includes('care-guide-older-bone.webp'));}
+      }
+      if(['xray.html','scanning.html','workforce.html'].includes(file)){
+        assert.ok(await page.locator('.desktop-guide-list').isVisible(),'illustrated service explanations visible at every screen size');
+        assert.equal(await page.locator('.guide-service-guide details').count(),0,'service information is visible without disclosures'); assert.ok(await page.locator('.desktop-guide-topic figure img').first().isVisible()); if(mobile){const positions=await page.locator('.desktop-guide-topic').first().evaluate(el=>({art:el.querySelector('figure').getBoundingClientRect().toJSON(),copy:el.querySelector('.desktop-topic-copy').getBoundingClientRect().toJSON()}));assert.ok(positions.art.right<=positions.copy.left+1,'compact side by side mobile service illustration');}
+        assert.equal(await page.locator('.editorial-faq-list details').count(),5); assert.equal(await page.locator('.editorial-faq-list .faq-chevron').count(),5); if(mobile) assert.equal(await page.locator('.editorial-faq-list .guide-topic-toggle').count(),0,'FAQ chevrons differ from service disclosures');
       }
       if(file==='scanning.html') {
-        assert.equal(await page.locator('.patient-mobile-links').isVisible(),mobile);
+        assert.equal(await page.locator('.guide-service-guide .desktop-guide-topic').count(),3);
       }
     }
     if(mobile) {
+      await page.goto(base+'/xray.html');
+      const xrayTopics=page.locator('.guide-service-guide .desktop-guide-topic');
+      assert.equal(await xrayTopics.count(),6);
+      assert.equal(await page.locator('.guide-service-guide details').count(),0);
+      assert.ok(await xrayTopics.filter({hasText:'Injury or pain'}).locator('figure img').isVisible());
+      const travel=xrayTopics.filter({hasText:'Travel or study overseas'});
+      assert.match(await travel.locator('.service-detail .patient-mobile-copy').innerText(),/destinations or institutions/);
+      assert.ok(await travel.locator('figure img').isVisible());
+      assert.ok(page.url().endsWith('/xray.html'));
       await page.goto(base+'/index.html');
-      await page.locator('.hero-route-pills a[href="dxa-body-composition.html"]').click();
-      assert.ok(page.url().endsWith('/dxa-body-composition.html'));
-      await page.goto(base+'/scanning.html');
-      await page.locator('.patient-mobile-links a[href="dxa-bone-density.html"]').click();
-      assert.ok(page.url().endsWith('/dxa-bone-density.html'));
+      await page.locator('#choose-your-route a[href="scanning.html"]').click();
+      const scanTopics=page.locator('.guide-service-guide .desktop-guide-topic');
+      assert.equal(await scanTopics.count(),3);
+      assert.match(await scanTopics.nth(0).locator('.service-detail .patient-mobile-copy').innerText(),/fat, lean tissue/);
+      assert.match(await scanTopics.nth(1).locator('.service-detail .patient-mobile-copy').innerText(),/fracture risk/);
+      assert.equal(await page.locator('.guide-service-guide details').count(),0);
+      assert.ok(page.url().endsWith('/scanning.html'));
+      await page.goto(base+'/dxa-bone-density.html');
+      assert.equal(await page.locator('.service-hero .btn-row').isVisible(),false,'mobile service intro avoids repeated booking buttons');
+      assert.ok(await page.locator('.mobile-quick-actions .mobile-quick-action--primary').isVisible());
+      await page.goto(base+'/spr.html');
+      assert.equal(await page.locator('.guide-process-illustrated img').count(),4);
+      assert.equal(await page.locator('.spr-page-hero .btn-row').count(),0);
+      assert.equal(await page.locator('.guide-spr-pillars .desktop-guide-topic').count(),3);
+      assert.ok(await page.locator('.guide-spr-pillars .desktop-guide-topic').nth(2).locator('figure img').isVisible());
+      assert.equal(await page.locator('.guide-spr-pillars details').count(),0);
       await page.goto(base+'/book.html',{waitUntil:'domcontentloaded'});
-      await page.locator('#callback-date').waitFor({state:'visible'});
-      const today=await page.locator('#callback-date').getAttribute('min');
-      assert.ok(today);
-      await page.locator('#callback-date').fill(today);
-      await page.locator('#callback-time').selectOption('morning');
+      await page.locator('[data-request-calendar]').waitFor({state:'visible'});
+      const day=page.locator('[data-calendar-grid] button:not([disabled])').first();
+      const preferred=await day.getAttribute('data-day');await day.click();
+      await page.locator('[data-time="10:00"]').click();
       const callbackLinks=await page.locator('[data-callback-whatsapp]').evaluateAll(links=>links.map(link=>link.href));
       assert.ok(callbackLinks.length>=1);
-      assert.ok(callbackLinks.every(href=>href===callbackLinks[0]),'all WhatsApp actions use the same generic draft');
+      assert.ok(callbackLinks.every(href=>href===callbackLinks[0]),'all generic WhatsApp actions use the same non-identifying draft');
       const link=new URL(callbackLinks[0]);
       assert.equal(link.hostname,'wa.me');
       assert.equal(link.pathname,'/27834507861');
-      assert.match(link.searchParams.get('text'),/Preferred time: Morning/);
+      assert.match(link.searchParams.get('text'),/Preferred time: 10:00/);
       assert.match(link.searchParams.get('text'),/not a confirmed appointment/);
-      assert.match(link.searchParams.get('text'),new RegExp(today));
+      assert.match(link.searchParams.get('text'),new RegExp(preferred));
       assert.doesNotMatch(link.searchParams.get('text'),/DXA|bone|diagnosis|medical aid/i);
+      assert.ok(await page.locator('#callback-first-name').isVisible());
+      assert.ok(await page.locator('#callback-last-name').isVisible());
+      assert.ok(await page.locator('#callback-phone').isVisible());
+      assert.ok(await page.locator('#callback-payment').isVisible());
       // Never open WhatsApp, never submit a booking or invoke any provider.
+    }
+    if(width===1440||width===390){
+      const linked=new Set();
+      for(const hub of ['xray.html','scanning.html','workforce.html']){
+        await page.goto(base+'/'+hub);
+        const links=await page.locator('.guide-reference-links .visual-reference-link').evaluateAll(els=>els.map(el=>({href:el.getAttribute('href'),icon:!!el.querySelector('.reference-icon')})));
+        assert.ok(links.every(link=>link.icon),'all reference links have bespoke icons');
+        links.forEach(link=>linked.add(link.href));
+      }
+      assert.equal(linked.size,16,'all 16 unique detailed service routes available');
+      for(const file of linked){
+        const response=await page.goto(base+'/'+file);
+        assert.equal(response.status(),200,file+' valid linked page');
+        assert.equal(await page.locator('main h1').count(),1,file+' single heading');
+        assert.ok(await page.locator('.detail-back-link').isVisible(),file+' return path visible');
+        const art=page.locator('.service-hero .care-illustration img');
+        await art.scrollIntoViewIfNeeded();await art.evaluate(img=>img.decode());
+        assert.ok(await art.isVisible(),file+' illustration visible');
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,file+' no horizontal overflow at '+width);
+        assert.equal(await page.locator('.editorial-faq-list details').count(),5,file+' five FAQs');
+        await page.locator('.editorial-faq-list details summary').first().click();
+        assert.equal(await page.locator('.editorial-faq-list details[open]').count(),1,file+' FAQ opens');
+        assert.equal(await page.locator('.foot-bottom .footer-legal-nav a').count(),2,file+' compact legal links');
+        assert.equal(await page.locator('.compact-foot-contact a').count(),4,file+' four contact actions');
+        assert.equal(await page.locator('.compact-foot-navigation nav').count(),1,file+' one directory');
+      }
+      console.log('✓ All 16 linked layouts and FAQs verified at '+width+'px');
     }
     console.log('✓ Patient flow, headings, illustrations, no horizontal overflow at '+width+'px');
     await ctx.close();
   }
+  const rotating=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+  await rotating.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+  const rotatingPage=await rotating.newPage();await rotatingPage.goto(base+'/index.html');
+  await rotatingPage.waitForFunction(()=>document.querySelector('[data-art-index="1"]').getAttribute('aria-pressed')==='true',{},{timeout:15000});
+  await rotatingPage.locator('.hero-art-play').click();
+  assert.equal(await rotatingPage.locator('.hero-art-play').innerText(),'Play');
+  await rotatingPage.locator('[data-art-index="3"]').click();
+  await rotatingPage.waitForFunction(()=>document.querySelector('.guide-home-art img').src.includes('care-guide-workplace.webp'));
+  await rotatingPage.setViewportSize({width:390,height:844});
+  await rotatingPage.waitForFunction(()=>document.querySelector('.guide-home-art img').src.includes('care-guide-welcome.webp'));
+  assert.equal(await rotatingPage.locator('.hero-art-controls').isVisible(),false);
+  await rotating.close();
+  console.log('Desktop artwork rotates, can be paused and resets to mobile illustration');
   // Confirm the mobile reordering also reverses when an existing browser widens.
   const c=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
   await c.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
   const page=await c.newPage(); await page.goto(base+'/index.html',{waitUntil:'domcontentloaded'});
   await page.setViewportSize({width:1440,height:900});
-  await page.waitForFunction(()=>document.querySelectorAll('main > section[data-patient-mobile-order]')[1].dataset.patientMobileOrder==='4');
+  await page.waitForFunction(()=>document.querySelectorAll('main > section[data-patient-mobile-order]')[1].dataset.patientMobileOrder==='1');
   assert.equal(await page.locator('main h1').innerText(),titles['index.html'][0]);
   await c.close();
   console.log('✓ Desktop message and source order restored on resize');

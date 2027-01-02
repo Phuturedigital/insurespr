@@ -57,3 +57,21 @@ jobs:
 
       - name: Run loopback browser journeys
         run: npm run test:browser
+
+      - name: Audit canonical pages and internal links
+        run: node tools/prelaunch-static-audit.mjs
+
+      - name: Render all mobile and desktop pages
+        run: node tools/prelaunch-browser-audit.mjs
+
+      - name: Verify objective performance budgets
+        run: node tools/performance-audit.mjs
+
+      - name: Save page-by-page visual audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prelaunch-layout-review
+          path: prelaunch-qa/
+          retention-days: 3
+          if-no-files-found: ignore

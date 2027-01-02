@@ -4,7 +4,7 @@
  * This is intentionally read-only: it starts an ephemeral loopback server,
  * opens isolated Chromium contexts, prints measurements, and writes nothing.
  * It measures browser lab CWV entries where Chromium exposes them and labels
- * local-only proxies separately. External fonts/API calls are stubbed so CI is
+ * local-only proxies separately. External API calls are stubbed; self-hosted fonts are real, so CI is
  * repeatable; their request count remains visible, but their production bytes
  * and latency are not represented by this audit.
  *
@@ -24,6 +24,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROUTES = [
   { name: 'home', path: '/index.html' },
   { name: 'x-ray', path: '/xray.html' },
+  { name: 'scanning', path: '/scanning.html' },
+  { name: 'spr', path: '/spr.html' },
+  { name: 'bone-density', path: '/dxa-bone-density.html' },
   { name: 'booking', path: '/book.html' },
   { name: 'workforce', path: '/workforce.html' },
 ];
@@ -51,6 +54,7 @@ const BUDGET = Object.freeze({
   fullImageEncodedBytes: 1500 * 1024,
   fullCssEncodedBytes: 40 * 1024,
   fullJsEncodedBytes: 40 * 1024,
+  fullFontEncodedBytes: 180 * 1024,
   largestFirstPartyResponseBytes: 250 * 1024,
   initialRequests: 18,
   fullRequests: 30,
@@ -80,6 +84,7 @@ const MIME = new Map([
   ['.jpg', 'image/jpeg'],
   ['.jpeg', 'image/jpeg'],
   ['.ico', 'image/x-icon'],
+  ['.woff2', 'font/woff2'],
   ['.txt', 'text/plain; charset=utf-8'],
   ['.xml', 'application/xml; charset=utf-8'],
 ]);
@@ -92,6 +97,7 @@ function typeFromMime(mime, pathname) {
   if (mime.startsWith('text/css')) return 'css';
   if (mime.includes('javascript')) return 'js';
   if (mime.startsWith('image/')) return 'image';
+  if (mime.startsWith('font/')) return 'font';
   return 'other';
 }
 
@@ -176,6 +182,7 @@ function aggregate(events) {
     cssBytes: 0,
     jsBytes: 0,
     imageBytes: 0,
+    fontBytes: 0,
     otherBytes: 0,
     largestResponseBytes: 0,
     largestResponsePath: '',
@@ -477,6 +484,7 @@ async function runScenario(browser, origin, route, profile) {
     check('full image transfer', firstPartyFull.imageBytes, BUDGET.fullImageEncodedBytes, 'bytes'),
     check('CSS transfer', firstPartyFull.cssBytes, BUDGET.fullCssEncodedBytes, 'bytes'),
     check('JavaScript transfer', firstPartyFull.jsBytes, BUDGET.fullJsEncodedBytes, 'bytes'),
+    check('Font transfer', firstPartyFull.fontBytes, BUDGET.fullFontEncodedBytes, 'bytes'),
     check('largest first-party response', firstPartyFull.largestResponseBytes, BUDGET.largestFirstPartyResponseBytes, 'bytes'),
     check('initial request count', initialRequestCount, BUDGET.initialRequests),
     check('full request count', fullRequestCount, BUDGET.fullRequests),
@@ -524,7 +532,7 @@ try {
   console.log('Lighthouse: unavailable in this workspace; no Lighthouse score is claimed.');
   console.log('CWV entries below are real Chromium lab entries on unthrottled loopback, not field data.');
   console.log('Timing release gates use the median of three isolated browser runs per scenario.');
-  console.log('Transfer totals are deterministic gzip/raw first-party bodies; production font/API bytes are stubbed and excluded.\n');
+  console.log('Transfer totals are deterministic gzip/raw first-party bodies; local font bytes are included; external API bytes are stubbed and excluded.\n');
 
   for (const profile of PROFILES) {
     for (const route of ROUTES) {
@@ -539,7 +547,7 @@ try {
       const vitals = result.initialVitals;
       console.log(`${failed.length ? 'FAIL' : 'PASS'} ${result.name}`);
       console.log(`  requests initial/full: ${result.initialRequestCount}/${result.fullRequestCount} (${result.fullThirdParty} stubbed external)`);
-      console.log(`  transfer initial/full: ${kib(result.firstPartyInitial.encodedBytes)}/${kib(result.firstPartyFull.encodedBytes)} · images ${kib(result.firstPartyFull.imageBytes)} · JS ${kib(result.firstPartyFull.jsBytes)} · CSS ${kib(result.firstPartyFull.cssBytes)}`);
+      console.log(`  transfer initial/full: ${kib(result.firstPartyInitial.encodedBytes)}/${kib(result.firstPartyFull.encodedBytes)} · images ${kib(result.firstPartyFull.imageBytes)} · JS ${kib(result.firstPartyFull.jsBytes)} · CSS ${kib(result.firstPartyFull.cssBytes)} · fonts ${kib(result.firstPartyFull.fontBytes)}`);
       console.log(`  FCP ${ms(vitals.fcp)} · LCP ${ms(vitals.lcp)} · CLS ${vitals.cls.toFixed(3)} · ready proxy ${ms(result.renderedReadyMs)} · initial long tasks ${ms(vitals.longTaskTotal)}`);
       console.log(`  initial longest-task samples: ${result.timingSamples.map((sample) => ms(sample.longestTask)).join(' / ')}`);
       console.log(`  diagnostic full-scroll long tasks: ${ms(metric.fullJourneyLongTaskTotal)} (includes the audit's scripted eager-load/scroll journey and is not a release gate)`);

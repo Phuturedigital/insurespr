@@ -6,7 +6,7 @@ Run the read-only regression audit from the repository root:
 node tools/performance-audit.mjs
 ```
 
-The audit covers the homepage, X-Ray service landing page, booking page, and workforce page in isolated mobile (`390 × 844`) and desktop (`1440 × 900`) Chromium contexts. It performs a complete scroll journey so lazy-loaded media is included rather than measuring only the first viewport.
+The audit covers the homepage, X-Ray, scanning, SPR philosophy, bone-density, booking and workforce pages in isolated mobile (`390 × 844`) and desktop (`1440 × 900`) Chromium contexts. It performs a complete scroll journey so lazy-loaded media is included rather than measuring only the first viewport.
 
 Timing gates use the median of three isolated runs for each page/profile pair,
 matching the repeat-run approach used by lab performance tools and preventing a
@@ -22,6 +22,7 @@ All three longest-task samples remain visible in the report.
 | Full-page image transfer | ≤ 1,500 KiB |
 | CSS transfer | ≤ 40 KiB |
 | JavaScript transfer | ≤ 40 KiB |
+| Font transfer (self-hosted WOFF2) | ≤ 180 KiB |
 | Largest first-party response | ≤ 250 KiB |
 | Initial requests | ≤ 18 |
 | Full-page requests | ≤ 30 |
@@ -46,6 +47,6 @@ All three longest-task samples remain visible in the report.
 - The rendered-ready value is a local proxy: the document is complete, above-the-fold images have decoded, fonts report loaded, and the primary heading is visible.
 - Horizontal overflow, intrinsic image dimensions, DOM size, and page length are layout-complexity regression proxies. They are deterministic and useful, but they are not Web Vitals.
 - First-party text is served with deterministic gzip and binary media is served as stored, so encoded body sizes are reproducible. HTTP/TLS header overhead is not included.
-- Google Fonts and Supabase API calls are stubbed to keep the audit offline-safe and deterministic. Their requests count against the request budget, while their production bytes and latency are explicitly excluded. Use Lighthouse against the deployed URL and field monitoring for production network and font costs.
+- The brand typefaces (Outfit, IBM Plex Sans, IBM Plex Mono) are self-hosted WOFF2 files, using their verified Latin and Latin Extended subsets and original SIL OFL license files. No Google Fonts request is needed on the public pages. Supabase API calls are stubbed to keep the audit offline-safe; their production bytes and latency are excluded. Use deployed-page field monitoring for real connection and device performance.
 
 Lighthouse was not installed when this audit was introduced. The script therefore does not claim a Lighthouse score and fails objective local budgets rather than manufacturing or estimating one.

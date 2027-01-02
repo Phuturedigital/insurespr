@@ -69,54 +69,145 @@
     patientNarrow.addEventListener ? patientNarrow.addEventListener('change', syncPatientOrder) : patientNarrow.addListener(syncPatientOrder);
   }
 
-  /* Direct callback preferences: all computation stays on this page.
-     No form, storage, analytics, booking API, service name or personal details. */
+  /* Appointment preferences are generated on-device. Personal details never enter
+     a URL, local storage, analytics or an API. Native sharing hands the draft to
+     the phone; only non-identifying preferences can enter generic chat links. */
   var callback = document.querySelector('[data-callback-preferences]');
   if (callback) {
     var dateField = callback.querySelector('#callback-date');
     var timeField = callback.querySelector('#callback-time');
     var message = callback.querySelector('[data-callback-message]');
     var dateError = callback.querySelector('#callback-date-error');
+    var first = callback.querySelector('#callback-first-name');
+    var surname = callback.querySelector('#callback-last-name');
+    var phone = callback.querySelector('#callback-phone');
+    var payment = callback.querySelector('#callback-payment');
+    var copyButton = callback.querySelector('[data-copy-request]');
+    var feedback = callback.querySelector('[data-copy-feedback]');
+    var fallback = callback.querySelector('[data-copy-fallback]');
+    var fallbackText = callback.querySelector('#callback-copy-text');
+    var calendarGrid = callback.querySelector('[data-calendar-grid]');
+    var calendarMonth = callback.querySelector('[data-calendar-month]');
+    var prev = callback.querySelector('[data-calendar-prev]');
+    var next = callback.querySelector('[data-calendar-next]');
+    var selectedDate = callback.querySelector('[data-selected-date]');
+    var timeButtons = Array.prototype.slice.call(callback.querySelectorAll('[data-time]'));
     var linksForCallback = Array.prototype.slice.call(document.querySelectorAll('[data-callback-whatsapp]'));
-    var times = {flexible:'Flexible / please call', morning:'Morning (08:00–12:00)', afternoon:'Afternoon (12:00–17:00)'};
+    var chat = 'https://wa.me/27834507861';
+    var times = {flexible:'Flexible / please call', morning:'Morning (08:00-12:00)', afternoon:'Afternoon (12:00-17:00)'};
+    for (var hour=8; hour<=16; hour++) { var value=String(hour).padStart(2,'0')+':00'; times[value]=value; }
     function clinicToday() {
-      var parts = new Intl.DateTimeFormat('en-GB', { timeZone:'Africa/Johannesburg', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
-      function pick(type) { return parts.find(function (part) { return part.type === type; }).value; }
-      return pick('year') + '-' + pick('month') + '-' + pick('day');
+      var parts = new Intl.DateTimeFormat('en-GB', {timeZone:'Africa/Johannesburg',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+      function pick(type) { return parts.find(function (part) {return part.type===type;}).value; }
+      return pick('year')+'-'+pick('month')+'-'+pick('day');
+    }
+    function iso(day) { return day.toISOString().slice(0,10); }
+    function dateObject(day) {return new Date(day+'T12:00:00Z');}
+    function eligibleDay(day) {var d=dateObject(day);return !isNaN(d.getTime()) && d.getUTCDay()!==0 && d.getUTCDay()!==6 && day>=clinicToday();}
+    function readableDay(day) {return new Intl.DateTimeFormat('en-ZA',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(dateObject(day));}
+    var showing=dateObject(clinicToday()); showing.setUTCDate(1);
+    function renderCalendar(focusDay) {
+      var year=showing.getUTCFullYear(), month=showing.getUTCMonth();
+      calendarMonth.textContent=new Intl.DateTimeFormat('en-ZA',{timeZone:'UTC',month:'long',year:'numeric'}).format(showing);
+      while(calendarGrid.firstChild) calendarGrid.removeChild(calendarGrid.firstChild);
+      var offset=(new Date(Date.UTC(year,month,1,12)).getUTCDay()+6)%7;
+      for(var i=0;i<offset;i++){var empty=document.createElement('span');empty.setAttribute('aria-hidden','true');calendarGrid.appendChild(empty);}
+      var days=new Date(Date.UTC(year,month+1,0,12)).getUTCDate();
+      for(var d=1;d<=days;d++){
+        var day=iso(new Date(Date.UTC(year,month,d,12)));
+        var btn=document.createElement('button');btn.type='button';btn.textContent=String(d);btn.dataset.day=day;
+        btn.setAttribute('aria-label',readableDay(day));btn.setAttribute('aria-pressed',String(dateField.value===day));
+        btn.disabled=!eligibleDay(day);
+        if(day===clinicToday())btn.classList.add('is-today');
+        btn.addEventListener('click',function(){var value=this.dataset.day;dateField.value=value;validPreference();renderCalendar(value);});
+        calendarGrid.appendChild(btn);
+      }
+      var current=dateObject(clinicToday());current.setUTCDate(1);
+      prev.disabled=showing.getTime()<=current.getTime();
+      if(focusDay){var target=calendarGrid.querySelector('[data-day="'+focusDay+'"]');if(target)target.focus();}
+    }
+    function syncTimeButtons(){timeButtons.forEach(function(btn){btn.setAttribute('aria-pressed',String(btn.dataset.time===timeField.value));});}
+    function safeText(value){return String(value||'').replace(/[\r\n\t]+/g,' ').trim();}
+    function requestedTime(){return Object.prototype.hasOwnProperty.call(times,timeField.value)?times[timeField.value]:times.flexible;}
+    function personalDraft() {
+      return ['Hello Motselisi, I would like to request an appointment at InsureSPR.',
+        'First name: '+(safeText(first.value)||'Not provided'),
+        'Surname: '+(safeText(surname.value)||'Not provided'),
+        'Callback number: '+(safeText(phone.value)||'Please use my WhatsApp number'),
+        'Preferred date: '+(dateField.value||'Flexible / please call'),
+        'Preferred time: '+requestedTime(),
+        'Payment preference: '+(['Self-pay','Medical aid','Not sure'].includes(payment.value)?payment.value:'Not sure'),
+        'Please confirm whether this date and time are available. Thank you.'].join('\n');
     }
     function validPreference() {
-      dateField.min = clinicToday();
-      var day = dateField.value;
-      var valid = dateField.validity.valid && (!day || /^\d{4}-\d{2}-\d{2}$/.test(day) && day >= dateField.min);
-      dateField.setAttribute('aria-invalid', valid ? 'false' : 'true');
-      dateError.textContent = valid ? '' : 'Choose today or a later date, or clear the date to stay flexible.';
-      var time = Object.prototype.hasOwnProperty.call(times,timeField.value) ? times[timeField.value] : times.flexible;
-      var draft = 'Hello InsureSPR, please call me back to discuss an appointment. Preferred date: ' + (day || 'Flexible / please call') + '. Preferred time: ' + time + '. I understand this is a request, not a confirmed appointment.';
-      message.textContent = valid ? draft : 'Correct the preferred date to prepare your WhatsApp draft.';
-      linksForCallback.forEach(function (link) {
-        if (valid) {
-          link.href = 'https://wa.me/27834507861?text=' + encodeURIComponent(draft);
-          link.removeAttribute('aria-disabled');
-        } else {
-          link.removeAttribute('href');
-          link.setAttribute('aria-disabled','true');
-        }
-      });
-      return valid;
+      dateField.min=clinicToday();var day=dateField.value;
+      var valid=dateField.validity.valid&&(!day||(/^\d{4}-\d{2}-\d{2}$/.test(day)&&eligibleDay(day)));
+      dateField.setAttribute('aria-invalid',valid?'false':'true');
+      dateError.textContent=valid?'':'Choose a future weekday, or keep your date flexible.';
+      selectedDate.textContent=valid&&day?readableDay(day):'No date selected — flexible';
+      var generic='Hello InsureSPR, please call me back to discuss an appointment. Preferred date: '+(day||'Flexible / please call')+'. Preferred time: '+requestedTime()+'. I understand this is a request, not a confirmed appointment.';
+      message.textContent=valid?personalDraft():'Correct the preferred date to prepare your WhatsApp request.';
+      // The generic link contains only non-identifying date/time preferences.
+      linksForCallback.forEach(function(link){if(valid){link.href=chat+'?text='+encodeURIComponent(generic);link.removeAttribute('aria-disabled');}else{link.removeAttribute('href');link.setAttribute('aria-disabled','true');}});
+      syncTimeButtons();return valid;
     }
-    dateField.addEventListener('input', validPreference);
-    dateField.addEventListener('change', validPreference);
-    timeField.addEventListener('change', validPreference);
-    callback.querySelector('[data-callback-clear]').addEventListener('click', function () {
-      dateField.value = ''; timeField.value = 'flexible'; validPreference(); dateField.focus();
+    function focusDate(){var details=callback.querySelector('.request-native-date');if(details)details.open=true;dateField.focus();dateField.reportValidity();}
+    function validateContact(){
+      var fields=[[first,'Enter your first name.'],[surname,'Enter your surname.'],[phone,'Enter a callback number.']];
+      fields.forEach(function(item){item[0].setCustomValidity(safeText(item[0].value)?'':item[1]);});
+      if(safeText(phone.value)&&!/^\+?[0-9 ()-]{7,25}$/.test(safeText(phone.value)))phone.setCustomValidity('Enter a valid callback number, for example 082 123 4567.');
+      for(var i=0;i<fields.length;i++){var input=fields[i][0];if(!input.validity.valid){input.reportValidity();input.focus();return false;}}
+      return true;
+    }
+    prev.addEventListener('click',function(){showing.setUTCMonth(showing.getUTCMonth()-1);renderCalendar();});
+    next.addEventListener('click',function(){showing.setUTCMonth(showing.getUTCMonth()+1);renderCalendar();});
+    dateField.addEventListener('input',function(){if(validPreference()&&dateField.value){showing=dateObject(dateField.value);showing.setUTCDate(1);renderCalendar();}});
+    dateField.addEventListener('change',validPreference);
+    timeButtons.forEach(function(button){button.addEventListener('click',function(){timeField.value=button.dataset.time;validPreference();});});
+    timeField.addEventListener('change',validPreference);
+    [first,surname,phone].forEach(function(field){field.addEventListener('input',function(){field.setCustomValidity('');validPreference();});});
+    payment.addEventListener('change',validPreference);
+    callback.querySelector('[data-callback-clear]').addEventListener('click',function(){dateField.value='';timeField.value='flexible';validPreference();renderCalendar();});
+    linksForCallback.forEach(function(link){link.addEventListener('click',function(event){if(!validPreference()){event.preventDefault();focusDate();}});});
+    copyButton.addEventListener('click',async function(){
+      if(!validPreference()){focusDate();return;}
+      if(!validateContact())return;
+      var draft=personalDraft();
+      if(typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare({text:draft}))) {
+        try {
+          await navigator.share({text:draft});
+          feedback.textContent='Request shared. Choose InsureSPR (083 450 7861) in WhatsApp and send it when ready. Wait for the practice to confirm.';
+          return;
+        } catch(error) {
+          if(error&&error.name==='AbortError'){feedback.textContent='Sharing cancelled. Your request is ready when you are.';return;}
+        }
+      }
+      if(window.matchMedia('(max-width: 860px)').matches){
+        feedback.textContent='This browser cannot share the complete request. WhatsApp will open with your preferred date and time only; the practice can ask for your details there.';
+        var genericLink=linksForCallback.find(function(link){return link.hasAttribute('href');});
+        if(genericLink)window.open(genericLink.href,'_blank','noopener,noreferrer');
+        return;
+      }
+      fallbackText.value=draft;
+      try {
+        if(!navigator.clipboard || !navigator.clipboard.writeText)throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(draft);
+        feedback.textContent='Request copied. Paste it in WhatsApp and send when ready.';
+        fallback.hidden=false;
+        window.open(chat,'_blank','noopener,noreferrer');
+      }catch(error){
+        feedback.textContent='Copy the request below, then open WhatsApp and paste it.';
+        fallback.hidden=false;fallbackText.focus();fallbackText.select();
+      }
     });
-    linksForCallback.forEach(function (link) {
-      link.addEventListener('click', function(event) {
-        if (!validPreference()) { event.preventDefault(); dateField.focus(); dateField.reportValidity(); }
-      });
-    });
-    callback.hidden = false;
-    validPreference();
+    function syncShareCopy(){
+      var mobile=window.matchMedia('(max-width: 860px)').matches;
+      if(typeof navigator.share==='function'){copyButton.querySelector('span').textContent='Send via WhatsApp';feedback.textContent='Select WhatsApp, then choose InsureSPR (083 450 7861). The practice will confirm your appointment.';}
+      else if(mobile){copyButton.querySelector('span').textContent='Continue to WhatsApp';feedback.textContent='This browser supports direct chat with your preferred date and time. The practice will ask for your contact details in WhatsApp.';}
+      else {copyButton.querySelector('span').textContent='Copy & open WhatsApp';feedback.textContent='Paste the copied request in WhatsApp and send it when ready. The practice will confirm the appointment.';}
+    }
+    window.matchMedia('(max-width: 860px)').addEventListener('change',syncShareCopy);
+    callback.hidden=false;validPreference();renderCalendar();syncShareCopy();
   }
 
   /* --------------------------------------------------------- hero images -- */
@@ -157,7 +248,7 @@
       bookingDialog = document.createElement('dialog');
       bookingDialog.className = 'booking-dialog';
       bookingDialog.setAttribute('aria-label', 'Request an appointment');
-      bookingDialog.innerHTML = '<div class="booking-dialog-bar"><strong>Request an appointment</strong><button type="button" aria-label="Close booking"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></div><iframe title="InsureSPR appointment contact options" loading="eager"></iframe><span class="booking-dialog-focus-guard" tabindex="0"></span>';
+      bookingDialog.innerHTML = '<div class="booking-dialog-bar"><strong>Request an appointment</strong><button type="button" aria-label="Close booking"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"></use></svg></button></div><iframe title="InsureSPR appointment contact options" loading="eager" allow="web-share; clipboard-write"></iframe><span class="booking-dialog-focus-guard" tabindex="0"></span>';
       document.body.appendChild(bookingDialog);
       bookingDialog.querySelector('button').addEventListener('click', function () { bookingDialog.close(); });
       bookingDialog.querySelector('.booking-dialog-focus-guard').addEventListener('focus', function () {
@@ -328,4 +419,32 @@
 
   targets.forEach(function (el) { io.observe(el); });
   document.documentElement.classList.add('site-ready');
+})();
+
+/* The desktop hero is illustrative, not essential content. It never animates for
+   reduced-motion users, on small screens, or while the page is out of view. */
+(function(){
+  const art=document.querySelector('.guide-home-art'), controls=art?.querySelector('.hero-art-controls');
+  if(!art||!controls)return;
+  const image=art.querySelector('img'), buttons=[...controls.querySelectorAll('[data-art-index]')], play=controls.querySelector('.hero-art-play');
+  const desktop=matchMedia('(min-width: 861px)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const scenes=[
+    ['care-guide-welcome.webp','Illustration of a wheelchair user speaking with a clinician in an accessible consultation room.'],
+    ['care-guide-foot.webp','Illustration of a patient and clinician discussing an injured foot.'],
+    ['care-guide-older-bone.webp','Illustration of an older patient discussing bone health.'],
+    ['care-guide-workplace.webp','Illustration of workers receiving occupational healthcare guidance.']
+  ];
+  let current=0,paused=false,visible=true,timer=null,serial=0;
+  function update(){play.textContent=paused?'Play':'Pause';play.setAttribute('aria-label',paused?'Play rotating illustrations':'Pause rotating illustrations');}
+  function schedule(){clearInterval(timer);if(desktop.matches&&!reduced.matches&&!paused&&visible&&!document.hidden)timer=setInterval(()=>select((current+1)%scenes.length),6500);}
+  async function select(i){const request=++serial;const loaded=new Image();loaded.src='assets/'+scenes[i][0];try{await loaded.decode();}catch{return;}if(request!==serial||(!desktop.matches&&i!==0))return;
+    if(!reduced.matches&&desktop.matches){image.classList.add('is-changing');await new Promise(r=>setTimeout(r,180));}
+    if(request!==serial){image.classList.remove('is-changing');return;}image.src=loaded.src;image.alt=scenes[i][1];current=i;buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));image.classList.remove('is-changing');
+  }
+  function sync(){controls.hidden=!desktop.matches;play.hidden=reduced.matches;if(!desktop.matches)select(0);schedule();}
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>{paused=true;update();select(i);schedule();}));
+  play.addEventListener('click',()=>{paused=!paused;update();schedule();});
+  desktop.addEventListener('change',sync);reduced.addEventListener('change',sync);document.addEventListener('visibilitychange',schedule);
+  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule();},{threshold:.2}).observe(art);
+  sync();
 })();
