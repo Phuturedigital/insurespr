@@ -103,13 +103,13 @@ console.log(`Service expansion contract passed for ${newServices.length} new Joh
 
 // Editorial image and icon consistency contract. No visible per-image illustration label.
 const editorialAssets = [
-  "care-guide-chest.webp",
-  "care-guide-workplace.webp",
-  "care-step-measure.webp",
-  "care-guide-body-composition.webp",
-  "care-guide-foot.webp",
+  "care-guide-chest-20270102.webp",
+  "care-guide-workplace-20270102.webp",
+  "care-step-measure-20270102.webp",
+  "care-guide-body-composition-20270102.webp",
+  "care-guide-foot-20270102.webp",
   "care-reception.webp",
-  "care-guide-midlife.webp",
+  "care-guide-midlife-20270102.webp",
   "care-inclusive-employer.webp"
 ];
 const editorialPages = [
@@ -177,7 +177,7 @@ for (const file of editorialPages) {
    }
  }
 }
-for (const asset of ["care-spr-performance.webp","care-spr-strength.webp","care-spr-prevention.webp","care-spr-recovery.webp","care-employer-xray.webp","care-occupational-check.webp","care-guide-osteoporosis.webp","care-contact-coordinator.webp"]) {
+for (const asset of ["care-spr-performance.webp","care-spr-strength.webp","care-spr-prevention.webp","care-spr-recovery.webp","care-employer-xray.webp","care-occupational-check.webp","care-guide-osteoporosis-20270102.webp","care-contact-coordinator.webp"]) {
  assert.ok(existsSync(join(ROOT,'assets',asset)),asset+' must exist');
  assert.ok(editorialPages.some(file=>text(file).includes('src="assets/'+asset+'"')),asset+' must be rendered');
 }
@@ -204,9 +204,9 @@ for(const file of illustratedHeroPages) {
     assert.ok(existsSync(join(ROOT,'assets',src)),file+' missing '+src);
   }
 }
-assert.match(home, /class="guide-home-art"><img src="assets\/care-guide-welcome.webp"/, 'Homepage has illustrated patient guide hero');
+assert.match(home, /class="guide-home-art"><img src="assets\/care-guide-welcome-20270102.webp"/, 'Homepage has illustrated patient guide hero');
 assert.doesNotMatch(home, /class="hero-slide/, 'No photographic slides retained');
-for(const name of ['care-step-act.webp','care-guide-runner.webp','care-treatment-consult.webp','care-guide-fracture.webp']) {
+for(const name of ['care-step-act-20270102.webp','care-guide-runner-20270102.webp','care-treatment-consult.webp','care-guide-fracture-20270102.webp']) {
   assert.ok(illustratedHeroPages.some(file=>text(file).includes('src="assets/'+name+'"')),name+' rendered in relevant context');
 }
 console.log('Illustrated hero and all-illustration contract passed');
