@@ -429,10 +429,10 @@
   const image=art.querySelector('img'), buttons=[...controls.querySelectorAll('[data-art-index]')], play=controls.querySelector('.hero-art-play');
   const desktop=matchMedia('(min-width: 861px)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const scenes=[
-    ['care-guide-welcome.webp','Illustration of a wheelchair user speaking with a clinician in an accessible consultation room.'],
-    ['care-guide-foot.webp','Illustration of a patient and clinician discussing an injured foot.'],
-    ['care-guide-older-bone.webp','Illustration of an older patient discussing bone health.'],
-    ['care-guide-workplace.webp','Illustration of workers receiving occupational healthcare guidance.']
+    ['care-guide-welcome-20270102b.webp','Illustration of a wheelchair user speaking with a clinician in an accessible consultation room.'],
+    ['care-guide-foot-20270102.webp','Illustration of a patient and clinician discussing an injured foot.'],
+    ['care-guide-osteoporosis-20270102.webp','Illustration of an older patient discussing bone health.'],
+    ['care-guide-workplace-20270102.webp','Illustration of a worker and medical professional discussing an occupational assessment.']
   ];
   let current=0,paused=false,visible=true,timer=null,serial=0;
   function update(){play.textContent=paused?'Play':'Pause';play.setAttribute('aria-label',paused?'Play rotating illustrations':'Pause rotating illustrations');}
